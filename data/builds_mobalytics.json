@@ -14,7 +14,7 @@
    "End Game"
   ],
   "source": "mobalytics",
-  "found_date": "2026-11-28",
+  "found_date": "2026-11-29",
   "rank": 1
  },
  {
@@ -33,7 +33,7 @@
    "Speed Leveling"
   ],
   "source": "mobalytics",
-  "found_date": "2026-11-28",
+  "found_date": "2026-11-29",
   "rank": 2
  },
  {
@@ -50,7 +50,7 @@
    "End Game"
   ],
   "source": "mobalytics",
-  "found_date": "2026-11-28",
+  "found_date": "2026-11-29",
   "rank": 3
  },
  {
@@ -69,8 +69,25 @@
    "Speed Leveling"
   ],
   "source": "mobalytics",
-  "found_date": "2026-11-28",
+  "found_date": "2026-11-29",
   "rank": 4
+ },
+ {
+  "id": "9f45a9398f16377d50d2464ae25f9a64",
+  "title": "[0.5.5] Scorps Plants COC Endgame Guide",
+  "url": "https://mobalytics.gg/poe-2/builds/scorps-plants-coc-endgame-guide-scorpius",
+  "author": "Scorpius",
+  "updated": "Nov 17, 2026",
+  "patch": "0.5.5 FR",
+  "classes": [
+   "Oracle"
+  ],
+  "tags": [
+   "End Game"
+  ],
+  "source": "mobalytics",
+  "found_date": "2026-11-29",
+  "rank": 5
  },
  {
   "id": "e794776d64063c766d53d65312d4d62c",
@@ -88,24 +105,7 @@
    "Speed Leveling"
   ],
   "source": "mobalytics",
-  "found_date": "2026-11-28",
-  "rank": 5
- },
- {
-  "id": "9f45a9398f16377d50d2464ae25f9a64",
-  "title": "[0.5.5] Scorps Plants COC Endgame Guide",
-  "url": "https://mobalytics.gg/poe-2/builds/scorps-plants-coc-endgame-guide-scorpius",
-  "author": "Scorpius",
-  "updated": "Nov 17, 2026",
-  "patch": "0.5.5 FR",
-  "classes": [
-   "Oracle"
-  ],
-  "tags": [
-   "End Game"
-  ],
-  "source": "mobalytics",
-  "found_date": "2026-11-28",
+  "found_date": "2026-11-29",
   "rank": 6
  },
  {
@@ -123,7 +123,7 @@
    "Starter"
   ],
   "source": "mobalytics",
-  "found_date": "2026-11-28",
+  "found_date": "2026-11-29",
   "rank": 7
  },
  {
@@ -141,7 +141,7 @@
    "End Game"
   ],
   "source": "mobalytics",
-  "found_date": "2026-11-28",
+  "found_date": "2026-11-29",
   "rank": 8
  },
  {
@@ -159,7 +159,7 @@
    "End Game"
   ],
   "source": "mobalytics",
-  "found_date": "2026-11-28",
+  "found_date": "2026-11-29",
   "rank": 9
  },
  {
@@ -178,7 +178,7 @@
    "Speed Leveling"
   ],
   "source": "mobalytics",
-  "found_date": "2026-11-28",
+  "found_date": "2026-11-29",
   "rank": 10
  }
 ]
