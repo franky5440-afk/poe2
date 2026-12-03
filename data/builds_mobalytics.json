@@ -14,7 +14,7 @@
    "End Game"
   ],
   "source": "mobalytics",
-  "found_date": "2026-12-02",
+  "found_date": "2026-12-03",
   "rank": 1
  },
  {
@@ -33,7 +33,7 @@
    "Speed Leveling"
   ],
   "source": "mobalytics",
-  "found_date": "2026-12-02",
+  "found_date": "2026-12-03",
   "rank": 2
  },
  {
@@ -50,7 +50,7 @@
    "End Game"
   ],
   "source": "mobalytics",
-  "found_date": "2026-12-02",
+  "found_date": "2026-12-03",
   "rank": 3
  },
  {
@@ -69,7 +69,7 @@
    "Speed Leveling"
   ],
   "source": "mobalytics",
-  "found_date": "2026-12-02",
+  "found_date": "2026-12-03",
   "rank": 4
  },
  {
@@ -86,8 +86,26 @@
    "End Game"
   ],
   "source": "mobalytics",
-  "found_date": "2026-12-02",
+  "found_date": "2026-12-03",
   "rank": 5
+ },
+ {
+  "id": "1945955cc099a5615636e9d303047bc9",
+  "title": "[0.5.5] Giga Bonk Martial Artist - Falling Thunder Monk - League Starter to Endgame",
+  "url": "https://mobalytics.gg/poe-2/builds/martial-artist-league-starter-build",
+  "author": "FGKorbyn21",
+  "updated": "Oct 30, 2026",
+  "patch": "0.5.5 FR",
+  "classes": [
+   "Martial Artist"
+  ],
+  "tags": [
+   "End Game",
+   "Starter"
+  ],
+  "source": "mobalytics",
+  "found_date": "2026-12-03",
+  "rank": 6
  },
  {
   "id": "e794776d64063c766d53d65312d4d62c",
@@ -105,25 +123,7 @@
    "Speed Leveling"
   ],
   "source": "mobalytics",
-  "found_date": "2026-12-02",
-  "rank": 6
- },
- {
-  "id": "1945955cc099a5615636e9d303047bc9",
-  "title": "[0.5.5] Giga Bonk Martial Artist - Falling Thunder Monk - League Starter to Endgame",
-  "url": "https://mobalytics.gg/poe-2/builds/martial-artist-league-starter-build",
-  "author": "FGKorbyn21",
-  "updated": "Oct 30, 2026",
-  "patch": "0.5.5 FR",
-  "classes": [
-   "Martial Artist"
-  ],
-  "tags": [
-   "End Game",
-   "Starter"
-  ],
-  "source": "mobalytics",
-  "found_date": "2026-12-02",
+  "found_date": "2026-12-03",
   "rank": 7
  },
  {
@@ -141,7 +141,7 @@
    "End Game"
   ],
   "source": "mobalytics",
-  "found_date": "2026-12-02",
+  "found_date": "2026-12-03",
   "rank": 8
  },
  {
@@ -160,7 +160,7 @@
    "Speed Leveling"
   ],
   "source": "mobalytics",
-  "found_date": "2026-12-02",
+  "found_date": "2026-12-03",
   "rank": 9
  },
  {
@@ -178,7 +178,7 @@
    "End Game"
   ],
   "source": "mobalytics",
-  "found_date": "2026-12-02",
+  "found_date": "2026-12-03",
   "rank": 10
  }
 ]
