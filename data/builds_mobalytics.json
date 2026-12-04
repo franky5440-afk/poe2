@@ -14,7 +14,7 @@
    "End Game"
   ],
   "source": "mobalytics",
-  "found_date": "2026-12-03",
+  "found_date": "2026-12-04",
   "rank": 1
  },
  {
@@ -33,24 +33,25 @@
    "Speed Leveling"
   ],
   "source": "mobalytics",
-  "found_date": "2026-12-03",
+  "found_date": "2026-12-04",
   "rank": 2
  },
  {
   "id": "2d5b08d1f9562906ca9427fee8e449df",
-  "title": "0.5.5 Fubgun Ice Shot Deadeye",
+  "title": "[1.0] Fubgun Ice Shot Deadeye",
   "url": "https://mobalytics.gg/poe-2/builds/ice-shot-deadeye",
   "author": "Fubgun",
-  "updated": "Nov 24, 2026",
+  "updated": "Dec 04, 2026",
   "patch": "0.5.5 FR",
   "classes": [
    "Deadeye"
   ],
   "tags": [
-   "End Game"
+   "End Game",
+   "Starter"
   ],
   "source": "mobalytics",
-  "found_date": "2026-12-03",
+  "found_date": "2026-12-04",
   "rank": 3
  },
  {
@@ -69,7 +70,7 @@
    "Speed Leveling"
   ],
   "source": "mobalytics",
-  "found_date": "2026-12-03",
+  "found_date": "2026-12-04",
   "rank": 4
  },
  {
@@ -86,7 +87,7 @@
    "End Game"
   ],
   "source": "mobalytics",
-  "found_date": "2026-12-03",
+  "found_date": "2026-12-04",
   "rank": 5
  },
  {
@@ -104,7 +105,7 @@
    "Starter"
   ],
   "source": "mobalytics",
-  "found_date": "2026-12-03",
+  "found_date": "2026-12-04",
   "rank": 6
  },
  {
@@ -123,7 +124,7 @@
    "Speed Leveling"
   ],
   "source": "mobalytics",
-  "found_date": "2026-12-03",
+  "found_date": "2026-12-04",
   "rank": 7
  },
  {
@@ -141,7 +142,7 @@
    "End Game"
   ],
   "source": "mobalytics",
-  "found_date": "2026-12-03",
+  "found_date": "2026-12-04",
   "rank": 8
  },
  {
@@ -160,25 +161,25 @@
    "Speed Leveling"
   ],
   "source": "mobalytics",
-  "found_date": "2026-12-03",
+  "found_date": "2026-12-04",
   "rank": 9
  },
  {
-  "id": "c360ad7cf7d0314b58ab7d7889c2e87f",
-  "title": "0.5.5 Fubgun Flameblast Oil Grenade",
-  "url": "https://mobalytics.gg/poe-2/builds/fubgun-flameblast-oil-grenade",
-  "author": "Fubgun",
-  "updated": "Sep 12, 2026",
+  "id": "9d0baa7e9e723740a14476ed7070e750",
+  "title": "[0.5] CaptainLance9's Spirit Walker Beast Master",
+  "url": "https://mobalytics.gg/poe-2/builds/spirit-walker-beast-master",
+  "author": "CaptainLance9",
+  "updated": "Sep 15, 2026",
   "patch": "0.5.5 FR",
   "classes": [
-   "Gemling Legionnaire"
+   "Spirit Walker"
   ],
   "tags": [
    "Starter",
    "End Game"
   ],
   "source": "mobalytics",
-  "found_date": "2026-12-03",
+  "found_date": "2026-12-04",
   "rank": 10
  }
 ]
