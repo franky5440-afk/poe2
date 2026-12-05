@@ -1,48 +1,11 @@
 [
  {
-  "id": "90ac460e547d11dcd082eae4468352d8",
-  "title": "[0.5.5] Navira's Fracturing Varashta League Starter Guide w/Acts Walkthrough",
-  "url": "https://mobalytics.gg/poe-2/builds/naviras-fracturing-varashta-league-starter",
-  "author": "MisoxShiru",
-  "updated": "Sep 19, 2026",
-  "patch": "0.5.5 FR",
-  "classes": [
-   "Disciple of Varashta"
-  ],
-  "tags": [
-   "Starter",
-   "End Game"
-  ],
-  "source": "mobalytics",
-  "found_date": "2026-12-04",
-  "rank": 1
- },
- {
-  "id": "e18c7adb94df3d321734d42038f9d7c3",
-  "title": "[0.5.5] Grenades Gemling League Starter (Level 1 to Endgame)",
-  "url": "https://mobalytics.gg/poe-2/builds/deadrabbit-grenades-gemling-league-starter",
-  "author": "DEADRABB1T",
-  "updated": "Nov 24, 2026",
-  "patch": "0.5.5 FR",
-  "classes": [
-   "Gemling Legionnaire"
-  ],
-  "tags": [
-   "Starter",
-   "End Game",
-   "Speed Leveling"
-  ],
-  "source": "mobalytics",
-  "found_date": "2026-12-04",
-  "rank": 2
- },
- {
   "id": "2d5b08d1f9562906ca9427fee8e449df",
   "title": "[1.0] Fubgun Ice Shot Deadeye",
   "url": "https://mobalytics.gg/poe-2/builds/ice-shot-deadeye",
   "author": "Fubgun",
-  "updated": "Dec 04, 2026",
-  "patch": "0.5.5 FR",
+  "updated": "Dec 05, 2026",
+  "patch": "1.0 CoW",
   "classes": [
    "Deadeye"
   ],
@@ -51,135 +14,25 @@
    "Starter"
   ],
   "source": "mobalytics",
-  "found_date": "2026-12-04",
-  "rank": 3
+  "found_date": "2026-12-05",
+  "rank": 1
  },
  {
-  "id": "cac0defd8ffaed10bf302996686db617",
-  "title": "[0.5] WHIRLING Trinity Martial Artist Monk Build - League Starter to Endgame",
-  "url": "https://mobalytics.gg/poe-2/builds/martial-artist-monk-build-league-starter-to-endgame",
-  "author": "Ronarray",
-  "updated": "Sep 07, 2026",
-  "patch": "0.5.5 FR",
+  "id": "c4be2f1b3b06eb3d751221d702f91e03",
+  "title": "[1.0] Fubgun Lightning Arrow Deadeye",
+  "url": "https://mobalytics.gg/poe-2/builds/lightning-arrow-farmer-fubgun",
+  "author": "Fubgun",
+  "updated": "Dec 05, 2026",
+  "patch": "1.0 CoW",
   "classes": [
-   "Martial Artist"
-  ],
-  "tags": [
-   "Starter",
-   "End Game",
-   "Speed Leveling"
-  ],
-  "source": "mobalytics",
-  "found_date": "2026-12-04",
-  "rank": 4
- },
- {
-  "id": "9f45a9398f16377d50d2464ae25f9a64",
-  "title": "[0.5.5] Scorps Plants COC Endgame Guide",
-  "url": "https://mobalytics.gg/poe-2/builds/scorps-plants-coc-endgame-guide-scorpius",
-  "author": "Scorpius",
-  "updated": "Nov 17, 2026",
-  "patch": "0.5.5 FR",
-  "classes": [
-   "Oracle"
-  ],
-  "tags": [
-   "End Game"
-  ],
-  "source": "mobalytics",
-  "found_date": "2026-12-04",
-  "rank": 5
- },
- {
-  "id": "1945955cc099a5615636e9d303047bc9",
-  "title": "[0.5.5] Giga Bonk Martial Artist - Falling Thunder Monk - League Starter to Endgame",
-  "url": "https://mobalytics.gg/poe-2/builds/martial-artist-league-starter-build",
-  "author": "FGKorbyn21",
-  "updated": "Oct 30, 2026",
-  "patch": "0.5.5 FR",
-  "classes": [
-   "Martial Artist"
+   "Deadeye"
   ],
   "tags": [
    "End Game",
    "Starter"
   ],
   "source": "mobalytics",
-  "found_date": "2026-12-04",
-  "rank": 6
- },
- {
-  "id": "e794776d64063c766d53d65312d4d62c",
-  "title": "[0.5.5] Twister Gemling Legionnaire",
-  "url": "https://mobalytics.gg/poe-2/builds/twister-gemling-legionnaire",
-  "author": "snoobae85",
-  "updated": "Nov 24, 2026",
-  "patch": "0.5.5 FR",
-  "classes": [
-   "Gemling Legionnaire"
-  ],
-  "tags": [
-   "Starter",
-   "End Game",
-   "Speed Leveling"
-  ],
-  "source": "mobalytics",
-  "found_date": "2026-12-04",
-  "rank": 7
- },
- {
-  "id": "57b5f591ec3f3f7ef7412c5dffab45fa",
-  "title": "[0.5.5] Spin to Win ONE-Shot Bosses",
-  "url": "https://mobalytics.gg/poe-2/builds/martial-artist-league-starter-scorpius",
-  "author": "Scorpius",
-  "updated": "Oct 26, 2026",
-  "patch": "0.5.5 FR",
-  "classes": [
-   "Martial Artist"
-  ],
-  "tags": [
-   "Starter",
-   "End Game"
-  ],
-  "source": "mobalytics",
-  "found_date": "2026-12-04",
-  "rank": 8
- },
- {
-  "id": "2cb7ffd9085eb37b32aa6ed4f241270f",
-  "title": "[0.5.5] Comprehensive CoC Frostbolt/Spark Comet Recoup Infernalist - by Ignatius",
-  "url": "https://mobalytics.gg/poe-2/builds/coc-spark-comet-recoup-infernalist-by-ignatius",
-  "author": "Ignatius",
-  "updated": "Nov 11, 2026",
-  "patch": "0.5.5 FR",
-  "classes": [
-   "Infernalist"
-  ],
-  "tags": [
-   "Starter",
-   "End Game",
-   "Speed Leveling"
-  ],
-  "source": "mobalytics",
-  "found_date": "2026-12-04",
-  "rank": 9
- },
- {
-  "id": "9d0baa7e9e723740a14476ed7070e750",
-  "title": "[0.5] CaptainLance9's Spirit Walker Beast Master",
-  "url": "https://mobalytics.gg/poe-2/builds/spirit-walker-beast-master",
-  "author": "CaptainLance9",
-  "updated": "Sep 15, 2026",
-  "patch": "0.5.5 FR",
-  "classes": [
-   "Spirit Walker"
-  ],
-  "tags": [
-   "Starter",
-   "End Game"
-  ],
-  "source": "mobalytics",
-  "found_date": "2026-12-04",
-  "rank": 10
+  "found_date": "2026-12-05",
+  "rank": 2
  }
 ]
