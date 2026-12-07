@@ -14,8 +14,65 @@
    "Starter"
   ],
   "source": "mobalytics",
-  "found_date": "2026-12-06",
+  "found_date": "2026-12-07",
   "rank": 1
+ },
+ {
+  "id": "1fb62fe22c7904d90889f2f1de2c616e",
+  "title": "[1.0] Plants Abyssal Lich  League Starter (Level 1 to Endgame)",
+  "url": "https://mobalytics.gg/poe-2/builds/plants-lich-deadrabb1t",
+  "author": "DEADRABB1T",
+  "updated": "Dec 06, 2026",
+  "patch": "1.0 CoW",
+  "classes": [
+   "Abyssal Lich"
+  ],
+  "tags": [
+   "Starter",
+   "End Game",
+   "Speed Leveling"
+  ],
+  "source": "mobalytics",
+  "found_date": "2026-12-07",
+  "rank": 2
+ },
+ {
+  "id": "ab3ed4cc7c48f33834a3bb40936c9ff5",
+  "title": "[1.0] ED Contagion Lich League Starter (Level 1 to Endgame)",
+  "url": "https://mobalytics.gg/poe-2/builds/chaos-dot-lich-starter-deadrabbit",
+  "author": "DEADRABB1T",
+  "updated": "Dec 06, 2026",
+  "patch": "1.0 CoW",
+  "classes": [
+   "Lich"
+  ],
+  "tags": [
+   "End Game",
+   "Starter",
+   "Speed Leveling"
+  ],
+  "source": "mobalytics",
+  "found_date": "2026-12-07",
+  "rank": 3
+ },
+ {
+  "id": "29305f5aebd563748059c5d315e008b9",
+  "title": "[1.0] Plants Oracle League Starter (Level 1 to Endgame)",
+  "url": "https://mobalytics.gg/poe-2/builds/deadrabbit-spellcaster-druid",
+  "author": "DEADRABB1T",
+  "updated": "Dec 06, 2026",
+  "patch": "1.0 CoW",
+  "classes": [
+   "Oracle"
+  ],
+  "tags": [
+   "Starter",
+   "End Game",
+   "Speed Leveling"
+  ],
+  "source": "mobalytics",
+  "found_date": "2026-12-07",
+  "rank": 4
  },
  {
   "id": "c4be2f1b3b06eb3d751221d702f91e03",
@@ -32,7 +89,7 @@
    "Starter"
   ],
   "source": "mobalytics",
-  "found_date": "2026-12-06",
-  "rank": 2
+  "found_date": "2026-12-07",
+  "rank": 5
  }
 ]
