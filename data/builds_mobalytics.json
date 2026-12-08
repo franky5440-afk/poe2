@@ -4,17 +4,16 @@
   "title": "[1.0] Fubgun Ice Shot Deadeye",
   "url": "https://mobalytics.gg/poe-2/builds/ice-shot-deadeye",
   "author": "Fubgun",
-  "updated": "Dec 05, 2026",
+  "updated": "Dec 08, 2026",
   "patch": "1.0 CoW",
   "classes": [
    "Deadeye"
   ],
   "tags": [
-   "End Game",
-   "Starter"
+   "End Game"
   ],
   "source": "mobalytics",
-  "found_date": "2026-12-07",
+  "found_date": "2026-12-08",
   "rank": 1
  },
  {
@@ -22,7 +21,7 @@
   "title": "[1.0] Plants Abyssal Lich  League Starter (Level 1 to Endgame)",
   "url": "https://mobalytics.gg/poe-2/builds/plants-lich-deadrabb1t",
   "author": "DEADRABB1T",
-  "updated": "Dec 06, 2026",
+  "updated": "Dec 08, 2026",
   "patch": "1.0 CoW",
   "classes": [
    "Abyssal Lich"
@@ -33,7 +32,7 @@
    "Speed Leveling"
   ],
   "source": "mobalytics",
-  "found_date": "2026-12-07",
+  "found_date": "2026-12-08",
   "rank": 2
  },
  {
@@ -41,7 +40,7 @@
   "title": "[1.0] ED Contagion Lich League Starter (Level 1 to Endgame)",
   "url": "https://mobalytics.gg/poe-2/builds/chaos-dot-lich-starter-deadrabbit",
   "author": "DEADRABB1T",
-  "updated": "Dec 06, 2026",
+  "updated": "Dec 07, 2026",
   "patch": "1.0 CoW",
   "classes": [
    "Lich"
@@ -52,8 +51,43 @@
    "Speed Leveling"
   ],
   "source": "mobalytics",
-  "found_date": "2026-12-07",
+  "found_date": "2026-12-08",
   "rank": 3
+ },
+ {
+  "id": "e6e39b3e6a5233532146d969b507e86a",
+  "title": "[1.0] SPARK STORMWEAVER Leaguestarter",
+  "url": "https://mobalytics.gg/poe-2/builds/animeprincess-stormweaver-sorc-league-starter",
+  "author": "animeprincess",
+  "updated": "Dec 08, 2026",
+  "patch": "1.0 CoW",
+  "classes": [
+   "Stormweaver"
+  ],
+  "tags": [
+   "Starter",
+   "End Game"
+  ],
+  "source": "mobalytics",
+  "found_date": "2026-12-08",
+  "rank": 4
+ },
+ {
+  "id": "82b7deceaf8a6c0b2df6085e733476d5",
+  "title": "[1.0] Djinn Sorceress End Game Guide",
+  "url": "https://mobalytics.gg/poe-2/builds/djinn-sorceress-end-game",
+  "author": "ds_lily",
+  "updated": "Dec 07, 2026",
+  "patch": "1.0 CoW",
+  "classes": [
+   "Disciple of Varashta"
+  ],
+  "tags": [
+   "End Game"
+  ],
+  "source": "mobalytics",
+  "found_date": "2026-12-08",
+  "rank": 5
  },
  {
   "id": "29305f5aebd563748059c5d315e008b9",
@@ -71,8 +105,8 @@
    "Speed Leveling"
   ],
   "source": "mobalytics",
-  "found_date": "2026-12-07",
-  "rank": 4
+  "found_date": "2026-12-08",
+  "rank": 6
  },
  {
   "id": "c4be2f1b3b06eb3d751221d702f91e03",
@@ -89,7 +123,60 @@
    "Starter"
   ],
   "source": "mobalytics",
-  "found_date": "2026-12-07",
-  "rank": 5
+  "found_date": "2026-12-08",
+  "rank": 7
+ },
+ {
+  "id": "72c6d7a3667316b1278ae2606f14cd67",
+  "title": "[1.0] Crit Cold Chronomancer",
+  "url": "https://mobalytics.gg/poe-2/builds/cold-cast-on-crit-archmage-paintmaster",
+  "author": "PaintMasterPoE",
+  "updated": "Dec 08, 2026",
+  "patch": "1.0 CoW",
+  "classes": [
+   "Chronomancer"
+  ],
+  "tags": [
+   "End Game",
+   "Starter"
+  ],
+  "source": "mobalytics",
+  "found_date": "2026-12-08",
+  "rank": 8
+ },
+ {
+  "id": "83297e780e1522efa8d0001ee0eaf110",
+  "title": "[1.0] GEMLING SPARK - Endgame BLASTER @animeprincess",
+  "url": "https://mobalytics.gg/poe-2/builds/adonia-s-gemling-spark-anime-princess",
+  "author": "animeprincess",
+  "updated": "Dec 07, 2026",
+  "patch": "1.0 CoW",
+  "classes": [
+   "Gemling Legionnaire"
+  ],
+  "tags": [
+   "End Game"
+  ],
+  "source": "mobalytics",
+  "found_date": "2026-12-08",
+  "rank": 9
+ },
+ {
+  "id": "74a21703267465f4ada86d9d43041d73",
+  "title": "[1.0] Ancestral Bear Titan",
+  "url": "https://mobalytics.gg/poe-2/builds/dreamcore-bear-slams-titan",
+  "author": "Dreamcore",
+  "updated": "Dec 07, 2026",
+  "patch": "1.0 CoW",
+  "classes": [
+   "Titan"
+  ],
+  "tags": [
+   "Starter",
+   "End Game"
+  ],
+  "source": "mobalytics",
+  "found_date": "2026-12-08",
+  "rank": 10
  }
 ]
