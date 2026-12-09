@@ -1,5 +1,42 @@
 [
  {
+  "id": "88f99ede8971539cb222a4b34ccd3ef0",
+  "title": "[1.0] Trinity Cyclone / Worldcutter Duelist Build - League Starter to Endgame",
+  "url": "https://mobalytics.gg/poe-2/builds/cyclone-duelist-build-leveling-starter",
+  "author": "Ronarray",
+  "updated": "Dec 09, 2026",
+  "patch": "1.0 CoW",
+  "classes": [
+   "Duelist"
+  ],
+  "tags": [
+   "Starter",
+   "End Game",
+   "Speed Leveling"
+  ],
+  "source": "mobalytics",
+  "found_date": "2026-12-09",
+  "rank": 1
+ },
+ {
+  "id": "69a61b8fc5ab97c9ad71d1443d291612",
+  "title": "[1.0] Chayula Chaos Dagger Master of Shades",
+  "url": "https://mobalytics.gg/poe-2/builds/chaos-dagger-chayula-shade-master",
+  "author": "CaptainLance9",
+  "updated": "Dec 08, 2026",
+  "patch": "1.0 CoW",
+  "classes": [
+   "Acolyte of Chayula"
+  ],
+  "tags": [
+   "Starter",
+   "End Game"
+  ],
+  "source": "mobalytics",
+  "found_date": "2026-12-09",
+  "rank": 2
+ },
+ {
   "id": "2d5b08d1f9562906ca9427fee8e449df",
   "title": "[1.0] Fubgun Ice Shot Deadeye",
   "url": "https://mobalytics.gg/poe-2/builds/ice-shot-deadeye",
@@ -13,8 +50,27 @@
    "End Game"
   ],
   "source": "mobalytics",
-  "found_date": "2026-12-08",
-  "rank": 1
+  "found_date": "2026-12-09",
+  "rank": 3
+ },
+ {
+  "id": "cac0defd8ffaed10bf302996686db617",
+  "title": "[1.0] WHIRLING Trinity Martial Artist Monk Build - League Starter to Endgame",
+  "url": "https://mobalytics.gg/poe-2/builds/martial-artist-monk-build-league-starter-to-endgame",
+  "author": "Ronarray",
+  "updated": "Dec 09, 2026",
+  "patch": "1.0 CoW",
+  "classes": [
+   "Martial Artist"
+  ],
+  "tags": [
+   "Starter",
+   "End Game",
+   "Speed Leveling"
+  ],
+  "source": "mobalytics",
+  "found_date": "2026-12-09",
+  "rank": 4
  },
  {
   "id": "1fb62fe22c7904d90889f2f1de2c616e",
@@ -32,15 +88,15 @@
    "Speed Leveling"
   ],
   "source": "mobalytics",
-  "found_date": "2026-12-08",
-  "rank": 2
+  "found_date": "2026-12-09",
+  "rank": 5
  },
  {
   "id": "ab3ed4cc7c48f33834a3bb40936c9ff5",
   "title": "[1.0] ED Contagion Lich League Starter (Level 1 to Endgame)",
   "url": "https://mobalytics.gg/poe-2/builds/chaos-dot-lich-starter-deadrabbit",
   "author": "DEADRABB1T",
-  "updated": "Dec 07, 2026",
+  "updated": "Dec 09, 2026",
   "patch": "1.0 CoW",
   "classes": [
    "Lich"
@@ -51,53 +107,36 @@
    "Speed Leveling"
   ],
   "source": "mobalytics",
-  "found_date": "2026-12-08",
-  "rank": 3
+  "found_date": "2026-12-09",
+  "rank": 6
  },
  {
-  "id": "e6e39b3e6a5233532146d969b507e86a",
-  "title": "[1.0] SPARK STORMWEAVER Leaguestarter",
-  "url": "https://mobalytics.gg/poe-2/builds/animeprincess-stormweaver-sorc-league-starter",
-  "author": "animeprincess",
-  "updated": "Dec 08, 2026",
+  "id": "57b5f591ec3f3f7ef7412c5dffab45fa",
+  "title": "[1.0] Spin to Win ONE-Shot Bosses",
+  "url": "https://mobalytics.gg/poe-2/builds/martial-artist-league-starter-scorpius",
+  "author": "Scorpius",
+  "updated": "Dec 09, 2026",
   "patch": "1.0 CoW",
   "classes": [
-   "Stormweaver"
+   "Martial Artist"
   ],
   "tags": [
    "Starter",
    "End Game"
   ],
   "source": "mobalytics",
-  "found_date": "2026-12-08",
-  "rank": 4
+  "found_date": "2026-12-09",
+  "rank": 7
  },
  {
-  "id": "82b7deceaf8a6c0b2df6085e733476d5",
-  "title": "[1.0] Djinn Sorceress End Game Guide",
-  "url": "https://mobalytics.gg/poe-2/builds/djinn-sorceress-end-game",
-  "author": "ds_lily",
-  "updated": "Dec 07, 2026",
+  "id": "2cb7ffd9085eb37b32aa6ed4f241270f",
+  "title": "Comprehensive CoC Frostbolt/Spark Comet Recoup Infernalist - by Ignatius",
+  "url": "https://mobalytics.gg/poe-2/builds/coc-spark-comet-recoup-infernalist-by-ignatius",
+  "author": "Ignatius",
+  "updated": "Dec 08, 2026",
   "patch": "1.0 CoW",
   "classes": [
-   "Disciple of Varashta"
-  ],
-  "tags": [
-   "End Game"
-  ],
-  "source": "mobalytics",
-  "found_date": "2026-12-08",
-  "rank": 5
- },
- {
-  "id": "29305f5aebd563748059c5d315e008b9",
-  "title": "[1.0] Plants Oracle League Starter (Level 1 to Endgame)",
-  "url": "https://mobalytics.gg/poe-2/builds/deadrabbit-spellcaster-druid",
-  "author": "DEADRABB1T",
-  "updated": "Dec 06, 2026",
-  "patch": "1.0 CoW",
-  "classes": [
-   "Oracle"
+   "Infernalist"
   ],
   "tags": [
    "Starter",
@@ -105,78 +144,45 @@
    "Speed Leveling"
   ],
   "source": "mobalytics",
-  "found_date": "2026-12-08",
-  "rank": 6
- },
- {
-  "id": "c4be2f1b3b06eb3d751221d702f91e03",
-  "title": "[1.0] Fubgun Lightning Arrow Deadeye",
-  "url": "https://mobalytics.gg/poe-2/builds/lightning-arrow-farmer-fubgun",
-  "author": "Fubgun",
-  "updated": "Dec 05, 2026",
-  "patch": "1.0 CoW",
-  "classes": [
-   "Deadeye"
-  ],
-  "tags": [
-   "End Game",
-   "Starter"
-  ],
-  "source": "mobalytics",
-  "found_date": "2026-12-08",
-  "rank": 7
- },
- {
-  "id": "72c6d7a3667316b1278ae2606f14cd67",
-  "title": "[1.0] Crit Cold Chronomancer",
-  "url": "https://mobalytics.gg/poe-2/builds/cold-cast-on-crit-archmage-paintmaster",
-  "author": "PaintMasterPoE",
-  "updated": "Dec 08, 2026",
-  "patch": "1.0 CoW",
-  "classes": [
-   "Chronomancer"
-  ],
-  "tags": [
-   "End Game",
-   "Starter"
-  ],
-  "source": "mobalytics",
-  "found_date": "2026-12-08",
+  "found_date": "2026-12-09",
   "rank": 8
  },
  {
-  "id": "83297e780e1522efa8d0001ee0eaf110",
-  "title": "[1.0] GEMLING SPARK - Endgame BLASTER @animeprincess",
-  "url": "https://mobalytics.gg/poe-2/builds/adonia-s-gemling-spark-anime-princess",
+  "id": "e6e39b3e6a5233532146d969b507e86a",
+  "title": "[1.0] SPARK COMET Stormweaver – Complete League Starter Guide (Level 1 to Endgame)",
+  "url": "https://mobalytics.gg/poe-2/builds/animeprincess-stormweaver-sorc-league-starter",
   "author": "animeprincess",
-  "updated": "Dec 07, 2026",
+  "updated": "Dec 09, 2026",
   "patch": "1.0 CoW",
   "classes": [
-   "Gemling Legionnaire"
-  ],
-  "tags": [
-   "End Game"
-  ],
-  "source": "mobalytics",
-  "found_date": "2026-12-08",
-  "rank": 9
- },
- {
-  "id": "74a21703267465f4ada86d9d43041d73",
-  "title": "[1.0] Ancestral Bear Titan",
-  "url": "https://mobalytics.gg/poe-2/builds/dreamcore-bear-slams-titan",
-  "author": "Dreamcore",
-  "updated": "Dec 07, 2026",
-  "patch": "1.0 CoW",
-  "classes": [
-   "Titan"
+   "Stormweaver"
   ],
   "tags": [
    "Starter",
-   "End Game"
+   "End Game",
+   "Speed Leveling"
   ],
   "source": "mobalytics",
-  "found_date": "2026-12-08",
+  "found_date": "2026-12-09",
+  "rank": 9
+ },
+ {
+  "id": "d50364adc8b953645fa65cd394b508b8",
+  "title": "[1.0] Shaman BEAR Druid Build - League Starter to Endgame",
+  "url": "https://mobalytics.gg/poe-2/builds/bear-druid-build-league-starter-to-endgame",
+  "author": "Ronarray",
+  "updated": "Dec 08, 2026",
+  "patch": "1.0 CoW",
+  "classes": [
+   "Shaman"
+  ],
+  "tags": [
+   "Starter",
+   "End Game",
+   "Speed Leveling"
+  ],
+  "source": "mobalytics",
+  "found_date": "2026-12-09",
   "rank": 10
  }
 ]
