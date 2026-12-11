@@ -1,10 +1,10 @@
 [
  {
   "id": "88f99ede8971539cb222a4b34ccd3ef0",
-  "title": "[1.0] Trinity Cyclone / Worldcutter Duelist Build - League Starter to Endgame",
+  "title": "[1.0] Trinity Cyclone / Worldcutter - Master At Arms Duelist Build - League Starter to Endgame",
   "url": "https://mobalytics.gg/poe-2/builds/cyclone-duelist-build-leveling-starter",
   "author": "Ronarray",
-  "updated": "Dec 10, 2026",
+  "updated": "Dec 11, 2026",
   "patch": "1.0 CoW",
   "classes": [
    "Master-at-Arms"
@@ -15,33 +15,15 @@
    "Speed Leveling"
   ],
   "source": "mobalytics",
-  "found_date": "2026-12-10",
+  "found_date": "2026-12-11",
   "rank": 1
- },
- {
-  "id": "7141504a3a43c828713de471c7832644",
-  "title": "[1.0] Cyclone + Worldcutter Duelist League Starter - Full Guide + Breakdown - WiP",
-  "url": "https://mobalytics.gg/poe-2/builds/cyclone-worldcutter-duelist-league-starter",
-  "author": "FGKorbyn21",
-  "updated": "Dec 09, 2026",
-  "patch": "1.0 CoW",
-  "classes": [
-   "Duelist"
-  ],
-  "tags": [
-   "Starter",
-   "End Game"
-  ],
-  "source": "mobalytics",
-  "found_date": "2026-12-10",
-  "rank": 2
  },
  {
   "id": "69a61b8fc5ab97c9ad71d1443d291612",
   "title": "[1.0] Chayula Chaos Dagger Master of Shades",
   "url": "https://mobalytics.gg/poe-2/builds/chaos-dagger-chayula-shade-master",
   "author": "CaptainLance9",
-  "updated": "Dec 10, 2026",
+  "updated": "Dec 11, 2026",
   "patch": "1.0 CoW",
   "classes": [
    "Acolyte of Chayula"
@@ -51,15 +33,52 @@
    "End Game"
   ],
   "source": "mobalytics",
-  "found_date": "2026-12-10",
+  "found_date": "2026-12-11",
+  "rank": 2
+ },
+ {
+  "id": "7141504a3a43c828713de471c7832644",
+  "title": "[1.0] Cyclone + Worldcutter Duelist League Starter - Full Guide + Breakdown - WiP",
+  "url": "https://mobalytics.gg/poe-2/builds/cyclone-worldcutter-duelist-league-starter",
+  "author": "FGKorbyn21",
+  "updated": "Dec 11, 2026",
+  "patch": "1.0 CoW",
+  "classes": [
+   "Master-at-Arms"
+  ],
+  "tags": [
+   "Starter",
+   "End Game"
+  ],
+  "source": "mobalytics",
+  "found_date": "2026-12-11",
   "rank": 3
+ },
+ {
+  "id": "eaa7d0e640968e72896bdb56a5936e40",
+  "title": "[1.0] Perma Eclipse Dagger Acolyte of Chayula League Starter (Shades)",
+  "url": "https://mobalytics.gg/poe-2/builds/perma-eclipse-shades-acolyte-of-chayula-league-starter",
+  "author": "MisoxShiru",
+  "updated": "Dec 11, 2026",
+  "patch": "1.0 CoW",
+  "classes": [
+   "Acolyte of Chayula"
+  ],
+  "tags": [
+   "Starter",
+   "End Game",
+   "Speed Leveling"
+  ],
+  "source": "mobalytics",
+  "found_date": "2026-12-11",
+  "rank": 4
  },
  {
   "id": "8e99ff47ff3ab17b9ad49c59b98fbf41",
   "title": "[1.0] Shadow Eclipse Assassin League Starter",
   "url": "https://mobalytics.gg/poe-2/builds/lazy-exile-shadow-eclipse-assassin-league-starter",
   "author": "Lazy Exile",
-  "updated": "Dec 10, 2026",
+  "updated": "Dec 11, 2026",
   "patch": "1.0 CoW",
   "classes": [
    "Assassin"
@@ -69,51 +88,69 @@
    "End Game"
   ],
   "source": "mobalytics",
-  "found_date": "2026-12-10",
-  "rank": 4
- },
- {
-  "id": "eaa7d0e640968e72896bdb56a5936e40",
-  "title": "[1.0] Perma Eclipse Dagger Acolyte of Chayula League Starter (Shades)",
-  "url": "https://mobalytics.gg/poe-2/builds/perma-eclipse-shades-acolyte-of-chayula-league-starter",
-  "author": "MisoxShiru",
-  "updated": "Dec 10, 2026",
-  "patch": "1.0 CoW",
-  "classes": [
-   "Acolyte of Chayula"
-  ],
-  "tags": [
-   "Starter",
-   "End Game",
-   "Speed Leveling"
-  ],
-  "source": "mobalytics",
-  "found_date": "2026-12-10",
+  "found_date": "2026-12-11",
   "rank": 5
  },
  {
-  "id": "2d5b08d1f9562906ca9427fee8e449df",
-  "title": "[1.0] Fubgun Ice Shot Deadeye",
-  "url": "https://mobalytics.gg/poe-2/builds/ice-shot-deadeye",
-  "author": "Fubgun",
-  "updated": "Dec 10, 2026",
+  "id": "ae8494d8b9b6eee1146fc603fd467259",
+  "title": "[1.0] SSF Fire Spin2Win Smith of Kitava - Campaign & Endgame Build Guide",
+  "url": "https://mobalytics.gg/poe-2/builds/blazeworks-tv-fire-cyclone-smith-of-kitava",
+  "author": "BlazeworksTV",
+  "updated": "Dec 11, 2026",
   "patch": "1.0 CoW",
   "classes": [
-   "Deadeye"
+   "Smith of Kitava"
   ],
   "tags": [
+   "Starter",
    "End Game"
   ],
   "source": "mobalytics",
-  "found_date": "2026-12-10",
+  "found_date": "2026-12-11",
   "rank": 6
+ },
+ {
+  "id": "c7ab6243c3552ea8c9c22716bef91710",
+  "title": "[1.0] Acidic Concoction Pathfinder Level 1 to Endgame",
+  "url": "https://mobalytics.gg/poe-2/builds/acidic-concoction-pathfinder",
+  "author": "Ky",
+  "updated": "Dec 11, 2026",
+  "patch": "1.0 CoW",
+  "classes": [
+   "Pathfinder"
+  ],
+  "tags": [
+   "Starter",
+   "End Game"
+  ],
+  "source": "mobalytics",
+  "found_date": "2026-12-11",
+  "rank": 7
+ },
+ {
+  "id": "ac3b0501243135e93906051778711e7f",
+  "title": "[1.0] SiahZ's Perma Eclipse Shadow Assassin League Starter",
+  "url": "https://mobalytics.gg/poe-2/builds/siahz-s-perma-eclipse-shadow-league-starter",
+  "author": "SiahZ",
+  "updated": "Dec 11, 2026",
+  "patch": "1.0 CoW",
+  "classes": [
+   "Assassin"
+  ],
+  "tags": [
+   "Starter",
+   "End Game"
+  ],
+  "source": "mobalytics",
+  "found_date": "2026-12-11",
+  "rank": 8
  },
  {
   "id": "fc0a840a1c9b698a9af90b7c658f6878",
   "title": "[1.0] Woolie's SWORDSPINNER (Cyclone Duelist)",
   "url": "https://mobalytics.gg/poe-2/builds/woolie-cyclone-duelist",
   "author": "Woolie",
-  "updated": "Dec 09, 2026",
+  "updated": "Dec 11, 2026",
   "patch": "1.0 CoW",
   "classes": [
    "Knight"
@@ -123,64 +160,24 @@
    "End Game"
   ],
   "source": "mobalytics",
-  "found_date": "2026-12-10",
-  "rank": 7
- },
- {
-  "id": "cac0defd8ffaed10bf302996686db617",
-  "title": "[1.0] WHIRLING Trinity Martial Artist Monk Build - League Starter to Endgame",
-  "url": "https://mobalytics.gg/poe-2/builds/martial-artist-monk-build-league-starter-to-endgame",
-  "author": "Ronarray",
-  "updated": "Dec 09, 2026",
-  "patch": "1.0 CoW",
-  "classes": [
-   "Martial Artist"
-  ],
-  "tags": [
-   "Starter",
-   "End Game",
-   "Speed Leveling"
-  ],
-  "source": "mobalytics",
-  "found_date": "2026-12-10",
-  "rank": 8
- },
- {
-  "id": "1fb62fe22c7904d90889f2f1de2c616e",
-  "title": "[1.0] Plants Abyssal Lich  League Starter (Level 1 to Endgame)",
-  "url": "https://mobalytics.gg/poe-2/builds/plants-lich-deadrabb1t",
-  "author": "DEADRABB1T",
-  "updated": "Dec 10, 2026",
-  "patch": "1.0 CoW",
-  "classes": [
-   "Abyssal Lich"
-  ],
-  "tags": [
-   "Starter",
-   "End Game",
-   "Speed Leveling"
-  ],
-  "source": "mobalytics",
-  "found_date": "2026-12-10",
+  "found_date": "2026-12-11",
   "rank": 9
  },
  {
-  "id": "ab3ed4cc7c48f33834a3bb40936c9ff5",
-  "title": "[1.0] ED Contagion Lich League Starter (Level 1 to Endgame)",
-  "url": "https://mobalytics.gg/poe-2/builds/chaos-dot-lich-starter-deadrabbit",
-  "author": "DEADRABB1T",
-  "updated": "Dec 10, 2026",
+  "id": "2d5b08d1f9562906ca9427fee8e449df",
+  "title": "[1.0] Fubgun Ice Shot Deadeye",
+  "url": "https://mobalytics.gg/poe-2/builds/ice-shot-deadeye",
+  "author": "Fubgun",
+  "updated": "Dec 11, 2026",
   "patch": "1.0 CoW",
   "classes": [
-   "Lich"
+   "Deadeye"
   ],
   "tags": [
-   "End Game",
-   "Starter",
-   "Speed Leveling"
+   "End Game"
   ],
   "source": "mobalytics",
-  "found_date": "2026-12-10",
+  "found_date": "2026-12-11",
   "rank": 10
  }
 ]
