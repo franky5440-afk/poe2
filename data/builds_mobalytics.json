@@ -1,13 +1,13 @@
 [
  {
   "id": "88f99ede8971539cb222a4b34ccd3ef0",
-  "title": "[1.0] Trinity Cyclone / Worldcutter - Master At Arms Duelist Build - League Starter to Endgame",
+  "title": "[1.0] Trinity Cyclone / Charged Slash - Master At Arms Duelist Build - League Starter to Endgame",
   "url": "https://mobalytics.gg/poe-2/builds/cyclone-duelist-build-leveling-starter",
   "author": "Ronarray",
-  "updated": "Dec 11, 2026",
+  "updated": "Dec 12, 2026",
   "patch": "1.0 CoW",
   "classes": [
-   "Master-at-Arms"
+   "Master at Arms"
   ],
   "tags": [
    "Starter",
@@ -15,15 +15,34 @@
    "Speed Leveling"
   ],
   "source": "mobalytics",
-  "found_date": "2026-12-11",
+  "found_date": "2026-12-12",
   "rank": 1
+ },
+ {
+  "id": "f507710257719b0d41af68981ca05e35",
+  "title": "[1.0] EDC Blackflame Infernalist League Starter (Level 1 to Endgame)",
+  "url": "https://mobalytics.gg/poe-2/builds/edc-blackflame-infernalist-league-starter-to-endgame",
+  "author": "DEADRABB1T",
+  "updated": "Dec 12, 2026",
+  "patch": "1.0 CoW",
+  "classes": [
+   "Infernalist"
+  ],
+  "tags": [
+   "Starter",
+   "End Game",
+   "Speed Leveling"
+  ],
+  "source": "mobalytics",
+  "found_date": "2026-12-12",
+  "rank": 2
  },
  {
   "id": "69a61b8fc5ab97c9ad71d1443d291612",
   "title": "[1.0] Chayula Chaos Dagger Master of Shades",
   "url": "https://mobalytics.gg/poe-2/builds/chaos-dagger-chayula-shade-master",
   "author": "CaptainLance9",
-  "updated": "Dec 11, 2026",
+  "updated": "Dec 12, 2026",
   "patch": "1.0 CoW",
   "classes": [
    "Acolyte of Chayula"
@@ -33,44 +52,25 @@
    "End Game"
   ],
   "source": "mobalytics",
-  "found_date": "2026-12-11",
-  "rank": 2
+  "found_date": "2026-12-12",
+  "rank": 3
  },
  {
   "id": "7141504a3a43c828713de471c7832644",
   "title": "[1.0] Cyclone + Worldcutter Duelist League Starter - Full Guide + Breakdown - WiP",
   "url": "https://mobalytics.gg/poe-2/builds/cyclone-worldcutter-duelist-league-starter",
   "author": "FGKorbyn21",
-  "updated": "Dec 11, 2026",
+  "updated": "Dec 12, 2026",
   "patch": "1.0 CoW",
   "classes": [
-   "Master-at-Arms"
+   "Master at Arms"
   ],
   "tags": [
    "Starter",
    "End Game"
   ],
   "source": "mobalytics",
-  "found_date": "2026-12-11",
-  "rank": 3
- },
- {
-  "id": "eaa7d0e640968e72896bdb56a5936e40",
-  "title": "[1.0] Perma Eclipse Dagger Acolyte of Chayula League Starter (Shades)",
-  "url": "https://mobalytics.gg/poe-2/builds/perma-eclipse-shades-acolyte-of-chayula-league-starter",
-  "author": "MisoxShiru",
-  "updated": "Dec 11, 2026",
-  "patch": "1.0 CoW",
-  "classes": [
-   "Acolyte of Chayula"
-  ],
-  "tags": [
-   "Starter",
-   "End Game",
-   "Speed Leveling"
-  ],
-  "source": "mobalytics",
-  "found_date": "2026-12-11",
+  "found_date": "2026-12-12",
   "rank": 4
  },
  {
@@ -78,7 +78,7 @@
   "title": "[1.0] Shadow Eclipse Assassin League Starter",
   "url": "https://mobalytics.gg/poe-2/builds/lazy-exile-shadow-eclipse-assassin-league-starter",
   "author": "Lazy Exile",
-  "updated": "Dec 11, 2026",
+  "updated": "Dec 12, 2026",
   "patch": "1.0 CoW",
   "classes": [
    "Assassin"
@@ -88,7 +88,7 @@
    "End Game"
   ],
   "source": "mobalytics",
-  "found_date": "2026-12-11",
+  "found_date": "2026-12-12",
   "rank": 5
  },
  {
@@ -96,7 +96,7 @@
   "title": "[1.0] SSF Fire Spin2Win Smith of Kitava - Campaign & Endgame Build Guide",
   "url": "https://mobalytics.gg/poe-2/builds/blazeworks-tv-fire-cyclone-smith-of-kitava",
   "author": "BlazeworksTV",
-  "updated": "Dec 11, 2026",
+  "updated": "Dec 12, 2026",
   "patch": "1.0 CoW",
   "classes": [
    "Smith of Kitava"
@@ -106,15 +106,34 @@
    "End Game"
   ],
   "source": "mobalytics",
-  "found_date": "2026-12-11",
+  "found_date": "2026-12-12",
   "rank": 6
+ },
+ {
+  "id": "eaa7d0e640968e72896bdb56a5936e40",
+  "title": "[1.0] Perma Eclipse Dagger Acolyte of Chayula League Starter (Shades)",
+  "url": "https://mobalytics.gg/poe-2/builds/perma-eclipse-shades-acolyte-of-chayula-league-starter",
+  "author": "MisoxShiru",
+  "updated": "Dec 12, 2026",
+  "patch": "1.0 CoW",
+  "classes": [
+   "Acolyte of Chayula"
+  ],
+  "tags": [
+   "Starter",
+   "End Game",
+   "Speed Leveling"
+  ],
+  "source": "mobalytics",
+  "found_date": "2026-12-12",
+  "rank": 7
  },
  {
   "id": "c7ab6243c3552ea8c9c22716bef91710",
   "title": "[1.0] Acidic Concoction Pathfinder Level 1 to Endgame",
   "url": "https://mobalytics.gg/poe-2/builds/acidic-concoction-pathfinder",
   "author": "Ky",
-  "updated": "Dec 11, 2026",
+  "updated": "Dec 12, 2026",
   "patch": "1.0 CoW",
   "classes": [
    "Pathfinder"
@@ -124,15 +143,15 @@
    "End Game"
   ],
   "source": "mobalytics",
-  "found_date": "2026-12-11",
-  "rank": 7
+  "found_date": "2026-12-12",
+  "rank": 8
  },
  {
   "id": "ac3b0501243135e93906051778711e7f",
   "title": "[1.0] SiahZ's Perma Eclipse Shadow Assassin League Starter",
   "url": "https://mobalytics.gg/poe-2/builds/siahz-s-perma-eclipse-shadow-league-starter",
   "author": "SiahZ",
-  "updated": "Dec 11, 2026",
+  "updated": "Dec 12, 2026",
   "patch": "1.0 CoW",
   "classes": [
    "Assassin"
@@ -142,15 +161,15 @@
    "End Game"
   ],
   "source": "mobalytics",
-  "found_date": "2026-12-11",
-  "rank": 8
+  "found_date": "2026-12-12",
+  "rank": 9
  },
  {
   "id": "fc0a840a1c9b698a9af90b7c658f6878",
   "title": "[1.0] Woolie's SWORDSPINNER (Cyclone Duelist)",
   "url": "https://mobalytics.gg/poe-2/builds/woolie-cyclone-duelist",
   "author": "Woolie",
-  "updated": "Dec 11, 2026",
+  "updated": "Dec 12, 2026",
   "patch": "1.0 CoW",
   "classes": [
    "Knight"
@@ -160,24 +179,7 @@
    "End Game"
   ],
   "source": "mobalytics",
-  "found_date": "2026-12-11",
-  "rank": 9
- },
- {
-  "id": "2d5b08d1f9562906ca9427fee8e449df",
-  "title": "[1.0] Fubgun Ice Shot Deadeye",
-  "url": "https://mobalytics.gg/poe-2/builds/ice-shot-deadeye",
-  "author": "Fubgun",
-  "updated": "Dec 11, 2026",
-  "patch": "1.0 CoW",
-  "classes": [
-   "Deadeye"
-  ],
-  "tags": [
-   "End Game"
-  ],
-  "source": "mobalytics",
-  "found_date": "2026-12-11",
+  "found_date": "2026-12-12",
   "rank": 10
  }
 ]
