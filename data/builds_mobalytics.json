@@ -4,7 +4,7 @@
   "title": "[1.0] Trinity Cyclone / Charged Slash - Master At Arms Duelist Build - League Starter to Endgame",
   "url": "https://mobalytics.gg/poe-2/builds/cyclone-duelist-build-leveling-starter",
   "author": "Ronarray",
-  "updated": "Dec 12, 2026",
+  "updated": "Dec 13, 2026",
   "patch": "1.0 CoW",
   "classes": [
    "Master at Arms"
@@ -15,7 +15,7 @@
    "Speed Leveling"
   ],
   "source": "mobalytics",
-  "found_date": "2026-12-12",
+  "found_date": "2026-12-13",
   "rank": 1
  },
  {
@@ -23,7 +23,7 @@
   "title": "[1.0] EDC Blackflame Infernalist League Starter (Level 1 to Endgame)",
   "url": "https://mobalytics.gg/poe-2/builds/edc-blackflame-infernalist-league-starter-to-endgame",
   "author": "DEADRABB1T",
-  "updated": "Dec 12, 2026",
+  "updated": "Dec 13, 2026",
   "patch": "1.0 CoW",
   "classes": [
    "Infernalist"
@@ -34,7 +34,7 @@
    "Speed Leveling"
   ],
   "source": "mobalytics",
-  "found_date": "2026-12-12",
+  "found_date": "2026-12-13",
   "rank": 2
  },
  {
@@ -42,7 +42,7 @@
   "title": "[1.0] Chayula Chaos Dagger Master of Shades",
   "url": "https://mobalytics.gg/poe-2/builds/chaos-dagger-chayula-shade-master",
   "author": "CaptainLance9",
-  "updated": "Dec 12, 2026",
+  "updated": "Dec 13, 2026",
   "patch": "1.0 CoW",
   "classes": [
    "Acolyte of Chayula"
@@ -52,8 +52,26 @@
    "End Game"
   ],
   "source": "mobalytics",
-  "found_date": "2026-12-12",
+  "found_date": "2026-12-13",
   "rank": 3
+ },
+ {
+  "id": "8e99ff47ff3ab17b9ad49c59b98fbf41",
+  "title": "[1.0] Shadow Eclipse Assassin League Starter",
+  "url": "https://mobalytics.gg/poe-2/builds/lazy-exile-shadow-eclipse-assassin-league-starter",
+  "author": "Lazy Exile",
+  "updated": "Dec 13, 2026",
+  "patch": "1.0 CoW",
+  "classes": [
+   "Assassin"
+  ],
+  "tags": [
+   "Starter",
+   "End Game"
+  ],
+  "source": "mobalytics",
+  "found_date": "2026-12-13",
+  "rank": 4
  },
  {
   "id": "7141504a3a43c828713de471c7832644",
@@ -70,25 +88,7 @@
    "End Game"
   ],
   "source": "mobalytics",
-  "found_date": "2026-12-12",
-  "rank": 4
- },
- {
-  "id": "8e99ff47ff3ab17b9ad49c59b98fbf41",
-  "title": "[1.0] Shadow Eclipse Assassin League Starter",
-  "url": "https://mobalytics.gg/poe-2/builds/lazy-exile-shadow-eclipse-assassin-league-starter",
-  "author": "Lazy Exile",
-  "updated": "Dec 12, 2026",
-  "patch": "1.0 CoW",
-  "classes": [
-   "Assassin"
-  ],
-  "tags": [
-   "Starter",
-   "End Game"
-  ],
-  "source": "mobalytics",
-  "found_date": "2026-12-12",
+  "found_date": "2026-12-13",
   "rank": 5
  },
  {
@@ -106,7 +106,7 @@
    "End Game"
   ],
   "source": "mobalytics",
-  "found_date": "2026-12-12",
+  "found_date": "2026-12-13",
   "rank": 6
  },
  {
@@ -114,7 +114,7 @@
   "title": "[1.0] Perma Eclipse Dagger Acolyte of Chayula League Starter (Shades)",
   "url": "https://mobalytics.gg/poe-2/builds/perma-eclipse-shades-acolyte-of-chayula-league-starter",
   "author": "MisoxShiru",
-  "updated": "Dec 12, 2026",
+  "updated": "Dec 13, 2026",
   "patch": "1.0 CoW",
   "classes": [
    "Acolyte of Chayula"
@@ -125,15 +125,34 @@
    "Speed Leveling"
   ],
   "source": "mobalytics",
-  "found_date": "2026-12-12",
+  "found_date": "2026-12-13",
   "rank": 7
+ },
+ {
+  "id": "9ca1764a06ee7c30cde840e0f2139c88",
+  "title": "Screamheart's Shadow/Daggers League Starter for 1.0",
+  "url": "https://mobalytics.gg/poe-2/builds/screamhearts-shadow-daggers-build-guide",
+  "author": "Screamheart",
+  "updated": "Dec 13, 2026",
+  "patch": "1.0 CoW",
+  "classes": [
+   "Infiltrator"
+  ],
+  "tags": [
+   "Starter",
+   "End Game",
+   "Speed Leveling"
+  ],
+  "source": "mobalytics",
+  "found_date": "2026-12-13",
+  "rank": 8
  },
  {
   "id": "c7ab6243c3552ea8c9c22716bef91710",
   "title": "[1.0] Acidic Concoction Pathfinder Level 1 to Endgame",
   "url": "https://mobalytics.gg/poe-2/builds/acidic-concoction-pathfinder",
   "author": "Ky",
-  "updated": "Dec 12, 2026",
+  "updated": "Dec 13, 2026",
   "patch": "1.0 CoW",
   "classes": [
    "Pathfinder"
@@ -143,25 +162,7 @@
    "End Game"
   ],
   "source": "mobalytics",
-  "found_date": "2026-12-12",
-  "rank": 8
- },
- {
-  "id": "ac3b0501243135e93906051778711e7f",
-  "title": "[1.0] SiahZ's Perma Eclipse Shadow Assassin League Starter",
-  "url": "https://mobalytics.gg/poe-2/builds/siahz-s-perma-eclipse-shadow-league-starter",
-  "author": "SiahZ",
-  "updated": "Dec 12, 2026",
-  "patch": "1.0 CoW",
-  "classes": [
-   "Assassin"
-  ],
-  "tags": [
-   "Starter",
-   "End Game"
-  ],
-  "source": "mobalytics",
-  "found_date": "2026-12-12",
+  "found_date": "2026-12-13",
   "rank": 9
  },
  {
@@ -169,7 +170,7 @@
   "title": "[1.0] Woolie's SWORDSPINNER (Cyclone Duelist)",
   "url": "https://mobalytics.gg/poe-2/builds/woolie-cyclone-duelist",
   "author": "Woolie",
-  "updated": "Dec 12, 2026",
+  "updated": "Dec 13, 2026",
   "patch": "1.0 CoW",
   "classes": [
    "Knight"
@@ -179,7 +180,7 @@
    "End Game"
   ],
   "source": "mobalytics",
-  "found_date": "2026-12-12",
+  "found_date": "2026-12-13",
   "rank": 10
  }
 ]
