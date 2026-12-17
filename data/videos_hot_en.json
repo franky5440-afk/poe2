@@ -1,20 +1,20 @@
 [
  {
-  "video_id": "OMZWxGkBE2w",
-  "title": "Path of Exile 2: The Fall of Innocence - 1.0 Release Cinematic",
-  "channel": "Path of Exile",
-  "url": "https://www.youtube.com/watch?v=OMZWxGkBE2w",
-  "views": 2510670,
-  "date": "2026-12-10",
-  "lang": "en"
- },
- {
   "video_id": "NpK-q2hoazc",
   "title": "Path of Exile 2 Full Release Trailer",
   "channel": "Path of Exile",
   "url": "https://www.youtube.com/watch?v=NpK-q2hoazc",
-  "views": 2508860,
+  "views": 2643931,
   "date": "2026-12-11",
+  "lang": "en"
+ },
+ {
+  "video_id": "OMZWxGkBE2w",
+  "title": "Path of Exile 2: The Fall of Innocence - 1.0 Release Cinematic",
+  "channel": "Path of Exile",
+  "url": "https://www.youtube.com/watch?v=OMZWxGkBE2w",
+  "views": 2612839,
+  "date": "2026-12-10",
   "lang": "en"
  },
  {
@@ -22,7 +22,7 @@
   "title": "Best PoE 2 1.0 Class for Busy Dads (All 10 Classes & 26 Ascendancies)",
   "channel": "Nova Gaming",
   "url": "https://www.youtube.com/watch?v=tpc3kYLVTns",
-  "views": 1155523,
+  "views": 1197133,
   "date": "2026-12-06",
   "lang": "en"
  },
@@ -31,7 +31,7 @@
   "title": "1.0 League Start Tier List, Going over The Best Starters - Path of exile 2",
   "channel": "Fubgun",
   "url": "https://www.youtube.com/watch?v=fJQnG0HP9vQ",
-  "views": 924157,
+  "views": 934975,
   "date": "2026-12-10",
   "lang": "en"
  },
@@ -40,7 +40,7 @@
   "title": "Path of Exile 2: The Assassin Ascendancy",
   "channel": "Path of Exile",
   "url": "https://www.youtube.com/watch?v=Tx7VaE47_Rc",
-  "views": 675856,
+  "views": 678602,
   "date": "2026-12-10",
   "lang": "en"
  },
@@ -49,7 +49,7 @@
   "title": "Forget Cyclone, Perforate Is OP: Bleed Duelist Act 1 to 6",
   "channel": "P4wnyhof",
   "url": "https://www.youtube.com/watch?v=2KAF4Pg7MzI",
-  "views": 616568,
+  "views": 639869,
   "date": "2026-12-12",
   "lang": "en"
  },
@@ -58,7 +58,7 @@
   "title": "12 Best Starter Builds for Busy Dads (POE 2 1.0 Launch)",
   "channel": "Nova Gaming",
   "url": "https://www.youtube.com/watch?v=ZCPDaQFc4lU",
-  "views": 599742,
+  "views": 619540,
   "date": "2026-12-10",
   "lang": "en"
  },
@@ -67,17 +67,8 @@
   "title": "This PoE 2 1.0 Shadow Build MELTS Bosses and DELETES Screens!",
   "channel": "Screamheart",
   "url": "https://www.youtube.com/watch?v=Zp-MRDAAv_A",
-  "views": 596933,
+  "views": 611685,
   "date": "2026-12-12",
-  "lang": "en"
- },
- {
-  "video_id": "lLPKLS3KvFQ",
-  "title": "DON'T Choose Your PoE 2 Class Until You See THIS!",
-  "channel": "Screamheart",
-  "url": "https://www.youtube.com/watch?v=lLPKLS3KvFQ",
-  "views": 571217,
-  "date": "2026-12-01",
   "lang": "en"
  },
  {
@@ -85,8 +76,17 @@
   "title": "My 2 Button Master at Arms Duelist League Starter - PoE 2 1.0",
   "channel": "P4wnyhof",
   "url": "https://www.youtube.com/watch?v=XUIGGkWFEbI",
-  "views": 499116,
+  "views": 506018,
   "date": "2026-12-11",
+  "lang": "en"
+ },
+ {
+  "video_id": "ehacva3dUZw",
+  "title": "This DAGGERS ONLY Shadow Build 1-SHOTS BOSSES in PoE 2 1.0!",
+  "channel": "Screamheart",
+  "url": "https://www.youtube.com/watch?v=ehacva3dUZw",
+  "views": 448848,
+  "date": "2026-12-13",
   "lang": "en"
  }
 ]
