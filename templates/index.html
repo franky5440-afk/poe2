@@ -88,11 +88,29 @@
       <h2>三大來源 Top 10 Build</h2>
       <span class="meta-time" data-meta="builds"></span>
     </div>
-    <div class="controls">
-      <div class="pill-group" data-source-for="builds">
-        <button class="pill active" data-source="mobalytics">Mobalytics</button>
-        <button class="pill" data-source="maxroll">Maxroll</button>
-        <button class="pill" data-source="poeninja">poe.ninja</button>
+    <div id="ascStats" class="asc-stats" aria-label="升華跨來源對照"></div>
+    <div class="controls build-controls">
+      <div class="filter-row">
+        <input type="search" id="buildFilterText" class="filter-text" placeholder="即時篩選 BD 關鍵字…" autocomplete="off">
+        <select id="buildFilterClass" class="filter-select" aria-label="職業／升華"><option value="">全部職業／升華</option></select>
+        <select id="buildFilterStage" class="filter-select" aria-label="階段">
+          <option value="">全部階段</option>
+          <option value="starter">開荒 Starter</option>
+          <option value="leveling">練等 Leveling</option>
+          <option value="endgame">終局 Endgame</option>
+        </select>
+        <select id="buildFilterSource" class="filter-select" aria-label="來源">
+          <option value="">全部來源</option>
+          <option value="mobalytics">Mobalytics</option>
+          <option value="maxroll">Maxroll</option>
+          <option value="poeninja">poe.ninja</option>
+        </select>
+        <select id="buildSort" class="filter-select" aria-label="排序">
+          <option value="updated">依更新日</option>
+          <option value="share">依 poe.ninja 占比</option>
+          <option value="rank">依來源排名</option>
+        </select>
+        <label class="filter-check"><input type="checkbox" id="buildFilterCurrent" checked> 只看當季</label>
       </div>
       <p class="source-hint" id="buildHint"></p>
     </div>
@@ -110,6 +128,7 @@
         <button class="pill" data-lang="en">English</button>
         <button class="pill" data-lang="ja">日本語</button>
       </div>
+      <label class="filter-check"><input type="checkbox" id="hotQualityOnly"> 只看實測／教學</label>
     </div>
     <div class="video-grid" id="hotGrid"></div>
   </section>
@@ -125,6 +144,7 @@
         <button class="pill" data-lang="en">English</button>
         <button class="pill" data-lang="ja">日本語</button>
       </div>
+      <label class="filter-check"><input type="checkbox" id="newQualityOnly"> 只看實測／教學</label>
     </div>
     <div class="video-grid" id="newGrid"></div>
   </section>
@@ -173,6 +193,12 @@
   </section>
 </main>
 
+<div id="drawerBackdrop" class="drawer-backdrop hidden"></div>
+<aside id="buildDrawer" class="build-drawer hidden" role="dialog" aria-modal="true" aria-label="BD 詳情">
+  <button class="drawer-close" id="drawerClose" aria-label="關閉">✕</button>
+  <div id="drawerBody"></div>
+</aside>
+
 <footer class="site-footer">
   <p>資料每日自動更新 · BD 來源：Mobalytics / Maxroll / poe.ninja</p>
   <p id="lastRun"></p>
@@ -186,16 +212,15 @@
   let ticking = false;
 
   const updateHero = () => {
-    const range = Math.max(hero.offsetHeight - window.innerHeight, 1);
-    const progress = Math.min(Math.max(window.scrollY / range, 0), 1);
+    const progress = Math.min(Math.max(window.scrollY / (window.innerHeight * 0.6), 0), 1);
     root.style.setProperty("--hero-progress", progress.toFixed(4));
     root.style.setProperty("--title-opacity", Math.max(0, 1 - progress * 2.4).toFixed(4));
-    root.style.setProperty("--town-y", `${-progress * 18}vh`);
+    root.style.setProperty("--town-y", `${-progress * 8}vh`);
     root.style.setProperty("--town-scale", (1 + progress * .08).toFixed(4));
     root.style.setProperty("--town-height", `${100 + progress * 10}vh`);
     root.style.setProperty("--frame-x", `${progress * 18}vw`);
-    root.style.setProperty("--cards-y", `${(1 - progress) * 24}vh`);
-    root.style.setProperty("--cards-opacity", Math.min(1, progress * 2.2).toFixed(4));
+    root.style.setProperty("--cards-y", "0vh");
+    root.style.setProperty("--cards-opacity", "1");
     ticking = false;
   };
   window.addEventListener("scroll", () => {

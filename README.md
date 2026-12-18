@@ -23,13 +23,13 @@ python3 -m venv venv
 
 | 分頁 | 內容 | 資料檔 |
 |------|------|--------|
-| 十大 BD | 三大來源各取前 10 Build，子分頁切換：Mobalytics（站方熱門）、Maxroll（官方攻略團最新指南）、poe.ninja（現行聯盟天梯使用率前十升華） | `data/builds_{mobalytics,maxroll,poeninja}.json` |
-| 熱門影片 TOP10 | YouTube 每日熱門攻略影片（依觀看數），分中文、英文、日文區 | `data/videos_hot_{zh,en,ja}.json` |
+| 十大 BD | 三大來源各取前 10 Build 合併成統一列表，可依職業／升華、階段（開荒／練等／終局）、來源篩選，預設只看當季；點卡片開詳情抽屜（摘要＋poe.ninja 同升華占比＋相關影片），再跳原站看完整攻略。BD 區頂部有升華跨來源對照圖表 | `data/builds_{mobalytics,maxroll,poeninja}.json` |
+| 熱門影片 TOP10 | YouTube 每日熱門攻略影片（依觀看數），分中文、英文、日文區；標題自動標籤（實測／開荒／懶人包／終局／教學），可切換只看實測／教學 | `data/videos_hot_{zh,en,ja}.json` |
 | 最新影片 | YouTube 每日最新發布攻略影片各 10 部，分中文、英文、日文區 | `data/videos_new_{zh,en,ja}.json` |
 | 巴哈討論區 | 巴哈姆特流亡黯道 PoE 2 哈啦板（bsn=82273）最新 10 篇討論（已排除置頂公告） | `data/bahamut.json` |
 | X 推文 | X（Twitter）上含「PoE2 / Path of Exile 2 / 流亡黯道」的相關推文與官方 @pathofexile 動態，累積式，分中文、英文、日文區 | `data/tweets_{zh,en,ja}.json` |
 
-頂部搜尋框可跨全部內容（BD＋影片＋討論＋推文）以關鍵字搜尋。
+頂部搜尋框可跨全部內容（BD＋影片＋討論＋推文）以關鍵字搜尋。BD 卡顯示來源／patch 徽章與「X 天前更新」，舊版資料標灰。
 
 ## 每日更新
 

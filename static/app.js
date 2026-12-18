@@ -1,14 +1,16 @@
-const SOURCE_HINTS = {
-  mobalytics: "Mobalytics 站方熱門精選 BD，依站內排序取前 10",
-  maxroll: "Maxroll 官方攻略團隊 BD 指南，依最新更新排序取前 10",
-  poeninja: "poe.ninja 天梯統計：現行軟核聯盟使用率前 10 升華（占比為全聯盟角色百分比）",
+const SOURCE_LABELS = {
+  mobalytics: "Mobalytics",
+  maxroll: "Maxroll",
+  poeninja: "poe.ninja",
 };
+const STAGE_LABELS = { starter: "開荒", leveling: "練等", endgame: "終局" };
 
 const state = {
   data: null,
-  buildsSource: "mobalytics",
   hotLang: "zh", newLang: "zh", tweetsLang: "zh",
   activeTab: "builds",
+  buildFilter: { text: "", cls: "", stage: "", source: "", currentOnly: true, sort: "updated" },
+  hotQualityOnly: false, newQualityOnly: false,
 };
 const $ = (s) => document.querySelector(s);
 const $$ = (s) => document.querySelectorAll(s);
@@ -27,50 +29,176 @@ function fmtViews(n) {
   return n + " 觀看";
 }
 
+function fmtDaysAgo(n) {
+  if (typeof n !== "number") return "";
+  if (n <= 0) return "今天更新";
+  if (n === 1) return "昨天更新";
+  return `${n} 天前更新`;
+}
+
 const EXT_ICON = '<svg class="ext-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="M15 3h6v6"/><path d="M10 14L21 3"/></svg>';
 
+function trendHtml(trend) {
+  return trend === 1 ? '<span class="trend up">↗ 上升</span>'
+    : trend === -1 ? '<span class="trend down">↘ 下降</span>'
+    : trend === 0 ? '<span class="trend flat">→ 持平</span>' : "";
+}
+
+/* ---------- BD 卡片（統一列表） ---------- */
 function buildCard(b) {
-  const tags = (b.tags || []).slice(0, 4)
-    .map((t) => `<span class="tag">${esc(t)}</span>`).join("");
+  const badges = [
+    `<span class="badge badge-source badge-${esc(b.source)}">${esc(SOURCE_LABELS[b.source] || b.source)}</span>`,
+    b.patch ? `<span class="badge ${b.is_current_patch ? "badge-patch" : "badge-stale"}">${esc(b.patch)}${b.is_current_patch ? "" : "（舊版）"}</span>` : "",
+    ...(b.stage || []).map((s) => `<span class="badge badge-stage">${esc(STAGE_LABELS[s] || s)}</span>`),
+  ].join("");
   const sub = [
-    b.author ? `👤 ${esc(b.author)}` : "",
-    b.updated ? `🕒 ${esc(b.updated)}` : "",
-    b.patch ? `⭐ ${esc(b.patch)}` : "",
+    b.class_name || b.ascendancy ? `<span>${esc([b.class_name, b.ascendancy].filter(Boolean).join(" · "))}</span>` : "",
+    b.author ? `<span>👤 ${esc(b.author)}</span>` : "",
+    typeof b.updated_days_ago === "number" ? `<span>🕒 ${fmtDaysAgo(b.updated_days_ago)}</span>` : "",
+    typeof b.share_pct === "number" ? `<span>poe.ninja 占比 ${b.share_pct.toFixed(2)}%</span>${trendHtml(b.trend)}` : "",
+    b.source === "poeninja" && typeof b.total_chars === "number" ? `<span>樣本 ${b.total_chars.toLocaleString()} 角色</span>` : "",
   ].filter(Boolean).join("");
-  return `<article class="build-card">
-    <span class="rank-badge">${b.rank}</span>
+  const stale = b.is_current_patch === false ? " is-stale" : "";
+  return `<article class="build-card${stale}" data-build-id="${esc(b.id)}" tabindex="0" role="button" aria-label="查看 BD 詳情：${esc(b.title)}">
+    <span class="rank-badge">${b.rank ?? ""}</span>
     <div class="build-main">
-      <h4><a href="${esc(b.url)}" target="_blank" rel="noopener noreferrer">${esc(b.title)}</a></h4>
+      <h4>${esc(b.title)}</h4>
+      <div class="card-foot">${badges}</div>
       ${sub ? `<div class="thread-sub">${sub}</div>` : ""}
-      ${tags ? `<div class="card-foot">${tags}</div>` : ""}
     </div>
   </article>`;
 }
 
-function metaCard(m, maxPct) {
-  const pct = typeof m.share_pct === "number" ? m.share_pct : 0;
-  const w = maxPct > 0 ? Math.max(4, Math.round((pct / maxPct) * 100)) : 0;
-  const trend = m.trend === 1
-    ? '<span class="trend up">↗ 上升</span>'
-    : m.trend === -1
-      ? '<span class="trend down">↘ 下降</span>'
-      : '<span class="trend flat">→ 持平</span>';
-  return `<article class="meta-card">
-    <span class="rank-badge">${m.rank}</span>
-    <div class="build-main">
-      <h4><a href="${esc(m.url)}" target="_blank" rel="noopener noreferrer">${esc(m.title)}</a></h4>
-      <div class="share-bar"><span style="width:${w}%"></span></div>
-      <div class="thread-sub">
-        <span>${pct.toFixed(2)}% 使用率</span>${trend}
-        <span>聯盟：${esc(m.league || "")}</span>
-        ${typeof m.total_chars === "number" ? `<span>樣本 ${m.total_chars.toLocaleString()} 角色</span>` : ""}
-      </div>
-    </div>
-  </article>`;
+function filteredBuilds() {
+  const f = state.buildFilter;
+  let list = (state.data.builds_all || []).filter((b) => {
+    if (f.currentOnly && !b.is_current_patch) return false;
+    if (f.source && b.source !== f.source) return false;
+    if (f.stage && !(b.stage || []).includes(f.stage)) return false;
+    if (f.cls && b.class_name !== f.cls && b.ascendancy !== f.cls) return false;
+    if (f.text) {
+      const hay = [b.title, b.author, b.class_name, b.ascendancy, b.patch,
+        SOURCE_LABELS[b.source], ...(b.tags || [])].join(" ").toLowerCase();
+      if (!f.text.toLowerCase().split(/\s+/).every((w) => hay.includes(w))) return false;
+    }
+    return true;
+  });
+  if (f.sort === "share") {
+    list.sort((a, b) => (b.share_pct ?? -1) - (a.share_pct ?? -1));
+  } else if (f.sort === "rank") {
+    list.sort((a, b) => String(a.source).localeCompare(String(b.source)) || (a.rank ?? 99) - (b.rank ?? 99));
+  } else {
+    list.sort((a, b) => (a.updated_days_ago ?? 9999) - (b.updated_days_ago ?? 9999)
+      || (b.share_pct ?? -1) - (a.share_pct ?? -1));
+  }
+  return list;
 }
 
+function renderAscStats() {
+  const stats = (state.data.ascendancy_stats || []).slice(0, 8);
+  const el = $("#ascStats");
+  if (!stats.length) { el.innerHTML = ""; return; }
+  const maxCount = Math.max(...stats.map((s) => s.count));
+  el.innerHTML = `<h3 class="asc-stats-title">這季主流升華（跨三來源出現次數）</h3>` + stats.map((s) => `
+    <div class="asc-row">
+      <span class="asc-name">${esc(s.ascendancy)}</span>
+      <span class="asc-bar"><span style="width:${Math.round((s.count / maxCount) * 100)}%"></span></span>
+      <span class="asc-num">${s.count} 次${typeof s.share_pct === "number" ? ` · 占比 ${s.share_pct.toFixed(2)}%` : ""}</span>
+      ${trendHtml(s.trend)}
+    </div>`).join("");
+}
+
+function renderBuilds() {
+  const list = filteredBuilds();
+  const total = (state.data.builds_all || []).length;
+  $("#buildHint").textContent =
+    `三來源合併 ${total} 筆，篩選後 ${list.length} 筆。點卡片看摘要，再決定要不要去原站抄作業。`;
+  $("#buildList").innerHTML = list.length
+    ? list.map(buildCard).join("")
+    : '<p class="empty-msg">沒有符合篩選的 BD，試著放寬條件（例如取消「只看當季」）。</p>';
+}
+
+function initBuildFilters() {
+  const sel = $("#buildFilterClass");
+  const names = [...new Set((state.data.builds_all || [])
+    .flatMap((b) => [b.class_name, b.ascendancy]).filter(Boolean))].sort();
+  sel.innerHTML = '<option value="">全部職業／升華</option>'
+    + names.map((n) => `<option value="${esc(n)}">${esc(n)}</option>`).join("");
+  const bind = (id, key, parse = (v) => v) => {
+    $(id).addEventListener("input", (e) => {
+      state.buildFilter[key] = parse(e.target.type === "checkbox" ? e.target.checked : e.target.value);
+      renderBuilds();
+    });
+  };
+  bind("#buildFilterText", "text");
+  bind("#buildFilterClass", "cls");
+  bind("#buildFilterStage", "stage");
+  bind("#buildFilterSource", "source");
+  bind("#buildSort", "sort");
+  bind("#buildFilterCurrent", "currentOnly");
+}
+
+/* ---------- BD 詳情抽屜 ---------- */
+function relatedVideos(b) {
+  const keys = [b.ascendancy, b.class_name,
+    ...String(b.title || "").split(/[\s/[\]()\-–—:：]+/).filter((w) => w.length >= 4)]
+    .filter(Boolean).map((k) => k.toLowerCase());
+  const all = ["zh", "en", "ja"].flatMap((l) => [
+    ...(state.data[`videos_hot_${l}`] || []),
+    ...(state.data[`videos_new_${l}`] || []),
+  ]);
+  const seen = new Set();
+  return all.filter((v) => {
+    if (seen.has(v.video_id)) return false;
+    const t = String(v.title || "").toLowerCase();
+    if (!keys.some((k) => t.includes(k))) return false;
+    seen.add(v.video_id);
+    return true;
+  }).slice(0, 4);
+}
+
+function openDrawer(b) {
+  const rows = [
+    ["來源", SOURCE_LABELS[b.source] || b.source],
+    ["職業／升華", [b.class_name, b.ascendancy].filter(Boolean).join(" · ")],
+    ["階段", (b.stage || []).map((s) => STAGE_LABELS[s] || s).join("、")],
+    ["主技能", b.main_skill],
+    ["預算", b.budget],
+    ["作者", b.author],
+    ["Patch", b.patch ? `${b.patch}${b.is_current_patch ? "（當季）" : "（舊版）"}` : ""],
+    ["更新", [b.updated, fmtDaysAgo(b.updated_days_ago)].filter(Boolean).join(" · ")],
+    ["poe.ninja 同升華占比", typeof b.share_pct === "number"
+      ? `${b.share_pct.toFixed(2)}% ${b.trend === 1 ? "↗ 上升" : b.trend === -1 ? "↘ 下降" : b.trend === 0 ? "→ 持平" : ""}` : ""],
+    ["標籤", (b.tags || []).join("、")],
+  ].filter(([, v]) => v);
+  const vids = relatedVideos(b);
+  $("#drawerBody").innerHTML = `
+    <h3 class="drawer-title">${esc(b.title)}</h3>
+    <dl class="drawer-rows">
+      ${rows.map(([k, v]) => `<div class="drawer-row"><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("")}
+    </dl>
+    ${vids.length ? `<h4 class="drawer-subtitle">相關影片</h4>
+      <ul class="drawer-videos">${vids.map((v) => `
+        <li><a href="${esc(v.url)}" target="_blank" rel="noopener noreferrer">${esc(v.title)}</a>
+        <span class="drawer-video-meta">${esc(v.channel)}${v.views != null ? ` · ${fmtViews(v.views)}` : ""}</span></li>`).join("")}
+      </ul>` : ""}
+    <a class="drawer-cta" href="${esc(b.url)}" target="_blank" rel="noopener noreferrer">
+      去 ${esc(SOURCE_LABELS[b.source] || "原站")} 看完整攻略 ↗</a>`;
+  $("#buildDrawer").classList.remove("hidden");
+  $("#drawerBackdrop").classList.remove("hidden");
+  $("#drawerClose").focus();
+}
+
+function closeDrawer() {
+  $("#buildDrawer").classList.add("hidden");
+  $("#drawerBackdrop").classList.add("hidden");
+}
+
+/* ---------- 影片 ---------- */
 function videoCard(v, rank) {
   const vid = esc(v.video_id);
+  const labels = (v.labels || []).map((l) =>
+    `<span class="badge badge-video">${esc(l)}</span>`).join("");
   return `<article class="video-card">
     <a class="thumb-link" href="${esc(v.url)}" target="_blank" rel="noopener noreferrer">
       <img class="thumb" src="https://i.ytimg.com/vi/${vid}/mqdefault.jpg" alt="" loading="lazy" referrerpolicy="no-referrer">
@@ -79,6 +207,7 @@ function videoCard(v, rank) {
     </a>
     <div class="video-info">
       <h4><a href="${esc(v.url)}" target="_blank" rel="noopener noreferrer">${esc(v.title)}</a></h4>
+      ${labels ? `<div class="card-foot">${labels}</div>` : ""}
       <div class="video-meta">
         <span class="lang-flag">${v.lang === "zh" ? "中文" : v.lang === "ja" ? "日文" : "EN"}</span>
         <span>${esc(v.channel)}</span>
@@ -94,28 +223,18 @@ document.addEventListener("error", (e) => {
   if (img.tagName === "IMG" && img.classList.contains("thumb")) img.style.visibility = "hidden";
 }, true);
 
-/* ---------- renders ---------- */
-function renderBuilds() {
-  const src = state.buildsSource;
-  $("#buildHint").textContent = SOURCE_HINTS[src] || "";
-  const list = state.data[`builds_${src}`] || [];
-  if (!list.length) {
-    $("#buildList").innerHTML = '<p class="empty-msg">此來源尚無資料，等待下次每日掃描。</p>';
-    return;
-  }
-  if (src === "poeninja") {
-    const maxPct = Math.max(...list.map((m) => m.share_pct || 0));
-    $("#buildList").innerHTML = list.map((m) => metaCard(m, maxPct)).join("");
-  } else {
-    $("#buildList").innerHTML = list.map(buildCard).join("");
-  }
+function qualityFilter(list, only) {
+  if (!only) return list;
+  return list.filter((v) => (v.labels || []).some((l) => l === "實測" || l === "教學"));
 }
 
 function renderVideos() {
-  const hot = state.data[`videos_hot_${state.hotLang}`] || [];
-  const fresh = state.data[`videos_new_${state.newLang}`] || [];
-  $("#hotGrid").innerHTML = hot.length ? hot.map((v, i) => videoCard(v, i + 1)).join("") : '<p class="empty-msg">尚無資料。</p>';
-  $("#newGrid").innerHTML = fresh.length ? fresh.map((v) => videoCard(v)).join("") : '<p class="empty-msg">尚無資料。</p>';
+  const hot = qualityFilter(state.data[`videos_hot_${state.hotLang}`] || [], state.hotQualityOnly);
+  const fresh = qualityFilter(state.data[`videos_new_${state.newLang}`] || [], state.newQualityOnly);
+  $("#hotGrid").innerHTML = hot.length ? hot.map((v, i) => videoCard(v, i + 1)).join("")
+    : '<p class="empty-msg">此區沒有實測／教學標籤的影片，取消勾選看全部。</p>';
+  $("#newGrid").innerHTML = fresh.length ? fresh.map((v) => videoCard(v)).join("")
+    : '<p class="empty-msg">此區沒有實測／教學標籤的影片，取消勾選看全部。</p>';
 }
 
 function renderBahamut() {
@@ -171,12 +290,12 @@ function localSearch(raw) {
     const hay = keys.map((k) => Array.isArray(item[k]) ? item[k].join(" ") : String(item[k] || "")).join(" ").toLowerCase();
     return words.every((w) => hay.includes(w));
   };
-  const builds = [...(state.data.builds_mobalytics || []), ...(state.data.builds_maxroll || []), ...(state.data.builds_poeninja || [])]
-    .filter((b) => m(b, ["title", "author", "source", "classes", "tags", "league", "patch"])).slice(0, 30);
+  const builds = (state.data.builds_all || [])
+    .filter((b) => m(b, ["title", "author", "source", "class_name", "ascendancy", "tags", "league", "patch"])).slice(0, 30);
   const hot = [...(state.data.videos_hot_zh || []), ...(state.data.videos_hot_en || []), ...(state.data.videos_hot_ja || [])]
-    .filter((v) => m(v, ["title", "channel", "lang"])).slice(0, 20);
+    .filter((v) => m(v, ["title", "channel", "lang", "labels"])).slice(0, 20);
   const fresh = [...(state.data.videos_new_zh || []), ...(state.data.videos_new_en || []), ...(state.data.videos_new_ja || [])]
-    .filter((v) => m(v, ["title", "channel", "lang"])).slice(0, 20);
+    .filter((v) => m(v, ["title", "channel", "lang", "labels"])).slice(0, 20);
   const baha = (state.data.bahamut || [])
     .filter((b) => m(b, ["title", "snippet", "author", "source"])).slice(0, 20);
   const tweets = [...(state.data.tweets_zh || []), ...(state.data.tweets_en || []), ...(state.data.tweets_ja || [])]
@@ -191,7 +310,7 @@ async function doSearch(q) {
   const r = localSearch(q);
   $("#searchTitle").textContent = `「${q}」搜尋結果：共 ${r.total} 筆`;
   let html = "";
-  if (r.builds.length) html += `<h3 class="group-title">Build（${r.builds.length}）</h3><div class="build-list">${r.builds.map((b) => b.source === "poeninja" ? metaCard(b, 20) : buildCard(b)).join("")}</div>`;
+  if (r.builds.length) html += `<h3 class="group-title">Build（${r.builds.length}）</h3><div class="build-list">${r.builds.map(buildCard).join("")}</div>`;
   if (r.hot.length) html += `<h3 class="group-title">熱門影片（${r.hot.length}）</h3><div class="video-grid">${r.hot.map((v) => videoCard(v)).join("")}</div>`;
   if (r.new.length) html += `<h3 class="group-title">最新影片（${r.new.length}）</h3><div class="video-grid">${r.new.map((v) => videoCard(v)).join("")}</div>`;
   if (r.bahamut.length) html += `<h3 class="group-title">巴哈討論（${r.bahamut.length}）</h3><div class="thread-list">${r.bahamut.map((b) => `
@@ -220,27 +339,42 @@ function switchView(name) {
   $(`#view-${name}`).classList.remove("hidden");
   $$(".tab").forEach((t) => t.classList.toggle("active", t.dataset.tab === name));
 }
+window.switchView = switchView;
 
 /* ---------- init ---------- */
 document.addEventListener("DOMContentLoaded", async () => {
   state.data = await (await fetch("data/site.json")).json();
-  renderBuilds(); renderVideos(); renderBahamut(); renderTweets(); renderMeta();
+  initBuildFilters();
+  renderAscStats(); renderBuilds(); renderVideos(); renderBahamut(); renderTweets(); renderMeta();
 
   $$(".tab").forEach((t) => t.addEventListener("click", () => switchView(t.dataset.tab)));
 
   document.addEventListener("click", (e) => {
+    const card = e.target.closest(".build-card[data-build-id]");
+    if (card) {
+      const b = (state.data.builds_all || []).find((x) => x.id === card.dataset.buildId);
+      if (b) openDrawer(b);
+      return;
+    }
     const pill = e.target.closest(".pill");
     if (!pill) return;
     pill.closest(".pill-group").querySelectorAll(".pill").forEach((p) => p.classList.remove("active"));
     pill.classList.add("active");
-    if (pill.dataset.source) {
-      state.buildsSource = pill.dataset.source;
-      renderBuilds();
-    } else {
-      state[`${pill.closest(".pill-group").dataset.langFor}Lang`] = pill.dataset.lang;
-      renderVideos(); renderTweets();
+    state[`${pill.closest(".pill-group").dataset.langFor}Lang`] = pill.dataset.lang;
+    renderVideos(); renderTweets();
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") closeDrawer();
+    if ((e.key === "Enter" || e.key === " ") && e.target.classList?.contains("build-card")) {
+      e.preventDefault();
+      const b = (state.data.builds_all || []).find((x) => x.id === e.target.dataset.buildId);
+      if (b) openDrawer(b);
     }
   });
+  $("#drawerClose").addEventListener("click", closeDrawer);
+  $("#drawerBackdrop").addEventListener("click", closeDrawer);
+  $("#hotQualityOnly").addEventListener("change", (e) => { state.hotQualityOnly = e.target.checked; renderVideos(); });
+  $("#newQualityOnly").addEventListener("change", (e) => { state.newQualityOnly = e.target.checked; renderVideos(); });
 
   $("#searchForm").addEventListener("submit", (e) => { e.preventDefault(); doSearch($("#searchInput").value); });
   $("#clearSearch").addEventListener("click", () => { $("#searchInput").value = ""; switchView(state.activeTab); });

@@ -94,6 +94,18 @@ const CONTRACT = `(async () => {
     return edgeCheck(r, "right", vw);
   });
 
+  check("C12 hero 高度 ≤100vh 且 CTA 卡初次載入就可見（2026-12-18 瘦身）", () => {
+    const h = document.querySelector("#hero");
+    if (!h) return "找不到 #hero";
+    if (h.offsetHeight > window.innerHeight + 1)
+      return \`hero 高 \${h.offsetHeight}px > 視窗高 \${window.innerHeight}px\`;
+    const card = document.querySelector("#hero .cta-card");
+    const op = parseFloat(getComputedStyle(document.querySelector(".cta-grid")).opacity);
+    if (!(op > 0.9)) return \`CTA grid opacity=\${op}，初次載入看不到卡片\`;
+    const r = card.getBoundingClientRect();
+    return r.top < window.innerHeight ? true : "第一張 CTA 卡不在首屏內";
+  });
+
   // ── 契約：hero 行為 ──
   const hero = document.querySelector("#hero");
   if (hero) {
@@ -260,6 +272,10 @@ const narrowContract = (label) => `(async () => {
   else if (bl.left > 1) { ok = false; detail = \`左邊框沒貼左緣（left=\${bl.left.toFixed(0)}）\`; }
   else if (br.right < vw - 1) { ok = false; detail = \`右邊框沒貼右緣（right=\${br.right.toFixed(0)}, vw=\${vw}）\`; }
   push("C8 ${label} 左右巨蛇貼齊兩緣可見", ok, detail);
+  const heroEl = document.querySelector("#hero");
+  const heroH = heroEl ? heroEl.offsetHeight : 0;
+  push("C13 ${label} hero 高度 ≤65vh", heroH > 0 && heroH <= window.innerHeight * 0.65 + 1,
+       \`hero 高 \${heroH}px，視窗高 \${window.innerHeight}px\`);
 
   // 同一組尺寸下也要驗「沒被放大到只剩局部」—— iPad 直式就是栽在這裡
   const drawn = async (el) => {

@@ -219,9 +219,15 @@ def moba_item(doc):
     by_group = {}
     for t in ((doc.get("tags") or {}).get("data") or []):
         by_group.setdefault(t.get("groupSlug"), []).append(t.get("name") or "")
-    ascendancy = (by_group.get("ascendancy") or by_group.get("class") or [""])[0]
+    ascendancy = (by_group.get("ascendancy") or [""])[0]
+    base_class = (by_group.get("class") or [""])[0]
+    if not ascendancy and base_class:
+        ascendancy = base_class
     patch = (by_group.get("patch") or [None])[0]
-    tags = [t for t in by_group.get("build-type", []) if t]
+    # build-type 之外的標籤群組（SSF/Budget 等）也保留，build 階段再正規化；
+    # 群組名若與預期不同也只是多收標籤，不會壞（2026-12-18 重構 T0）
+    skip_groups = {"patch", "ascendancy", "class", "vefified"}
+    tags = [t for g, names in by_group.items() if g not in skip_groups for t in names if t]
     updated = None
     raw = doc.get("updatedAt") or ""
     if raw:
@@ -236,7 +242,7 @@ def moba_item(doc):
         "author": author,
         "updated": updated,
         "patch": patch,
-        "classes": [ascendancy] if ascendancy else [],
+        "classes": [c for c in dict.fromkeys([base_class, ascendancy]) if c],
         "tags": tags,
         "source": "mobalytics",
         "found_date": now_str()[:10],

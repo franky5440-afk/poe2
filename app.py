@@ -4,6 +4,8 @@ from pathlib import Path
 
 from flask import Flask, jsonify, render_template, request, send_from_directory
 
+from build_site import enrich
+
 BASE = Path(__file__).resolve().parent
 DATA = BASE / "data"
 
@@ -37,7 +39,7 @@ def index():
 @app.get("/api/data")
 def api_data():
     out = {s: load(s) for s in SECTIONS}
-    return jsonify(out)
+    return jsonify(enrich(out))
 
 
 def match(item, q):

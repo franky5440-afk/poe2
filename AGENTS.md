@@ -41,6 +41,7 @@ scraper.py ──> data/*.json ──> build_site.py ──> site/（靜態站�
 - 查詢用 `userGeneratedDocuments(input, page)`；篩選條件寫在 `MOBA_FILTER_TAGS`，跟站上預設一致（見頁面 SSR 的 `discovery.initialState`）：`build-type=end-game-type`、`vefified=expert-verification`（注意官方就是拼成 `vefified`）、`patch=defaultValue`、`sortBy=TRENDING`、`publishedTimeframe=ALL`
 - **patch 一定要用 `defaultValue` 不要寫死版本 slug**（現行是 `0-5-rota`），這樣新賽季開了不必改程式
 - **BD 連結要用 `featured.slug`，不是 `slugifiedName`**：實測 `/poe-2/builds/{slugifiedName}` 會 404
+- 2026-12-18 重構 T0：原想探測 GraphQL 能否多拿主技能/預算欄位，但執行環境 proxy 擋直連 mobalytics.gg、無法實測；改採安全擴充——`moba_item()` 保留 build-type 以外標籤群組（SSF/Budget 等，群組名不符也只是多收標籤）、`classes` 同時放基礎職業與升華。主技能/預算欄位**未證實存在**，不要假設
 
 ### Maxroll BD
 - 直接 requests 可抓，伺服器端渲染完整 HTML；文章卡用 `article` + `a[href^="/poe2/build-guides/"]` 定位
@@ -103,6 +104,14 @@ git add data/ && git -c core.editor=true rebase --continue && git push
 ```
 
 4. repo 必須保持 public（免費 Pages 限制），資料皆為公開網頁內容無敏感性問題
+
+## BD 正規化（2026-12-18 重構，build_site.py enrich()）
+
+- 正規化只發生在產出的 `site.json`（`builds_all`、`ascendancy_stats`、影片 `labels`），**不回寫 data/ 原始快照**；app.py import 同一支 `enrich()`
+- 欄位慣例：Mobalytics `classes` 是升華（新版 scraper 同時放基礎職業）、Maxroll `classes` 是基礎職業且升華在 tags、poe.ninja 標題即升華。`ASCENDANCY_CLASS` 對照表在 build_site.py，新升華出現要補
+- `is_current_patch`：以三來源 patch 版號最大值為當季；poe.ninja 永遠當季。Maxroll 賽季末停更時會整批變舊版並被預設篩選隱藏，這是刻意的
+- 前端 BD 列表是統一列表＋篩選（不再有來源子分頁）；點卡開詳情抽屜，外連只在抽屜底部
+- hero 高度：桌機 100vh、≤820px 為 60vh，CTA 卡初次載入即可見（tests/hero_contract.mjs C12/C13 把關）
 
 ## 前端呈現規則
 
