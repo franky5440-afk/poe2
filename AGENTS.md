@@ -112,6 +112,7 @@ git add data/ && git -c core.editor=true rebase --continue && git push
 - `is_current_patch`：以三來源 patch 版號最大值為當季；poe.ninja 永遠當季。Maxroll 賽季末停更時會整批變舊版並被預設篩選隱藏，這是刻意的
 - 前端 BD 列表是統一列表＋篩選（不再有來源子分頁）；點卡開詳情抽屜，外連只在抽屜底部
 - hero 高度：桌機 100vh、≤820px 為 60vh，CTA 卡初次載入即可見（tests/hero_contract.mjs C12/C13 把關）
+- hero 背景（2026-12-18 改版，Frank 選定 F 夜霧月光版）：`static/hero.mp4`（1280×720、10 秒、H.264 無音軌、CRF 28 preset slow、faststart、約 0.9MB）＋ `static/hero-poster.webp`（結尾定格幀含字樣）。影片內已有 PATH OF EXILE 2 字樣，HTML 的 h2 只留 visually-hidden 語意；播一次停最後一幀、**不 loop**；prefers-reduced-motion 不自動播、顯示 poster。舊四層場景圖（static/scene/*.webp）與 tests/scene_assets.py 已移除，不要復活。原始生成檔不在 repo 內（Muse video 專案 6cdddf4d），要重壓縮需向 Frank/Mia 要原檔
 
 ## 前端呈現規則
 
@@ -122,7 +123,7 @@ git add data/ && git -c core.editor=true rebase --continue && git push
 
 1. `./venv/bin/python -c "import ast; ast.parse(open('scraper.py').read())"` — Python 語法
 2. `node --check static/app.js` — JS 語法
-3. **`node tests/hero_contract.mjs` — 站台契約，必須全綠**（含 hero 三層結構、
+3. **`node tests/hero_contract.mjs` — 站台契約，必須全綠**（含 hero 影片/poster、
    5 張 CTA 卡對應、以及「初次載入內容區就可見」的回歸保護）。不需額外套件，
    它會自己建站、起 server、驅動本機 Chrome headless
 4. 跑 scraper 後檢查各區筆數與語言誤配 = 0

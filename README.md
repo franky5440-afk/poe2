@@ -29,6 +29,8 @@ python3 -m venv venv
 | 巴哈討論區 | 巴哈姆特流亡黯道 PoE 2 哈啦板（bsn=82273）最新 10 篇討論（已排除置頂公告） | `data/bahamut.json` |
 | X 推文 | X（Twitter）上含「PoE2 / Path of Exile 2 / 流亡黯道」的相關推文與官方 @pathofexile 動態，累積式，分中文、英文、日文區 | `data/tweets_{zh,en,ja}.json` |
 
+首頁 hero 是 10 秒影片背景（`static/hero.mp4`，夜霧月光版：左蛇頭特寫 → 拉遠往中間推 → 雙蛇門框夾破敗城鎮 → 定格浮現 PATH OF EXILE 2 字樣），播一次停在最後一幀不 loop；`static/hero-poster.webp` 是結尾定格圖，作 poster 與 prefers-reduced-motion 時的靜態畫面。
+
 頂部搜尋框可跨全部內容（BD＋影片＋討論＋推文）以關鍵字搜尋。BD 卡顯示來源／patch 徽章與「X 天前更新」，舊版資料標灰。
 
 ## 每日更新

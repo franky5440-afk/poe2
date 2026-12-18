@@ -12,13 +12,13 @@
 <body>
 <section id="hero" class="hero-cinema" aria-label="PoE2 cinematic introduction">
   <div class="hero-stage">
-    <div class="scene-img scene-sky" aria-hidden="true"></div>
-    <div class="scene-img scene-town" aria-hidden="true"></div>
-    <div class="scene-img scene-frame-left" aria-hidden="true"></div>
-    <div class="scene-img scene-frame-right" aria-hidden="true"></div>
+    <video class="hero-video" autoplay muted playsinline preload="auto"
+           poster="static/hero-poster.webp" aria-hidden="true" tabindex="-1">
+      <source src="static/hero.mp4" type="video/mp4">
+    </video>
     <div class="hero-shade" aria-hidden="true"></div>
     <div class="hero-content">
-      <h2 class="hero-title" data-text="PATH OF EXILE 2">PATH OF EXILE 2</h2>
+      <h2 class="hero-title visually-hidden">PATH OF EXILE 2</h2>
       <p class="hero-prompt">SCROLL TO EXPLORE</p>
       <div class="cta-grid" aria-label="Explore PoE2 content">
         <button class="cta-card" type="button" data-tab="builds"><span class="cta-index">01</span><span>三大來源 Top 10 Build</span><span class="cta-arrow">↗</span></button>
@@ -211,14 +211,17 @@
   const cards = document.querySelectorAll("#hero .cta-card");
   let ticking = false;
 
+  // hero 背景是影片（蛇頭特寫 -> 雙蛇門框夾城鎮 -> 定格字樣），播一次停在最後一幀，不 loop。
+  // prefers-reduced-motion：不自動播，停在 poster（結尾定格圖）。
+  const video = hero.querySelector(".hero-video");
+  if (video && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    video.removeAttribute("autoplay");
+    video.pause();
+  }
+
   const updateHero = () => {
     const progress = Math.min(Math.max(window.scrollY / (window.innerHeight * 0.6), 0), 1);
     root.style.setProperty("--hero-progress", progress.toFixed(4));
-    root.style.setProperty("--title-opacity", Math.max(0, 1 - progress * 2.4).toFixed(4));
-    root.style.setProperty("--town-y", `${-progress * 8}vh`);
-    root.style.setProperty("--town-scale", (1 + progress * .08).toFixed(4));
-    root.style.setProperty("--town-height", `${100 + progress * 10}vh`);
-    root.style.setProperty("--frame-x", `${progress * 18}vw`);
     root.style.setProperty("--cards-y", "0vh");
     root.style.setProperty("--cards-opacity", "1");
     ticking = false;
