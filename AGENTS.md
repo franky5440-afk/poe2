@@ -141,3 +141,7 @@ git add data/ && git -c core.editor=true rebase --continue && git push
 - 本機 cron 與雲端 Actions 雙排程並存是刻意設計（互為備援），不要移除其中一個
 - `venv/`、`logs/`、`site/` 都不入 git；臨時探測腳本用完即刪，不留根目錄
 - 使用者環境是 2012 年老 iMac：scraper 全程約 3–5 分鐘屬正常（YouTube 完整 extract 與 RSS 佔大宗），三大 BD 站本身只要數秒
+
+### 攻略錦集（2026-12-18 新增，Frank 指定機器人全自動）
+- `data/faq.json` 累積式問答庫，永不覆寫；`scraper.py update_faq()` 每日抓巴哈前 3 頁提問串 + Reddit r/PathOfExile2 hot 當候選（依回覆數排序取 60），交 GitHub Models（`openai/gpt-4o-mini`，免費）挑 20 題、分類（新手入門/BD配裝/終局地圖/通貨交易/Boss機制/系統機制）、寫繁中問答 append。當天已收錄就跳過；來源 URL 必須在候選清單內，程式會驗證過濾。
+- 前提：workflow 要有 `permissions: models: read` 且 scraper step 傳 `GITHUB_TOKEN` env；沒有 token 時 update_faq 跳過不報錯。不要改回 Mia 排程人工整理（Frank 明確要 repo 機器人自動做）。
