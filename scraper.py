@@ -3,6 +3,7 @@ import hashlib
 import html as html_lib
 import json
 import logging
+import os
 import re
 import time
 import xml.etree.ElementTree as ET
@@ -762,6 +763,129 @@ def update_bahamut():
         log.warning("bahamut: no items parsed, keeping previous data")
 
 
+# ---------------------------------------------------------------- 攻略錦集（每日熱門問答）
+# 機器人全自動：抓巴哈提問串 + Reddit 熱門文當候選，交 GitHub Models（免費，
+# workflow 需 permissions: models: read 並把 GITHUB_TOKEN 傳進來）挑 20 題、
+# 分類、寫繁中問答，append 到 data/faq.json 累積保留。沒有 token 就跳過不報錯。
+
+FAQ_CATEGORIES = ("新手入門", "BD配裝", "終局地圖", "通貨交易", "Boss機制", "系統機制")
+FAQ_DAILY = 20
+FAQ_MODEL = os.environ.get("FAQ_MODEL", "openai/gpt-4o-mini")
+QUESTION_HINTS = ("【問題】", "請益", "請問", "?", "？", "怎麼", "如何", "為什麼", "哪裡", "求解", "求助")
+
+
+def faq_candidates():
+    cands = []
+    for page in (1, 2, 3):
+        try:
+            r = requests.get(BAHA_URL, params={"page": page}, headers=UA, timeout=20)
+            r.raise_for_status()
+            for it in parse_baha_rows(r.text):
+                if any(h in it["title"] for h in QUESTION_HINTS):
+                    cands.append({"title": it["title"], "url": it["url"],
+                                  "replies": it["replies"], "snippet": it["snippet"]})
+        except Exception as e:
+            log.warning("faq bahamut page %d failed: %s", page, e)
+    try:
+        r = requests.get("https://www.reddit.com/r/PathOfExile2/hot.json",
+                         params={"limit": 50}, headers=UA, timeout=20)
+        r.raise_for_status()
+        for child in r.json()["data"]["children"]:
+            d = child["data"]
+            if d.get("stickied"):
+                continue
+            cands.append({"title": d["title"], "url": "https://www.reddit.com" + d["permalink"],
+                          "replies": str(d.get("num_comments", "")),
+                          "snippet": (d.get("selftext") or "")[:200]})
+    except Exception as e:
+        log.warning("faq reddit failed: %s", e)
+    seen, out = set(), []
+    for c in cands:
+        k = norm_url(c["url"])
+        if k in seen:
+            continue
+        seen.add(k)
+        out.append(c)
+    def replies_n(c):
+        try:
+            return int(re.sub(r"\D", "", c["replies"] or "0") or 0)
+        except ValueError:
+            return 0
+    out.sort(key=replies_n, reverse=True)
+    return out[:60]
+
+
+def update_faq():
+    token = os.environ.get("GITHUB_TOKEN", "")
+    if not token:
+        log.warning("faq: no GITHUB_TOKEN, skipping (workflow needs models: read)")
+        return
+    faq_path = DATA / "faq.json"
+    existing = []
+    if faq_path.exists():
+        existing = json.loads(faq_path.read_text(encoding="utf-8")).get("items", [])
+    today = now_str()[:10]
+    if any(i.get("date") == today for i in existing):
+        log.info("faq: already collected today, skipping")
+        return
+    cands = faq_candidates()
+    if len(cands) < FAQ_DAILY:
+        log.warning("faq: only %d candidates, skipping", len(cands))
+        return
+    done_questions = [i["question"] for i in existing][-200:]
+    prompt = (
+        "你是《流亡黯道2》(Path of Exile 2) 攻略站編輯。以下是今天巴哈姆特與 Reddit 上"
+        "玩家提問的候選串（標題、回覆數、摘要、URL）。\n"
+        f"請挑出 {FAQ_DAILY} 個最多人問、最具普遍性的問題，整理成繁體中文問答。規則：\n"
+        "1. 問題改寫成清楚的繁中問句；答案 2-4 句純文字，具體正確，不確定機制就換一題，"
+        "不要編造。譯名以《流亡編年史2》官方繁中為準。\n"
+        f"2. 分類只能用：{' / '.join(FAQ_CATEGORIES)}，盡量分散。\n"
+        "3. sources 只能用候選串裡實際出現的 URL，不要自己編網址。\n"
+        "4. 不要和這些已收錄問題重複：" + json.dumps(done_questions, ensure_ascii=False) + "\n"
+        "5. 只輸出 JSON，格式：{\"items\": [{\"category\": \"...\", \"question\": \"...\", "
+        "\"answer\": \"...\", \"sources\": [{\"title\": \"...\", \"url\": \"...\"}]}]}\n\n"
+        "候選串：\n" + json.dumps(cands, ensure_ascii=False)
+    )
+    r = requests.post(
+        "https://models.github.ai/inference/chat/completions",
+        headers={"Authorization": f"Bearer {token}", "Content-Type": "application/json"},
+        json={"model": FAQ_MODEL,
+              "messages": [{"role": "user", "content": prompt}],
+              "response_format": {"type": "json_object"}},
+        timeout=180,
+    )
+    r.raise_for_status()
+    content = r.json()["choices"][0]["message"]["content"]
+    picked = json.loads(content).get("items", [])
+    cand_urls = {norm_url(c["url"]) for c in cands}
+    done_set = set(done_questions)
+    new_items = []
+    for it in picked:
+        q = (it.get("question") or "").strip()
+        a = (it.get("answer") or "").strip()
+        cat = it.get("category")
+        sources = [src for src in (it.get("sources") or [])
+                   if norm_url(src.get("url", "")) in cand_urls]
+        if not q or not a or cat not in FAQ_CATEGORIES or not sources or q in done_set:
+            continue
+        new_items.append({
+            "id": f"{today}-{len(new_items) + 1:02d}",
+            "date": today,
+            "category": cat,
+            "question": q,
+            "answer": a,
+            "sources": [{"title": src.get("title") or "來源", "url": src["url"]} for src in sources[:2]],
+        })
+        if len(new_items) >= FAQ_DAILY:
+            break
+    if not new_items:
+        log.warning("faq: model returned no usable items, keeping previous data")
+        return
+    save_json("faq.json", {"items": existing + new_items})
+    set_meta("faq")
+    log.info("faq: +%d -> total %d", len(new_items), len(existing) + len(new_items))
+
+
 # ---------------------------------------------------------------- X 推文
 
 def snowflake_date(tid):
@@ -884,6 +1008,7 @@ def main():
         ("builds", update_builds),
         ("videos", update_videos),
         ("bahamut", update_bahamut),
+        ("faq", update_faq),
         ("tweets", update_tweets),
     ]
     failures = []

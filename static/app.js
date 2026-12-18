@@ -360,11 +360,61 @@ function switchView(name) {
 }
 window.switchView = switchView;
 
+
+/* ---------- 攻略錦集（每日熱門問答，累積不覆寫） ---------- */
+const FAQ_CATEGORIES = ["新手入門", "BD配裝", "終局地圖", "通貨交易", "Boss機制", "系統機制"];
+state.faqCat = "";
+state.faqText = "";
+
+function renderFaq() {
+  const items = ((state.data.faq || {}).items || [])
+    .slice().sort((a, b) => String(b.date).localeCompare(String(a.date)) || String(b.id).localeCompare(String(a.id)));
+  $("#faqMeta").textContent = items.length ? `共 ${items.length} 題 · 最新 ${items[0].date}` : "";
+  const cats = ["", ...FAQ_CATEGORIES.filter((c) => items.some((i) => i.category === c))];
+  $("#faqCats").innerHTML = cats.map((c) =>
+    `<button class="pill${state.faqCat === c ? " active" : ""}" data-faq-cat="${esc(c)}">${esc(c || "全部")}</button>`).join("");
+  const q = state.faqText.trim().toLowerCase();
+  const list = items.filter((i) =>
+    (!state.faqCat || i.category === state.faqCat) &&
+    (!q || `${i.question} ${i.answer}`.toLowerCase().includes(q)));
+  if (!list.length) {
+    $("#faqList").innerHTML = '<p class="empty-msg">尚無符合的問答。</p>';
+    return;
+  }
+  let html = "";
+  for (const cat of FAQ_CATEGORIES) {
+    const group = list.filter((i) => i.category === cat);
+    if (!group.length) continue;
+    html += `<h3 class="group-title">${esc(cat)}（${group.length}）</h3>` + group.map((i) => `
+      <article class="faq-item">
+        <h4 class="faq-q">${esc(i.question)}</h4>
+        <p class="faq-a">${esc(i.answer)}</p>
+        <div class="faq-foot"><span>${esc(i.date)}</span>${(i.sources || []).map((src) =>
+          `<a href="${esc(src.url)}" target="_blank" rel="noopener noreferrer">${esc(src.title || "來源")}</a>`).join("")}</div>
+      </article>`).join("");
+  }
+  $("#faqList").innerHTML = html;
+}
+
+function initFaq() {
+  $("#faqCats").addEventListener("click", (e) => {
+    const btn = e.target.closest("[data-faq-cat]");
+    if (!btn) return;
+    state.faqCat = btn.dataset.faqCat;
+    renderFaq();
+  });
+  $("#faqFilterText").addEventListener("input", (e) => {
+    state.faqText = e.target.value;
+    renderFaq();
+  });
+}
+
 /* ---------- init ---------- */
 document.addEventListener("DOMContentLoaded", async () => {
   state.data = await (await fetch("data/site.json")).json();
   initBuildFilters();
-  renderAscStats(); renderBuilds(); renderVideos(); renderBahamut(); renderTweets(); renderMeta();
+  initFaq();
+  renderAscStats(); renderBuilds(); renderVideos(); renderBahamut(); renderTweets(); renderFaq(); renderMeta();
 
   $$(".tab").forEach((t) => t.addEventListener("click", () => switchView(t.dataset.tab)));
 

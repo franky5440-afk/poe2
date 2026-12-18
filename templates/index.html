@@ -45,7 +45,8 @@
         <button class="cta-card" type="button" data-tab="new"><span class="cta-index">03</span><span>最新發布攻略影片</span><span class="cta-arrow">↗</span></button>
         <button class="cta-card" type="button" data-tab="bahamut"><span class="cta-index">04</span><span>巴哈姆特 流亡黯道2 哈啦板</span><span class="cta-arrow">↗</span></button>
         <button class="cta-card" type="button" data-tab="tweets"><span class="cta-index">05</span><span>X（Twitter）PoE2 相關推文</span><span class="cta-arrow">↗</span></button>
-        <button class="cta-card" type="button" data-tab="resources"><span class="cta-index">06</span><span>遊戲資料 交易市集與資料庫</span><span class="cta-arrow">↗</span></button>
+        <button class="cta-card" type="button" data-tab="faq"><span class="cta-index">06</span><span>攻略錦集 每日熱門問答</span><span class="cta-arrow">↗</span></button>
+        <button class="cta-card" type="button" data-tab="resources"><span class="cta-index">07</span><span>遊戲資料 交易市集與資料庫</span><span class="cta-arrow">↗</span></button>
       </div>
     </div>
   </div>
@@ -85,6 +86,10 @@
     <button class="tab" data-tab="tweets">
       <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
       X 推文
+    </button>
+    <button class="tab" data-tab="faq">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg>
+      攻略錦集
     </button>
     <button class="tab" data-tab="resources">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h5v18H6a2 2 0 0 1-2-2z"/><path d="M20 5a2 2 0 0 0-2-2h-5v18h5a2 2 0 0 0 2-2z"/></svg>
@@ -194,6 +199,18 @@
       </div>
     </div>
     <div class="tweet-list" id="tweetList"></div>
+  </section>
+
+  <section id="view-faq" class="view hidden">
+    <div class="view-head">
+      <h2>攻略錦集 — 每日熱門問答</h2>
+      <span class="meta-time" id="faqMeta"></span>
+    </div>
+    <div class="controls">
+      <div class="pill-group" id="faqCats"></div>
+      <input type="search" id="faqFilterText" class="filter-text" placeholder="篩選問題關鍵字…" autocomplete="off">
+    </div>
+    <div id="faqList"></div>
   </section>
 
   <section id="view-resources" class="view hidden">

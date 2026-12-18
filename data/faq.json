@@ -1,0 +1,304 @@
+{
+  "items": [
+    {
+      "id": "2026-12-18-01",
+      "date": "2026-12-18",
+      "category": "新手入門",
+      "question": "1.0 新手應該選哪個聯盟，標準聯盟和征服者聯盟差在哪？",
+      "answer": "第一次玩就選當季的征服者聯盟（Conquerors of Wraeclast）軟核模式，那裡有最新內容和最活絡的交易經濟。標準聯盟是永久池，選錯會錯過新賽季內容和開季行情。硬核模式死亡會被移到標準聯盟，新手先不要碰。",
+      "sources": [
+        {
+          "title": "PoE 2 1.0 League Start Guide",
+          "url": "https://boost42.gg/guides/path-of-exile-2-league-start-guide"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-18-02",
+      "date": "2026-12-18",
+      "category": "新手入門",
+      "question": "新手第一隻角色選哪個職業最穩？",
+      "answer": "開季共識最穩的是傭兵智勇軍師（十字弓）、暗影潛伏者（陷阱）和女巫巫妖（靈魂吸取＋瘟疫），都便宜又好上手。想玩弓選遊俠銳眼，想玩近戰選戰士泰坦。職業選了不能換，升華之後還能同職業內切換。",
+      "sources": [
+        {
+          "title": "PoE 2 1.0 League Starter Builds",
+          "url": "https://everythingedinburgh.com/games/gaming/poe-2-1-0-league-starter-builds/"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-18-03",
+      "date": "2026-12-18",
+      "category": "新手入門",
+      "question": "劇情打不過 Boss、一直死怎麼辦？",
+      "answer": "先檢查裝備、元素抗性和主技能等級，法術流派武器上的法術技能等級加成通常比單純增傷詞綴更重要。打不過就回上一張地圖刷等級和裝備，或去交易買一件便宜的武器，通常立刻有感。抗性每章會被扣，進終局前三元素抗性要往 75% 上限補。",
+      "sources": [
+        {
+          "title": "流亡黯道2新手指南",
+          "url": "https://gamerch.com/poe2/904783?hl=zh-TW"
+        },
+        {
+          "title": "Path of Exile 2 Beginner's Guide",
+          "url": "https://exiletr.com/news/path-of-exile-2-baslangic-rehberi?lang=en"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-18-04",
+      "date": "2026-12-18",
+      "category": "新手入門",
+      "question": "鑄匠台在哪裡，分解台和重鑄台怎麼解鎖？",
+      "answer": "這是開服第一天被問最多的問題之一。分解台在第一章奧格姆村找到鍛造工具交付後解鎖，重鑄台在第三章熔岩寶庫打完冶煉師後與奧斯瓦德對話解鎖。解鎖後這些工作台會出現在城鎮和藏身處，記得把掉落的裝備拿去分解換材料。",
+      "sources": [
+        {
+          "title": "流亡黯道2新手入坑前指南（巴哈姆特）",
+          "url": "https://forum.gamer.com.tw/Co.php?bsn=82273&sn=11428"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-18-05",
+      "date": "2026-12-18",
+      "category": "BD配裝",
+      "question": "升華什麼時候拿，八點升華點怎麼取得？",
+      "answer": "第一組兩點在第二章打敗背叛者巴爾巴拉、完成塞赫瑪試煉取得，建議優先拿，戰力提升很明顯。第三、四點在第三章混沌試煉，五到八點要進終局用高階試煉鑰匙。升華點一次給兩點，總共八點。",
+      "sources": [
+        {
+          "title": "PoE 2 1.0 League Start Guide",
+          "url": "https://boost42.gg/guides/path-of-exile-2-league-start-guide"
+        },
+        {
+          "title": "Ascendancy Trials: Unlock All 8 Points",
+          "url": "https://exile-codex.lgriffith.fr/guides/ascendancy-trials"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-18-06",
+      "date": "2026-12-18",
+      "category": "BD配裝",
+      "question": "天賦點錯了可以洗嗎，升華可以換嗎？",
+      "answer": "可以，找兜帽者（劇情）或多里亞尼（終局藏身處）花金幣退還被動點，要從路徑最外側開始退。升華只能換同基礎職業的其他分支，先退光升華點再重打一次試煉。基礎職業不能換，想玩別的職業只能重練。",
+      "sources": [
+        {
+          "title": "流亡黯道2重置天賦攻略",
+          "url": "https://games.gg/zh-Hant/path-of-exile-2/guides/流亡黯道-2-重置天賦攻略重置被動天賦與更換昇華職業/"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-18-07",
+      "date": "2026-12-18",
+      "category": "BD配裝",
+      "question": "裝備自己做還是買比較划算，新手怎麼做裝？",
+      "answer": "開荒期買現成通常比自己賭詞綴划算，先把崇高石、混沌石留著買裝。自己做的基本流程是蛻變石變藍、增幅石補第二條、富豪石或精髓升黃裝、崇高石補滿詞綴。精髓可以保證一條指定詞綴，是新手最可靠的做裝工具。",
+      "sources": [
+        {
+          "title": "Path of Exile 2 Crafting for Beginners",
+          "url": "https://a23z.com/guides/path-of-exile-2/crafting-basics-1-0/"
+        },
+        {
+          "title": "流亡黯道2通貨與打寶指南",
+          "url": "https://chuchu.tw/path-of-exile-2-filter-trade-stash-guide"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-18-08",
+      "date": "2026-12-18",
+      "category": "BD配裝",
+      "question": "精魂不夠開光環和召喚物，怎麼增加精魂？",
+      "answer": "角色起始精魂是 0，主要靠劇情獎勵：第一章迷霧之王和第三章沼澤女巫各給精魂，通關劇情累計約 100 點。終局還能靠胸甲等裝備上的精魂詞綴和天賦補。開不了的技能先挑最重要的開，不要為了精魂犧牲抗性和生命。",
+      "sources": [
+        {
+          "title": "流亡黯道PoE2戰役天賦點及加成指南",
+          "url": "https://xin.18183.com/steam/4453521.html"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-18-09",
+      "date": "2026-12-18",
+      "category": "終局地圖",
+      "question": "劇情通關後終局怎麼開始？",
+      "answer": "打完第六章的野獸後，從世界地圖前往金字塔避難所找多里亞尼，他會給一顆免費換界石。用地圖裝置開啟第一張圖，之後沿著異界輿圖往外推，先完成第一座先驅者高塔讓先驅者要塞升起。1.0 沒有插曲章節，劇情一到六章直通地圖。",
+      "sources": [
+        {
+          "title": "PoE 2 Endgame Guide",
+          "url": "https://www.gamesnews.gg/guides/poe-2-endgame-guide-1-0-atlas-waystones-pinnacle-bosses"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-18-10",
+      "date": "2026-12-18",
+      "category": "終局地圖",
+      "question": "換界石不夠刷、階級上不去怎麼辦？",
+      "answer": "地圖 Boss 是主要來源，強力地圖 Boss（骷髏圖示）常掉高一階的換界石，所以最高階的石頭留給有強力 Boss 的節點打。三顆同階換界石可以在鑄匠台合成高一階，多里亞尼也會賣石頭應急。輿圖天賦先點增加換界石掉落量的節點。",
+      "sources": [
+        {
+          "title": "Endgame Atlas Progression Guide",
+          "url": "https://mobalytics.gg/poe-2/guides/endgame-atlas-progression-guide"
+        },
+        {
+          "title": "PoE2 1.0 Atlas Endgame Guide",
+          "url": "http://therealsmaw.com/gameguides/poe2/endgame/atlas-endgame-and-waystones/"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-18-11",
+      "date": "2026-12-18",
+      "category": "終局地圖",
+      "question": "地圖要打藍裝還是黃裝，詞綴越多越好嗎？",
+      "answer": "一般地圖用蛻變加增幅的藍裝石頭就夠，有強力 Boss 的圖再用黃裝石頭衝掉落。詞綴每多一條就少一個復活門，六詞綴等於只有一條命，新手不要硬打。先求穩定通關和石頭自給，再慢慢提高詞綴數。",
+      "sources": [
+        {
+          "title": "Endgame Atlas Progression Guide",
+          "url": "https://mobalytics.gg/poe-2/guides/endgame-atlas-progression-guide"
+        },
+        {
+          "title": "PoE2 1.0 Atlas Endgame Guide",
+          "url": "http://therealsmaw.com/gameguides/poe2/endgame/atlas-endgame-and-waystones/"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-18-12",
+      "date": "2026-12-18",
+      "category": "終局地圖",
+      "question": "輿圖天賦點怎麼拿，先點什麼？",
+      "answer": "推進先驅者要塞和完成輿圖任務會給點數，1.0 的核心輿圖樹共 75 點。前期先點增加換界石掉落和階級的節點，確保石頭不斷糧，再依你想刷的聯盟機制分配。點數夠點滿整棵樹，不用怕點錯到無法挽回。",
+      "sources": [
+        {
+          "title": "PoE 2 Endgame Guide",
+          "url": "https://www.gamesnews.gg/guides/poe-2-endgame-guide-1-0-atlas-waystones-pinnacle-bosses"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-18-13",
+      "date": "2026-12-18",
+      "category": "通貨交易",
+      "question": "崇高石、混沌石、神聖石分別做什麼，新手要存哪個？",
+      "answer": "崇高石幫黃裝加一條詞綴，也是日常交易硬幣；混沌石隨機換掉黃裝一條詞綴，是常用計價單位；神聖石重洗詞綴數值，是高價值硬通貨。開荒期三種都先存著買現成裝備，神聖石撿到務必收好不要亂點。蛻變、增幅這類低階石可以安心用。",
+      "sources": [
+        {
+          "title": "流亡黯道2通貨與打寶指南",
+          "url": "https://chuchu.tw/path-of-exile-2-filter-trade-stash-guide"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-18-14",
+      "date": "2026-12-18",
+      "category": "通貨交易",
+      "question": "1.0 非同步交易怎麼買賣裝備？",
+      "answer": "在官方交易站或遊戲內市集搜尋裝備，點購買傳送到賣家藏身處，向代理商人安潔結帳，賣家離線也能完成。賣東西需要商人倉庫頁，把裝備放進去標價即可，下線賣出的貨款會留在安潔那裡。裝備以通貨標價，金幣是買家付的交易手續費，不能在玩家間交易。",
+      "sources": [
+        {
+          "title": "流亡黯道2通貨與打寶指南",
+          "url": "https://chuchu.tw/path-of-exile-2-filter-trade-stash-guide"
+        },
+        {
+          "title": "流亡黯道2交易方法與篩選技巧",
+          "url": "https://gamerch.com/poe2/890214?hl=zh-TW"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-18-15",
+      "date": "2026-12-18",
+      "category": "通貨交易",
+      "question": "打到的裝備值多少錢，怎麼查價才不會賣虧？",
+      "answer": "用官方交易站以相同部位和基底搜尋，只輸入兩三個決定價值的關鍵詞綴，參考最便宜的前幾筆定價。詞綴全填通常搜不到結果。也可以用社群查價工具 Exiled Exchange 2，對裝備按快捷鍵直接查官方交易行情。",
+      "sources": [
+        {
+          "title": "流亡黯道2交易方法與篩選技巧",
+          "url": "https://gamerch.com/poe2/890214?hl=zh-TW"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-18-16",
+      "date": "2026-12-18",
+      "category": "Boss機制",
+      "question": "塞赫瑪試煉榮譽值是什麼，為什麼滿血也會失敗？",
+      "answer": "榮譽是試煉專屬的第二條血條，數值等於生命加能量護盾加符文守護，受到傷害同時扣榮譽，歸零就失敗。藥水、回復和吸血補不了榮譽，只能靠神龕、恩惠和商人回復。遺物先堆榮譽抗性到 75% 上限，扣榮譽會少很多。",
+      "sources": [
+        {
+          "title": "PoE2 Trial of the Sekhemas Guide",
+          "url": "https://www.pathofexile2wiki.wiki/guide/trial-of-the-sekhemas"
+        },
+        {
+          "title": "Ascendancy Trials: Unlock All 8 Points",
+          "url": "https://exile-codex.lgriffith.fr/guides/ascendancy-trials"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-18-17",
+      "date": "2026-12-18",
+      "category": "Boss機制",
+      "question": "第五到第八點升華點拿不到，是鑰匙用錯了嗎？",
+      "answer": "很可能是鑰匙階級不夠：五六點需要 60 級以上的三層塞赫瑪鑰匙，或十輪混沌試煉鑰匙；七八點需要 75 級以上四層鑰匙。開始前先看鑰匙上寫的層數和等級，兩層的鑰匙永遠只給三四點。鑰匙在地圖裡掉，也可以去交易買。",
+      "sources": [
+        {
+          "title": "PoE2 Trial of the Sekhemas Guide",
+          "url": "https://www.pathofexile2wiki.wiki/guide/trial-of-the-sekhemas"
+        },
+        {
+          "title": "Path of Exile 2 Ascendancy Trials",
+          "url": "https://games.gg/path-of-exile-2/guides/path-of-exile-2-ascendancy-trials-all-8-points/"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-18-18",
+      "date": "2026-12-18",
+      "category": "Boss機制",
+      "question": "神聖仲裁者怎麼解鎖，進去之前要準備什麼？",
+      "answer": "先打完灰燼仲裁者，再用 15 階換界石打父系大廳的菲克斯拿起源火花、母系大廳的菲亞拿起源搖籃，合成起源核心後到起源之塔頂層開戰。他抗閃電、弱火焰，閃電抗性先補滿 75%。任務版可以無限重打練招，正式版次數有限，鑰匙多備幾把再進去。",
+      "sources": [
+        {
+          "title": "Arbiter of Divinity Boss Guide",
+          "url": "https://metaroad.gg/poe2/bosses/poe2-arbiter-of-divinity"
+        },
+        {
+          "title": "Arbiter of Divinity and Ash Guide",
+          "url": "https://raiddex.com/en/path-of-exile-2/guides/arbiters"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-18-19",
+      "date": "2026-12-18",
+      "category": "系統機制",
+      "question": "物品過濾器怎麼裝，地上東西太多看不懂？",
+      "answer": "官方網站有內建過濾器排行，登入後追蹤半嚴格版的 NeverSink 過濾器，再回遊戲選項裡選取套用，不用下載第三方程式。過濾器會把高價通貨和好底材放大加光柱，雜物藏起來。進終局前裝好，打寶效率差很多。",
+      "sources": [
+        {
+          "title": "流亡黯道2通貨與打寶指南",
+          "url": "https://chuchu.tw/path-of-exile-2-filter-trade-stash-guide"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-18-20",
+      "date": "2026-12-18",
+      "category": "系統機制",
+      "question": "倉庫頁要買哪些，免費四頁夠用嗎？",
+      "answer": "跑劇情期間免費四頁通常夠用，進終局後通貨、換界石和碎片暴增才需要擴充。優先順序是商人倉庫頁（賣裝必備）、通貨頁、輿圖頁和碎片頁。特價時有流亡者組合包，幾乎包含所有專用頁，性價比最高。",
+      "sources": [
+        {
+          "title": "流亡黯道2新手入坑前指南（巴哈姆特）",
+          "url": "https://forum.gamer.com.tw/Co.php?bsn=82273&sn=11428"
+        },
+        {
+          "title": "流亡黯道2通貨與打寶指南",
+          "url": "https://chuchu.tw/path-of-exile-2-filter-trade-stash-guide"
+        }
+      ]
+    }
+  ]
+}

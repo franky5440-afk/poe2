@@ -46,7 +46,7 @@ SECTIONS = [
     "builds_mobalytics", "builds_maxroll", "builds_poeninja",
     "videos_hot_zh", "videos_hot_en", "videos_hot_ja",
     "videos_new_zh", "videos_new_en", "videos_new_ja",
-    "bahamut",
+    "bahamut", "faq",
     "tweets_zh", "tweets_en", "tweets_ja",
     "meta",
 ]
@@ -323,7 +323,7 @@ def main():
     merged = {}
     for name in SECTIONS:
         p = DATA / f"{name}.json"
-        merged[name] = json.loads(p.read_text(encoding="utf-8")) if p.exists() else ([] if name != "meta" else {})
+        merged[name] = json.loads(p.read_text(encoding="utf-8")) if p.exists() else ({} if name in ("meta", "faq") else [])
     enrich(merged)
 
     if SITE.exists():
