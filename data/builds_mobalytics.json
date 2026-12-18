@@ -7,6 +7,7 @@
   "updated": "Dec 17, 2026",
   "patch": "1.0 CoW",
   "classes": [
+   "Duelist",
    "Master at Arms"
   ],
   "tags": [
@@ -26,6 +27,7 @@
   "updated": "Dec 17, 2026",
   "patch": "1.0 CoW",
   "classes": [
+   "Witch",
    "Infernalist"
   ],
   "tags": [
@@ -39,18 +41,20 @@
  },
  {
   "id": "9ca1764a06ee7c30cde840e0f2139c88",
-  "title": "1 SHOT T15 BOSSES! Shadow/Daggers League Starter for 1.0",
+  "title": "1 SHOT T16 BOSSES! Shadow/Daggers League Starter for 1.0",
   "url": "https://mobalytics.gg/poe-2/builds/screamhearts-shadow-daggers-build-guide",
   "author": "Screamheart",
-  "updated": "Dec 17, 2026",
+  "updated": "Dec 18, 2026",
   "patch": "1.0 CoW",
   "classes": [
+   "Shadow",
    "Infiltrator"
   ],
   "tags": [
    "Starter",
    "End Game",
-   "Speed Leveling"
+   "Speed Leveling",
+   "SSF"
   ],
   "source": "mobalytics",
   "found_date": "2026-12-18",
@@ -64,6 +68,7 @@
   "updated": "Dec 18, 2026",
   "patch": "1.0 CoW",
   "classes": [
+   "Duelist",
    "Master at Arms"
   ],
   "tags": [
@@ -82,6 +87,7 @@
   "updated": "Dec 17, 2026",
   "patch": "1.0 CoW",
   "classes": [
+   "Monk",
    "Acolyte of Chayula"
   ],
   "tags": [
@@ -100,6 +106,7 @@
   "updated": "Dec 18, 2026",
   "patch": "1.0 CoW",
   "classes": [
+   "Shadow",
    "Assassin"
   ],
   "tags": [
@@ -118,11 +125,14 @@
   "updated": "Dec 18, 2026",
   "patch": "1.0 CoW",
   "classes": [
+   "Warrior",
    "Smith of Kitava"
   ],
   "tags": [
    "Starter",
-   "End Game"
+   "End Game",
+   "HC",
+   "SSF"
   ],
   "source": "mobalytics",
   "found_date": "2026-12-18",
@@ -136,6 +146,7 @@
   "updated": "Dec 18, 2026",
   "patch": "1.0 CoW",
   "classes": [
+   "Ranger",
    "Pathfinder"
   ],
   "tags": [
@@ -154,6 +165,7 @@
   "updated": "Dec 17, 2026",
   "patch": "1.0 CoW",
   "classes": [
+   "Duelist",
    "Knight"
   ],
   "tags": [
@@ -172,11 +184,13 @@
   "updated": "Dec 17, 2026",
   "patch": "1.0 CoW",
   "classes": [
+   "Shadow",
    "Assassin"
   ],
   "tags": [
    "Starter",
-   "End Game"
+   "End Game",
+   "Featured"
   ],
   "source": "mobalytics",
   "found_date": "2026-12-18",

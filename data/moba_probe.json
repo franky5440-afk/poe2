@@ -1,0 +1,65 @@
+{
+ "probed_at": "2026-12-18 06:07",
+ "fields": {
+  "documents.createdAt": {
+   "ok": true,
+   "sample": "2026-12-08T17:59:36Z"
+  },
+  "documents.publishedAt": {
+   "ok": false,
+   "error": "Field \"documents\" of type \"NgfUserGeneratedDocumentsListPayload\" must have a selection of subfields. Did you mean \"documents { ... }\"?"
+  },
+  "documents.views": {
+   "ok": false,
+   "error": "Field \"documents\" of type \"NgfUserGeneratedDocumentsListPayload\" must have a selection of subfields. Did you mean \"documents { ... }\"?"
+  },
+  "documents.likes": {
+   "ok": false,
+   "error": "Field \"documents\" of type \"NgfUserGeneratedDocumentsListPayload\" must have a selection of subfields. Did you mean \"documents { ... }\"?"
+  },
+  "documents.rating": {
+   "ok": false,
+   "error": "Field \"documents\" of type \"NgfUserGeneratedDocumentsListPayload\" must have a selection of subfields. Did you mean \"documents { ... }\"?"
+  },
+  "documents.difficulty": {
+   "ok": false,
+   "error": "Field \"documents\" of type \"NgfUserGeneratedDocumentsListPayload\" must have a selection of subfields. Did you mean \"documents { ... }\"?"
+  },
+  "data.description": {
+   "ok": false,
+   "error": "Field \"data\" of type \"NgfUserGeneratedDocument\" must have a selection of subfields. Did you mean \"data { ... }\"?"
+  },
+  "data.summary": {
+   "ok": false,
+   "error": "Field \"data\" of type \"NgfUserGeneratedDocument\" must have a selection of subfields. Did you mean \"data { ... }\"?"
+  },
+  "data.mainSkill": {
+   "ok": false,
+   "error": "Field \"data\" of type \"NgfUserGeneratedDocument\" must have a selection of subfields. Did you mean \"data { ... }\"?"
+  },
+  "data.skills": {
+   "ok": false,
+   "error": "Field \"data\" of type \"NgfUserGeneratedDocument\" must have a selection of subfields. Did you mean \"data { ... }\"?"
+  },
+  "data.budget": {
+   "ok": false,
+   "error": "Field \"data\" of type \"NgfUserGeneratedDocument\" must have a selection of subfields. Did you mean \"data { ... }\"?"
+  },
+  "data.difficulty": {
+   "ok": false,
+   "error": "Field \"data\" of type \"NgfUserGeneratedDocument\" must have a selection of subfields. Did you mean \"data { ... }\"?"
+  },
+  "data.playstyle": {
+   "ok": false,
+   "error": "Field \"data\" of type \"NgfUserGeneratedDocument\" must have a selection of subfields. Did you mean \"data { ... }\"?"
+  },
+  "data.ascendancy": {
+   "ok": false,
+   "error": "Field \"data\" of type \"NgfUserGeneratedDocument\" must have a selection of subfields. Did you mean \"data { ... }\"?"
+  },
+  "data.characterClass": {
+   "ok": false,
+   "error": "Field \"data\" of type \"NgfUserGeneratedDocument\" must have a selection of subfields. Did you mean \"data { ... }\"?"
+  }
+ }
+}
