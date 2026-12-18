@@ -126,6 +126,8 @@ def normalize_build(b, ninja_by_asc, current_version, today):
     out["stage"] = sorted({STAGE_TAGS[t.lower()] for t in tags if t.lower() in STAGE_TAGS})
     updated = parse_date(b.get("updated")) or parse_date(b.get("found_date"))
     out["updated_days_ago"] = (today - updated).days if updated else None
+    created = parse_date(b.get("created_at"))
+    out["created_days_ago"] = (today - created).days if created else None
     if b.get("source") == "poeninja":
         out["is_current_patch"] = True  # poe.ninja 永遠是現行聯盟
         out["patch"] = b.get("league")

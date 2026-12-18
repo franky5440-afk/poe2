@@ -41,7 +41,7 @@ scraper.py ──> data/*.json ──> build_site.py ──> site/（靜態站�
 - 查詢用 `userGeneratedDocuments(input, page)`；篩選條件寫在 `MOBA_FILTER_TAGS`，跟站上預設一致（見頁面 SSR 的 `discovery.initialState`）：`build-type=end-game-type`、`vefified=expert-verification`（注意官方就是拼成 `vefified`）、`patch=defaultValue`、`sortBy=TRENDING`、`publishedTimeframe=ALL`
 - **patch 一定要用 `defaultValue` 不要寫死版本 slug**（現行是 `0-5-rota`），這樣新賽季開了不必改程式
 - **BD 連結要用 `featured.slug`，不是 `slugifiedName`**：實測 `/poe-2/builds/{slugifiedName}` 會 404
-- 2026-12-18 重構 T0：原想探測 GraphQL 能否多拿主技能/預算欄位，但執行環境 proxy 擋直連 mobalytics.gg、無法實測；改採安全擴充——`moba_item()` 保留 build-type 以外標籤群組（SSF/Budget 等，群組名不符也只是多收標籤）、`classes` 同時放基礎職業與升華。主技能/預算欄位**未證實存在**，不要假設
+- 2026-12-18 重構 T0：原想探測 GraphQL 能否多拿主技能/預算欄位，但執行環境 proxy 擋直連 mobalytics.gg、無法實測；改採安全擴充——`moba_item()` 保留 build-type 以外標籤群組（SSF/Budget 等，群組名不符也只是多收標籤）、`classes` 同時放基礎職業與升華。主技能/預算欄位**未證實存在**，不要假設。2026-12-18 探測（probe_moba_fields，已移除）結果：僅 `documents.createdAt` 確認存在並已接線（scraper 寫 `created_at`、enrich 帶 `created_days_ago`、抽屜顯示「建立」列）；其餘候選欄位因探測查詢形狀錯誤未定案，Frank 決定不追，不要假設存在、不要重埋探測碼
 
 ### Maxroll BD
 - 直接 requests 可抓，伺服器端渲染完整 HTML；文章卡用 `article` + `a[href^="/poe2/build-guides/"]` 定位

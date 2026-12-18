@@ -102,3 +102,5 @@ poe2/
 ## 授權
 
 本專案採用 [Apache License 2.0](LICENSE)。歡迎自由使用、修改、二次開發或商用，但需保留原始著作權聲明，並在你修改過的檔案中註明有修改；衍生專案請標明來源於此 repo。
+
+- Mobalytics BD 含 `created_at`（GraphQL `createdAt`，2026-12-18 探測確認後接線），詳情抽屜顯示建立日期；其餘候選欄位未定案。

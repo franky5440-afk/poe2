@@ -29,6 +29,13 @@ function fmtViews(n) {
   return n + " 觀看";
 }
 
+function fmtCreated(b) {
+  if (typeof b.created_days_ago !== "number") return "";
+  const d = b.created_days_ago;
+  const rel = d <= 0 ? "今天建立" : d === 1 ? "昨天建立" : `${d} 天前建立`;
+  return [b.created_at, rel].filter(Boolean).join(" · ");
+}
+
 function fmtDaysAgo(n) {
   if (typeof n !== "number") return "";
   if (n <= 0) return "今天更新";
@@ -167,6 +174,7 @@ function openDrawer(b) {
     ["作者", b.author],
     ["Patch", b.patch ? `${b.patch}${b.is_current_patch ? "（當季）" : "（舊版）"}` : ""],
     ["更新", [b.updated, fmtDaysAgo(b.updated_days_ago)].filter(Boolean).join(" · ")],
+    ["建立", fmtCreated(b)],
     ["poe.ninja 同升華占比", typeof b.share_pct === "number"
       ? `${b.share_pct.toFixed(2)}% ${b.trend === 1 ? "↗ 上升" : b.trend === -1 ? "↘ 下降" : b.trend === 0 ? "→ 持平" : ""}` : ""],
     ["標籤", (b.tags || []).join("、")],
