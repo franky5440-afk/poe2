@@ -31,6 +31,7 @@
   user-select: none;
   background: #10131a url("hero-poster.webp") center / cover no-repeat;
 }
+.hidden { display: none !important; }
 .visually-hidden {
   position: absolute;
   width: 1px; height: 1px;
