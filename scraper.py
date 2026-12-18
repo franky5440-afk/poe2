@@ -172,6 +172,46 @@ NINJAA_SITE_URL = "https://poe.ninja/poe2/builds"
 BUILD_TOP_N = 10
 
 
+# 2026-12-18 重構 T0 補探測：本機環境連不到 mobalytics.gg，改在每日排程
+# （GitHub Actions 連得到）順便逐一試候選欄位，結果寫 data/moba_probe.json。
+# GraphQL 對不存在的欄位會回 validation error，逐欄位分開打才不會互相拖累。
+# 探測失敗絕不影響主流程；確認欄位後把結果寫回 AGENTS.md 並移除本段。
+MOBA_PROBE_DOC_FIELDS = ["createdAt", "publishedAt", "views", "likes", "rating", "difficulty"]
+MOBA_PROBE_DATA_FIELDS = ["description", "summary", "mainSkill", "skills", "budget",
+                          "difficulty", "playstyle", "ascendancy", "characterClass"]
+
+
+def probe_moba_fields(s, payload):
+    results = {}
+    for scope, fields in (("documents", MOBA_PROBE_DOC_FIELDS), ("data", MOBA_PROBE_DATA_FIELDS)):
+        for field in fields:
+            inner = f"documents {{ {field} }}" if scope == "documents" else f"documents {{ data {{ {field} }} }}"
+            q = ("query($input: Poe2UserGeneratedDocumentsListInput!, $page: Poe2UserGeneratedDocumentsListPage!) "
+                 "{ game: poe2 { documents { userGeneratedDocuments(input: $input, page: $page) { "
+                 + inner + " } } } }")
+            try:
+                r = s.post(MOBA_GQL_URL, json={"query": q, "variables": payload["variables"]},
+                           timeout=40, headers={"Content-Type": "application/json",
+                                                "Referer": MOBA_BUILDS_URL, "Origin": "https://mobalytics.gg"})
+                body = r.json()
+                if body.get("errors"):
+                    results[f"{scope}.{field}"] = {"ok": False, "error": str(body["errors"][0].get("message", ""))[:200]}
+                else:
+                    docs = body["data"]["game"]["documents"]["userGeneratedDocuments"].get("documents") or []
+                    sample = None
+                    for d in docs:
+                        v = d.get(field) if scope == "documents" else (d.get("data") or {}).get(field)
+                        if v not in (None, "", [], {}):
+                            sample = v
+                            break
+                    results[f"{scope}.{field}"] = {"ok": True, "sample": sample}
+            except Exception as e:  # 探測不擋主流程
+                results[f"{scope}.{field}"] = {"ok": False, "error": f"{type(e).__name__}: {e}"[:200]}
+    save_json("moba_probe.json", {"probed_at": now_str(), "fields": results})
+    ok = [k for k, v in results.items() if v["ok"]]
+    log.info("moba probe done, existing fields: %s", ok or "none")
+
+
 def fetch_moba_builds(limit):
     """mobalytics 在 Cloudflare 後面，requests 必被 403，須用 cloudscraper。
     列表本身是 client-rendered，SSR 的 HTML 只嵌 5 筆（湊不滿 10），
@@ -200,6 +240,10 @@ def fetch_moba_builds(limit):
     if body.get("errors"):
         raise ValueError(f"mobalytics graphql error: {body['errors'][:1]}")
     node = body["data"]["game"]["documents"]["userGeneratedDocuments"]
+    try:
+        probe_moba_fields(s, payload)
+    except Exception as e:
+        log.warning("moba probe failed (ignored): %s", e)
     if node.get("error"):
         raise ValueError(f"mobalytics discovery error: {node['error']}")
     return node.get("documents") or []
