@@ -85,6 +85,54 @@ VIDEO_LABELS = [
     ("教學", ["教學", "解析", "怎麼", "how to", "tutorial", "guide", "解説", "やり方"]),
 ]
 
+# BD 標題中譯詞彙表：長詞優先比對，未收錄的詞保留英文原文。
+# 職業／升華／技能譯名以《流亡編年史2》中英對照為準（Frank 2026-12-18 指定）；新詞先查編年史2再往這裡加。
+TITLE_TERMS_ZH = [
+    ("Master at Arms", "萬兵之主"), ("Master of Shades", "暗影大師"),
+    ("Acolyte of Chayula", "夏烏拉侍僧"), ("Smith of Kitava", "奇塔弗工匠"),
+    ("Disciple of Varashta", "瓦拉什塔門徒"), ("Gemling Legionnaire", "古靈軍團"),
+    ("Spirit Walker", "魂靈行者"), ("Martial Artist", "武聖"),
+    ("Blood Mage", "血法師"), ("Witchhunter", "女巫獵人"), ("Witch Hunter", "女巫獵人"),
+    ("Abyssal Lich", "深淵妖巫"), ("Infernal Legion", "煉獄軍團"),
+    ("Infernalist", "獄火師"), ("Infiltrator", "潛伏者"),
+    ("Assassin", "刺客"), ("Deadeye", "銳眼"), ("Pathfinder", "追獵者"),
+    ("Titan", "泰坦"), ("Warbringer", "戰爭使者"), ("Chronomancer", "時空幻術師"),
+    ("Stormweaver", "風暴編織者"), ("Invoker", "祈靈者"), ("Amazon", "亞馬遜"),
+    ("Ritualist", "儀式行者"), ("Shaman", "狂徒薩滿"), ("Oracle", "天啟先知"),
+    ("Knight", "斷罪驍騎"), ("Tactician", "智勇軍師"), ("Lich", "巫妖"),
+    ("Duelist", "決鬥者"), ("Warrior", "戰士"), ("Ranger", "遊俠"),
+    ("Sorceress", "女術者"), ("Mercenary", "傭兵"), ("Monk", "僧侶"),
+    ("Witch", "女巫"), ("Huntress", "女獵人"), ("Druid", "德魯伊"),
+    ("Shadow", "暗影刺客"),
+    ("Charged Slash", "充能斬"), ("Flash Step", "閃步"), ("Eviscerate", "剔骨"),
+    ("Blade Vortex", "飛刃風暴"), ("Poisonburst Arrow", "毒爆箭矢"),
+    ("Hollow Focus", "空無專注"), ("Storm Wave", "風暴浪湧"),
+    ("Cyclone", "旋風斬"), ("Contagion", "瘟疫"), ("Eclipse", "日蝕"),
+    ("Twister", "旋風"), ("Minion Army", "召喚大軍"), ("Minion", "召喚物"),
+    ("Lightning", "閃電"), ("Poison", "毒"), ("Chaos", "混沌"),
+    ("Dagger", "匕首"), ("Daggers", "匕首"), ("Fire", "火焰"),
+    ("Spin2Win", "轉轉樂"), ("SWORDSPINNER", "劍刃旋轉"), ("Perma", "常駐"),
+    ("League Starter to Endgame", "開荒到終局"), ("League Starter", "開荒"),
+    ("Level 1 to Endgame", "1 等到終局"), ("Campaign & Endgame", "劇情與終局"),
+    ("Speed Leveling", "速練"), ("Leveling", "練等"), ("Endgame", "終局"),
+    ("End Game", "終局"), ("Full Guide + Breakdown", "完整攻略＋解析"),
+    ("Build Guide", "BD 攻略"), ("Guide", "攻略"), ("Build", "BD"),
+    ("BOSSES", "Boss"), ("BOSS", "Boss"), ("SHOT", "擊殺"),
+    ("BIG UPDATE", "大更新"), ("WiP", "製作中"), ("SSF", "SSF"),
+    ("Chayula", "夏烏拉"), ("ED", "靈魂吸取"), ("to", "到"),
+]
+_TITLE_RE = re.compile(
+    r"\b(" + "|".join(re.escape(k) for k, _ in TITLE_TERMS_ZH) + r")\b",
+    re.IGNORECASE)
+_TITLE_MAP = {k.lower(): v for k, v in TITLE_TERMS_ZH}
+
+
+def translate_title(title):
+    """BD 標題中譯：詞彙表替換，未收錄詞保留原文；原文另存 title 對照。"""
+    if not title:
+        return title
+    return _TITLE_RE.sub(lambda m: _TITLE_MAP[m.group(1).lower()], str(title))
+
 
 def parse_date(raw):
     if not raw:
@@ -121,6 +169,7 @@ def normalize_build(b, ninja_by_asc, current_version, today):
     class_name = next((c for c in classes if c in BASE_CLASSES), None)
     if not class_name and ascendancy:
         class_name = ASCENDANCY_CLASS.get(ascendancy)
+    out["title_zh"] = translate_title(b.get("title"))
     out["ascendancy"] = ascendancy
     out["class_name"] = class_name
     out["stage"] = sorted({STAGE_TAGS[t.lower()] for t in tags if t.lower() in STAGE_TAGS})

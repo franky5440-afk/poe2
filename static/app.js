@@ -9,6 +9,7 @@ const state = {
   data: null,
   hotLang: "zh", newLang: "zh", tweetsLang: "zh",
   activeTab: "builds",
+  buildLang: "zh",
   buildFilter: { text: "", cls: "", stage: "", source: "", currentOnly: true, sort: "updated" },
   hotQualityOnly: false, newQualityOnly: false,
 };
@@ -69,7 +70,8 @@ function buildCard(b) {
   return `<article class="build-card${stale}" data-build-id="${esc(b.id)}" tabindex="0" role="button" aria-label="查看 BD 詳情：${esc(b.title)}">
     <span class="rank-badge">${b.rank ?? ""}</span>
     <div class="build-main">
-      <h4>${esc(b.title)}</h4>
+      <h4>${esc(state.buildLang === "zh" ? (b.title_zh || b.title) : b.title)}</h4>
+      ${b.title_zh && b.title_zh !== b.title ? `<div class="title-alt">${esc(state.buildLang === "zh" ? b.title : b.title_zh)}</div>` : ""}
       <div class="card-foot">${badges}</div>
       ${sub ? `<div class="thread-sub">${sub}</div>` : ""}
     </div>
@@ -84,7 +86,7 @@ function filteredBuilds() {
     if (f.stage && !(b.stage || []).includes(f.stage)) return false;
     if (f.cls && b.class_name !== f.cls && b.ascendancy !== f.cls) return false;
     if (f.text) {
-      const hay = [b.title, b.author, b.class_name, b.ascendancy, b.patch,
+      const hay = [b.title, b.title_zh, b.author, b.class_name, b.ascendancy, b.patch,
         SOURCE_LABELS[b.source], ...(b.tags || [])].join(" ").toLowerCase();
       if (!f.text.toLowerCase().split(/\s+/).every((w) => hay.includes(w))) return false;
     }
@@ -143,6 +145,14 @@ function initBuildFilters() {
   bind("#buildFilterSource", "source");
   bind("#buildSort", "sort");
   bind("#buildFilterCurrent", "currentOnly");
+  document.querySelectorAll("[data-build-lang]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      state.buildLang = btn.dataset.buildLang;
+      document.querySelectorAll("[data-build-lang]").forEach((x) =>
+        x.classList.toggle("is-active", x === btn));
+      renderBuilds();
+    });
+  });
 }
 
 /* ---------- BD 詳情抽屜 ---------- */
@@ -181,7 +191,8 @@ function openDrawer(b) {
   ].filter(([, v]) => v);
   const vids = relatedVideos(b);
   $("#drawerBody").innerHTML = `
-    <h3 class="drawer-title">${esc(b.title)}</h3>
+    <h3 class="drawer-title">${esc(state.buildLang === "zh" ? (b.title_zh || b.title) : b.title)}</h3>
+    ${b.title_zh && b.title_zh !== b.title ? `<div class="title-alt drawer-alt">${esc(state.buildLang === "zh" ? b.title : b.title_zh)}</div>` : ""}
     <dl class="drawer-rows">
       ${rows.map(([k, v]) => `<div class="drawer-row"><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("")}
     </dl>

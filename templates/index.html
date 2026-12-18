@@ -31,7 +31,7 @@
 <body>
 <section id="hero" class="hero-cinema" aria-label="PoE2 cinematic introduction">
   <div class="hero-stage">
-    <video class="hero-video" autoplay muted playsinline preload="auto"
+    <video class="hero-video" autoplay muted loop playsinline preload="auto"
            poster="static/hero-poster.webp" aria-hidden="true" tabindex="-1">
       <source src="static/hero.mp4" type="video/mp4">
     </video>
@@ -110,6 +110,10 @@
     <div id="ascStats" class="asc-stats" aria-label="升華跨來源對照"></div>
     <div class="controls build-controls">
       <div class="filter-row">
+        <span class="lang-toggle" role="group" aria-label="BD 標題語言">
+          <button type="button" class="lang-btn is-active" data-build-lang="zh">中文</button>
+          <button type="button" class="lang-btn" data-build-lang="en">English</button>
+        </span>
         <input type="search" id="buildFilterText" class="filter-text" placeholder="即時篩選 BD 關鍵字…" autocomplete="off">
         <select id="buildFilterClass" class="filter-select" aria-label="職業／升華"><option value="">全部職業／升華</option></select>
         <select id="buildFilterStage" class="filter-select" aria-label="階段">
