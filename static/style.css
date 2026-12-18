@@ -1,4 +1,34 @@
 :root {
+  --bg: #0a0b0d;
+  --card: #131519;
+  --card2: #191c21;
+  --border: #2a2e35;
+  --silver: #aeb5c0;
+  --silver-hi: #e8ecf2;
+  --text: #e6e9ee;
+  --muted: #949aa6;
+  --red: #b0433f;
+  --green: #4f9d5d;
+  --radius: 10px;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+  font-size: 16px;
+  line-height: 1.55;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+button { cursor: pointer; font-family: inherit; }
+a { color: inherit; text-decoration: none; }
+
+:root {
   --hero-progress: 0;
   --cards-y: 0vh;
   --cards-opacity: 1;
