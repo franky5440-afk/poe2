@@ -130,6 +130,12 @@ git add data/ && git -c core.editor=true rebase --continue && git push
 5. `./start.sh` 後 curl 兩項：`/` 200、`/data/site.json` 可解析（本機埠 8766）
 6. push 後觸發 workflow，確認 run success 再 curl 線上 site.json
 
+## SEO 基礎包
+
+- 線上 canonical 是 `https://franky5440-afk.github.io/poe2/`；meta description / robots / canonical / OG / Twitter Card / JSON-LD（WebSite，zh-Hant）靜態寫在 `templates/index.html` head，Flask 本機版共用。改 description 文案時，`build_site.py` 的 `SITE_DESCRIPTION`（llms.txt 用）要一起改，兩邊保持一致
+- 預渲染：`build_site.py` 把 `builds_all` 前 30 筆（標題＋職業／升華＋來源＋外連，全部 HTML escape、非 http(s) URL 不作連結）注入 `site/index.html` 的 `<!--PRERENDER-->` 佔位（在 `#buildList` 容器內）；JS 載入後 `renderBuilds()` 以 innerHTML 覆蓋。**佔位不可刪**——刪了 build 會直接失敗（刻意的防靜默失效）；Flask 本機版佔位維持空註解，旁邊的 `<noscript>` 說明只在無 JS 時顯示
+- `site/robots.txt`、`site/sitemap.xml`（首頁 URL、lastmod = build 日期）、`site/llms.txt` 由 `build_site.py` 產出，隨 `site/` 部署、不 commit；workflow 部署的是 `site/` 內容（`upload-pages-artifact` path: site），不要改 workflow 來配合 SEO
+
 ## 其他約定
 
 - 本機 cron 與雲端 Actions 雙排程並存是刻意設計（互為備援），不要移除其中一個

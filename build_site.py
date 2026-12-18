@@ -7,7 +7,12 @@
 - ascendancy_stats：升華跨來源出現次數 + poe.ninja 占比
 - 影片加 labels（標題關鍵字標籤）
 app.py 本機版 import enrich() 共用同一套邏輯。
+
+SEO 基礎包也在 build 階段產出（只進 site/，不 commit）：預渲染 BD 清單注入
+site/index.html 的 <!--PRERENDER--> 佔位（JS 載入後覆蓋），以及 robots.txt /
+sitemap.xml / llms.txt。meta/OG/JSON-LD 靜態寫在 templates/index.html head。
 """
+import html
 import json
 import re
 import shutil
@@ -18,6 +23,24 @@ from pathlib import Path
 BASE = Path(__file__).resolve().parent
 DATA = BASE / "data"
 SITE = BASE / "site"
+
+# SEO 基礎包：canonical / sitemap / robots / llms.txt 共用的站台常數。
+# meta description 的正文在 templates/index.html（head 靜態寫死，Flask 本機版共用），
+# 改文案時兩邊要一起改。
+SITE_URL = "https://franky5440-afk.github.io/poe2/"
+SITE_NAME = "流亡黯道2 攻略武庫 | PoE2 Build Hub"
+SITE_DESCRIPTION = (
+    "流亡黯道2（Path of Exile 2）BD 彙整站，每日更新 Mobalytics、Maxroll 與 "
+    "poe.ninja 三大來源熱門 Build，附職業／升華、開荒與終局階段篩選，還有熱門"
+    "攻略影片、巴哈姆特討論與 X 推文，一站看完當季主流玩法。"
+)
+PRERENDER_PLACEHOLDER = "<!--PRERENDER-->"
+PRERENDER_LIMIT = 30
+SOURCE_LABELS = {
+    "mobalytics": "Mobalytics",
+    "maxroll": "Maxroll",
+    "poeninja": "poe.ninja",
+}
 
 SECTIONS = [
     "builds_mobalytics", "builds_maxroll", "builds_poeninja",
@@ -159,6 +182,92 @@ def enrich(merged, today=None):
     return merged
 
 
+def prerender_builds_html(builds, limit=PRERENDER_LIMIT):
+    """builds_all 前 N 筆的靜態清單，注入 site/index.html 供搜尋引擎索引。
+
+    JS 載入後 renderBuilds() 會以 innerHTML 覆蓋整個 #buildList，
+    所以這份清單只服務爬蟲與無 JS 環境，不影響互動版面。
+    所有外部文字（標題／職業／來源／URL）一律 HTML escape；
+    非 http(s) 的 URL 不輸出為連結。
+    """
+    items = []
+    for b in (builds or [])[:limit]:
+        title = html.escape(str(b.get("title") or ""), quote=True)
+        if not title:
+            continue
+        url = str(b.get("url") or "")
+        if url.startswith(("https://", "http://")):
+            link = (f'<a href="{html.escape(url, quote=True)}" '
+                    f'target="_blank" rel="noopener noreferrer">{title}</a>')
+        else:
+            link = title
+        meta = " · ".join(
+            html.escape(str(v), quote=True)
+            for v in (
+                b.get("class_name"),
+                b.get("ascendancy"),
+                SOURCE_LABELS.get(b.get("source"), b.get("source")),
+            )
+            if v
+        )
+        items.append(f"<li>{link}" + (f" — {meta}" if meta else "") + "</li>")
+    if not items:
+        return ""
+    return ('<ul class="prerender-builds">\n'
+            + "\n".join(items)
+            + "\n</ul>")
+
+
+def render_index_html(template_text, builds):
+    """把預渲染清單注入 template 的佔位；佔位遺失時直接失敗，避免 SEO 靜默失效。"""
+    if PRERENDER_PLACEHOLDER not in template_text:
+        raise ValueError(
+            f"templates/index.html 缺少 {PRERENDER_PLACEHOLDER} 佔位，"
+            "預渲染 BD 清單無處注入")
+    return template_text.replace(
+        PRERENDER_PLACEHOLDER, prerender_builds_html(builds), 1)
+
+
+def robots_txt():
+    return ("User-agent: *\n"
+            "Allow: /\n"
+            f"Sitemap: {SITE_URL}sitemap.xml\n")
+
+
+def sitemap_xml(today=None):
+    lastmod = (today or date.today()).isoformat()
+    return ('<?xml version="1.0" encoding="UTF-8"?>\n'
+            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+            "  <url>\n"
+            f"    <loc>{SITE_URL}</loc>\n"
+            f"    <lastmod>{lastmod}</lastmod>\n"
+            "    <changefreq>daily</changefreq>\n"
+            "    <priority>1.0</priority>\n"
+            "  </url>\n"
+            "</urlset>\n")
+
+
+def llms_txt():
+    return f"""# {SITE_NAME}
+
+> {SITE_DESCRIPTION}
+
+本站彙整《流亡黯道2》（Path of Exile 2）的攻略資訊，每日自動更新，線上版位於 {SITE_URL} 。
+
+## 主要內容
+
+- BD（Build）彙整：合併 Mobalytics、Maxroll、poe.ninja 三大來源的熱門 Build，可依職業／升華、開荒／練等／終局階段與來源篩選，並附 poe.ninja 同升華使用占比。
+- 熱門攻略影片：近 30 天 YouTube 熱門攻略影片 TOP 10，分中文、英文、日文區。
+- 最新攻略影片：YouTube 最新發布的攻略影片，分中文、英文、日文區。
+- 巴哈姆特討論：巴哈姆特流亡黯道 PoE 2 哈啦板（bsn=82273）最新討論。
+- X 推文：X（Twitter）上與 PoE2 相關的推文與官方 @pathofexile 動態，分中文、英文、日文區。
+
+## 更新頻率
+
+每日自動更新（GitHub Actions 每日 UTC 00:00 執行爬蟲、建置靜態站並發布 GitHub Pages）。
+"""
+
+
 def main():
     merged = {}
     for name in SECTIONS:
@@ -172,7 +281,14 @@ def main():
     payload = json.dumps(merged, ensure_ascii=False)
     (DATA / "site.json").write_text(payload, encoding="utf-8")
     (SITE / "data" / "site.json").write_text(payload, encoding="utf-8")
-    shutil.copy(BASE / "templates" / "index.html", SITE / "index.html")
+    # SEO：預渲染 BD 清單注入首頁（Flask 本機版直接讀 template，佔位維持空註解）
+    template_text = (BASE / "templates" / "index.html").read_text(encoding="utf-8")
+    (SITE / "index.html").write_text(
+        render_index_html(template_text, merged.get("builds_all")),
+        encoding="utf-8")
+    (SITE / "robots.txt").write_text(robots_txt(), encoding="utf-8")
+    (SITE / "sitemap.xml").write_text(sitemap_xml(), encoding="utf-8")
+    (SITE / "llms.txt").write_text(llms_txt(), encoding="utf-8")
     shutil.copytree(BASE / "static", SITE / "static")
     print(f"site built: {len(merged['builds_all'])} builds, "
           f"{sum(len(merged[k]) for k in merged if k.startswith('videos_'))} videos")

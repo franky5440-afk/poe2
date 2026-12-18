@@ -48,6 +48,14 @@ python3 -m venv venv
 
 語言分區判定：標題或摘要含假名、或網域為 .jp → 日文區；含中日韓字元 → 中文區；其餘 → 英文區。三區各自獨立累積，不會互相混雜。
 
+## SEO
+
+線上版（https://franky5440-afk.github.io/poe2/）的搜尋引擎基礎設定：
+
+- `templates/index.html` head 靜態寫入 meta description、robots、canonical、Open Graph、Twitter Card 與 JSON-LD（WebSite，zh-Hant）；Flask 本機版共用同一份 head
+- `build_site.py` 建置時把 `builds_all` 前 30 筆（標題＋職業／升華＋來源＋原站外連）預渲染進 `site/index.html` 的 `<!--PRERENDER-->` 佔位（位於 BD 列表容器內），讓爬蟲不跑 JS 也讀得到 BD 清單；JS 載入後照常重渲染覆蓋。Flask 本機版的佔位維持空註解，不影響版面
+- `build_site.py` 同時產出 `site/robots.txt`、`site/sitemap.xml`（首頁 URL，lastmod 為 build 日期）與 `site/llms.txt`（給 AI 助理讀的站台簡介）；三者都是 build 產物，隨 `site/` 一起部署、不 commit
+
 ## 專案結構
 
 ```
