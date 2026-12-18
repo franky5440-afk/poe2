@@ -127,6 +127,13 @@ _TITLE_RE = re.compile(
 _TITLE_MAP = {k.lower(): v for k, v in TITLE_TERMS_ZH}
 
 
+def term_zh(name):
+    """職業／升華英文名 -> 官方繁中（詞彙表查無就回原文）。"""
+    if not name:
+        return name
+    return _TITLE_MAP.get(str(name).lower(), name)
+
+
 def translate_title(title):
     """BD 標題中譯：詞彙表替換，未收錄詞保留原文；原文另存 title 對照。"""
     if not title:
@@ -171,7 +178,9 @@ def normalize_build(b, ninja_by_asc, current_version, today):
         class_name = ASCENDANCY_CLASS.get(ascendancy)
     out["title_zh"] = translate_title(b.get("title"))
     out["ascendancy"] = ascendancy
+    out["ascendancy_zh"] = term_zh(ascendancy)
     out["class_name"] = class_name
+    out["class_name_zh"] = term_zh(class_name)
     out["stage"] = sorted({STAGE_TAGS[t.lower()] for t in tags if t.lower() in STAGE_TAGS})
     updated = parse_date(b.get("updated")) or parse_date(b.get("found_date"))
     out["updated_days_ago"] = (today - updated).days if updated else None
@@ -219,7 +228,9 @@ def enrich(merged, today=None):
 
     counts = Counter(b["ascendancy"] for b in builds_all if b.get("ascendancy"))
     merged["ascendancy_stats"] = [
-        {"ascendancy": asc, "class_name": ASCENDANCY_CLASS.get(asc),
+        {"ascendancy": asc, "ascendancy_zh": term_zh(asc),
+         "class_name": ASCENDANCY_CLASS.get(asc),
+         "class_name_zh": term_zh(ASCENDANCY_CLASS.get(asc)),
          "count": n,
          "share_pct": (ninja_by_asc.get(asc) or {}).get("share_pct"),
          "trend": (ninja_by_asc.get(asc) or {}).get("trend")}

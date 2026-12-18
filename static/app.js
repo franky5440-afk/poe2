@@ -3,18 +3,194 @@ const SOURCE_LABELS = {
   maxroll: "Maxroll",
   poeninja: "poe.ninja",
 };
-const STAGE_LABELS = { starter: "開荒", leveling: "練等", endgame: "終局" };
+
+/* ---------- 全站中英介面（內容資料不翻，只翻 UI） ---------- */
+const I18N = {
+  zh: {
+    brandTitle: "流亡<span>黯道</span>2 武庫",
+    searchPlaceholder: "搜尋 BD、影片、討論、推文…", searchBtn: "搜尋",
+    ctaBuilds: "三大來源 Top 10 Build", ctaHot: "近 30 天熱門攻略影片 TOP 10",
+    ctaNew: "最新發布攻略影片", ctaBahamut: "巴哈姆特 流亡黯道2 哈啦板",
+    ctaTweets: "X（Twitter）PoE2 相關推文", ctaFaq: "攻略錦集 每日熱門問答",
+    ctaResources: "遊戲資料 交易市集與資料庫",
+    tabBuilds: "十大 BD", tabHot: "熱門影片 TOP10（30 天內）", tabNew: "最新影片",
+    tabBahamut: "巴哈討論區", tabTweets: "X 推文", tabFaq: "攻略錦集", tabResources: "遊戲資料",
+    clearSearch: "✕ 清除搜尋",
+    buildsTitle: "三大來源 Top 10 Build", ascStatsAria: "升華跨來源對照",
+    buildFilterPlaceholder: "即時篩選 BD 關鍵字…",
+    filterClassAria: "職業／升華", filterAllClasses: "全部職業／升華",
+    filterStageAria: "階段", filterAllStages: "全部階段",
+    stageStarterOpt: "開荒 Starter", stageLevelingOpt: "練等 Leveling", stageEndgameOpt: "終局 Endgame",
+    filterSourceAria: "來源", filterAllSources: "全部來源",
+    sortAria: "排序", sortUpdated: "依更新日", sortShare: "依 poe.ninja 占比", sortRank: "依來源排名",
+    currentOnly: "只看當季",
+    noscriptMsg: "本站需 JavaScript 才能使用完整篩選與詳情功能，以下為熱門 BD 清單，可直接點連結前往原站攻略。",
+    hotTitle: "近 30 天熱門攻略影片 TOP 10", newTitle: "最新發布攻略影片",
+    qualityOnly: "只看實測／教學",
+    bahamutTitle: "巴哈姆特 流亡黯道2 哈啦板 — 最新討論",
+    tweetsTitle: "X（Twitter）PoE2 相關推文",
+    faqTitle: "攻略錦集 — 每日熱門問答", faqFilterPlaceholder: "篩選問題關鍵字…",
+    resourcesTitle: "遊戲資料 — 官方與社群工具站",
+    resTradeTitle: "官方交易市集",
+    resTradeDesc: "網頁版 Trade 2，搜尋玩家掛售的裝備與通貨，直接產生密語指令。",
+    resDbTitle: "編年史 POE2",
+    resDbDesc: "繁體中文資料庫，技能寶石、詞綴、地圖、怪物數值全套查詢。",
+    resEcoTitle: "通貨即時匯率",
+    resEcoDesc: "當季聯盟的通貨與物品行情走勢，開幕後價格波動大時最實用。",
+    drawerAria: "BD 詳情", closeAria: "關閉",
+    footerNote: "資料每日自動更新 · BD 來源：Mobalytics / Maxroll / poe.ninja",
+    stage_starter: "開荒", stage_leveling: "練等", stage_endgame: "終局",
+    oldPatch: "（舊版）", currentPatch: "（當季）",
+    shareOf: (pct) => `poe.ninja 占比 ${pct}%`,
+    sampleChars: (n) => `樣本 ${n} 角色`,
+    buildCardAria: (title) => `查看 BD 詳情：${title}`,
+    ascStatsTitle: "這季主流升華（跨三來源出現次數）",
+    ascCount: (n) => `${n} 次`, ascShare: (pct) => `占比 ${pct}%`,
+    buildHint: (total, shown) => `三來源合併 ${total} 筆，篩選後 ${shown} 筆。點卡片看摘要，再決定要不要去原站抄作業。`,
+    noBuilds: "沒有符合篩選的 BD，試著放寬條件（例如取消「只看當季」）。",
+    trendUp: "↗ 上升", trendDown: "↘ 下降", trendFlat: "→ 持平",
+    viewsWan: (n) => `${n} 萬觀看`, viewsK: (n) => `${n}K 觀看`, viewsN: (n) => `${n} 觀看`,
+    createdToday: "今天建立", createdYesterday: "昨天建立", createdDaysAgo: (d) => `${d} 天前建立`,
+    updatedToday: "今天更新", updatedYesterday: "昨天更新", updatedDaysAgo: (d) => `${d} 天前更新`,
+    dSource: "來源", dClass: "職業／升華", dStage: "階段", dSkill: "主技能",
+    dBudget: "預算", dAuthor: "作者", dPatch: "Patch", dUpdated: "更新", dCreated: "建立",
+    dShare: "poe.ninja 同升華占比", dTags: "標籤", joiner: "、",
+    relatedVideos: "相關影片", drawerCta: (src) => `去 ${src} 看完整攻略 ↗`, originSite: "原站",
+    langFlagZh: "中文", langFlagJa: "日文",
+    noQualityVideos: "此區沒有實測／教學標籤的影片，取消勾選看全部。",
+    anonymous: "匿名", replies: (n) => `回應 ${n}`, noData: "尚無資料。",
+    openOnX: "在 X 開啟",
+    lastUpdated: (time) => `最後更新：${time}`, notUpdated: "尚未更新",
+    lastRun: (time) => `上次完整掃描：${time}`,
+    searchTitle: (q, total) => `「${q}」搜尋結果：共 ${total} 筆`,
+    groupHot: "熱門影片", groupNew: "最新影片", groupBahamut: "巴哈討論", groupTweets: "X 推文",
+    noResults: (q) => `找不到符合「${q}」的內容。`,
+    faqMeta: (n, date) => `共 ${n} 題 · 最新 ${date}`,
+    faqAll: "全部", faqEmpty: "尚無符合的問答。", faqSource: "來源",
+    faqCat_新手入門: "新手入門", faqCat_BD配裝: "BD配裝", faqCat_終局地圖: "終局地圖",
+    faqCat_通貨交易: "通貨交易", faqCat_Boss機制: "Boss機制", faqCat_系統機制: "系統機制",
+  },
+  en: {
+    brandTitle: "PoE2 <span>Build</span> Hub",
+    searchPlaceholder: "Search builds, videos, threads, posts…", searchBtn: "Search",
+    ctaBuilds: "Top 10 Builds from 3 Sources", ctaHot: "Top 10 Guide Videos (Last 30 Days)",
+    ctaNew: "Latest Guide Videos", ctaBahamut: "Bahamut PoE2 Forum (Chinese)",
+    ctaTweets: "PoE2 Posts on X (Twitter)", ctaFaq: "Guide Digest — Daily Q&A",
+    ctaResources: "Game Data, Trade & Databases",
+    tabBuilds: "Top Builds", tabHot: "Top Videos (30 Days)", tabNew: "Latest Videos",
+    tabBahamut: "Bahamut Forum", tabTweets: "X Posts", tabFaq: "Guide Digest", tabResources: "Game Data",
+    clearSearch: "✕ Clear search",
+    buildsTitle: "Top 10 Builds from 3 Sources", ascStatsAria: "Ascendancy comparison across sources",
+    buildFilterPlaceholder: "Filter builds by keyword…",
+    filterClassAria: "Class / Ascendancy", filterAllClasses: "All classes / ascendancies",
+    filterStageAria: "Stage", filterAllStages: "All stages",
+    stageStarterOpt: "Starter", stageLevelingOpt: "Leveling", stageEndgameOpt: "Endgame",
+    filterSourceAria: "Source", filterAllSources: "All sources",
+    sortAria: "Sort", sortUpdated: "By last updated", sortShare: "By poe.ninja share", sortRank: "By source rank",
+    currentOnly: "Current patch only",
+    noscriptMsg: "This site needs JavaScript for full filtering and details. Below is the popular build list — click through to the original guides.",
+    hotTitle: "Top 10 Guide Videos (Last 30 Days)", newTitle: "Latest Guide Videos",
+    qualityOnly: "Tested / tutorials only",
+    bahamutTitle: "Bahamut PoE2 Forum — Latest Threads",
+    tweetsTitle: "PoE2 Posts on X (Twitter)",
+    faqTitle: "Guide Digest — Daily Top Questions", faqFilterPlaceholder: "Filter questions…",
+    resourcesTitle: "Game Data — Official & Community Tools",
+    resTradeTitle: "Official Trade Site",
+    resTradeDesc: "Web-based Trade 2: search player listings for gear and currency and generate whisper messages.",
+    resDbTitle: "PoE2DB (Chronicle)",
+    resDbDesc: "Traditional Chinese database: skill gems, modifiers, maps and monster stats.",
+    resEcoTitle: "Currency Exchange Rates",
+    resEcoDesc: "Live currency and item prices for the current league — most useful when prices swing after launch.",
+    drawerAria: "Build details", closeAria: "Close",
+    footerNote: "Updated daily · Build sources: Mobalytics / Maxroll / poe.ninja",
+    stage_starter: "Starter", stage_leveling: "Leveling", stage_endgame: "Endgame",
+    oldPatch: " (old)", currentPatch: " (current)",
+    shareOf: (pct) => `poe.ninja share ${pct}%`,
+    sampleChars: (n) => `${n} characters sampled`,
+    buildCardAria: (title) => `View build details: ${title}`,
+    ascStatsTitle: "Meta ascendancies this season (appearances across 3 sources)",
+    ascCount: (n) => `${n}×`, ascShare: (pct) => `share ${pct}%`,
+    buildHint: (total, shown) => `${total} builds merged from 3 sources, ${shown} after filtering. Click a card for a summary before heading to the source.`,
+    noBuilds: "No builds match the filters — try loosening them (e.g. uncheck “Current patch only”).",
+    trendUp: "↗ Rising", trendDown: "↘ Falling", trendFlat: "→ Flat",
+    viewsWan: (n) => `${n}0K views`, viewsK: (n) => `${n}K views`, viewsN: (n) => `${n} views`,
+    createdToday: "Created today", createdYesterday: "Created yesterday", createdDaysAgo: (d) => `Created ${d} days ago`,
+    updatedToday: "Updated today", updatedYesterday: "Updated yesterday", updatedDaysAgo: (d) => `Updated ${d} days ago`,
+    dSource: "Source", dClass: "Class / Ascendancy", dStage: "Stage", dSkill: "Main skill",
+    dBudget: "Budget", dAuthor: "Author", dPatch: "Patch", dUpdated: "Updated", dCreated: "Created",
+    dShare: "poe.ninja ascendancy share", dTags: "Tags", joiner: ", ",
+    relatedVideos: "Related videos", drawerCta: (src) => `Read the full guide on ${src} ↗`, originSite: "the source site",
+    langFlagZh: "ZH", langFlagJa: "JA",
+    noQualityVideos: "No tested/tutorial videos in this section — uncheck to see all.",
+    anonymous: "Anonymous", replies: (n) => `${n} replies`, noData: "No data yet.",
+    openOnX: "Open on X",
+    lastUpdated: (time) => `Last updated: ${time}`, notUpdated: "Not updated yet",
+    lastRun: (time) => `Last full scan: ${time}`,
+    searchTitle: (q, total) => `Results for “${q}”: ${total}`,
+    groupHot: "Top videos", groupNew: "Latest videos", groupBahamut: "Bahamut threads", groupTweets: "X posts",
+    noResults: (q) => `Nothing matches “${q}”.`,
+    faqMeta: (n, date) => `${n} questions · latest ${date}`,
+    faqAll: "All", faqEmpty: "No matching Q&A yet.", faqSource: "Source",
+    faqCat_新手入門: "Getting Started", faqCat_BD配裝: "Builds & Gear", faqCat_終局地圖: "Endgame & Maps",
+    faqCat_通貨交易: "Currency & Trade", faqCat_Boss機制: "Boss Mechanics", faqCat_系統機制: "Game Systems",
+  },
+};
+// 影片標籤在資料裡是中文，英文介面顯示對照（內容標籤本身不改資料）
+const VIDEO_LABEL_EN = { "實測": "Tested", "開荒": "League Start", "懶人包": "Beginner", "終局": "Endgame", "教學": "Tutorial" };
 
 const state = {
   data: null,
+  lang: localStorage.getItem("poe2-lang") === "en" ? "en" : "zh",
   hotLang: "zh", newLang: "zh", tweetsLang: "zh",
   activeTab: "builds",
-  buildLang: "zh",
+  drawerBuild: null,
   buildFilter: { text: "", cls: "", stage: "", source: "", currentOnly: true, sort: "updated" },
   hotQualityOnly: false, newQualityOnly: false,
 };
 const $ = (s) => document.querySelector(s);
 const $$ = (s) => document.querySelectorAll(s);
+
+function t(key, ...args) {
+  const v = I18N[state.lang][key] ?? I18N.zh[key] ?? key;
+  return typeof v === "function" ? v(...args) : v;
+}
+const stageLabel = (s) => t(`stage_${s}`) === `stage_${s}` ? s : t(`stage_${s}`);
+const videoLabel = (l) => state.lang === "en" ? (VIDEO_LABEL_EN[l] || l) : l;
+const faqCatLabel = (c) => t(`faqCat_${c}`) === `faqCat_${c}` ? c : t(`faqCat_${c}`);
+// 職業／升華顯示名跟著介面語言（資料同時有英文原名與 _zh）
+const classLabel = (b) => state.lang === "zh" ? (b.class_name_zh || b.class_name) : b.class_name;
+const ascLabel = (b) => state.lang === "zh" ? (b.ascendancy_zh || b.ascendancy) : b.ascendancy;
+const buildTitle = (b) => state.lang === "zh" ? (b.title_zh || b.title) : b.title;
+const buildTitleAlt = (b) => state.lang === "zh" ? b.title : b.title_zh;
+
+function applyStaticI18n() {
+  document.documentElement.lang = state.lang === "en" ? "en" : "zh-Hant";
+  $$("[data-i18n]").forEach((el) => { el.textContent = t(el.dataset.i18n); });
+  $$("[data-i18n-html]").forEach((el) => { el.innerHTML = t(el.dataset.i18nHtml); });
+  $$("[data-i18n-placeholder]").forEach((el) => { el.placeholder = t(el.dataset.i18nPlaceholder); });
+  $$("[data-i18n-aria]").forEach((el) => { el.setAttribute("aria-label", t(el.dataset.i18nAria)); });
+  $$("[data-site-lang]").forEach((btn) =>
+    btn.classList.toggle("is-active", btn.dataset.siteLang === state.lang));
+}
+
+function renderAll() {
+  renderClassOptions();
+  renderAscStats(); renderBuilds(); renderVideos(); renderBahamut();
+  renderTweets(); renderFaq(); renderMeta();
+  if (state.drawerBuild && !$("#buildDrawer").classList.contains("hidden")) {
+    openDrawer(state.drawerBuild);
+  }
+  if (!$("#view-search").classList.contains("hidden") && $("#searchInput").value.trim()) {
+    doSearch($("#searchInput").value);
+  }
+}
+
+function setLang(lang) {
+  state.lang = lang === "en" ? "en" : "zh";
+  localStorage.setItem("poe2-lang", state.lang);
+  applyStaticI18n();
+  if (state.data) renderAll();
+}
 
 function esc(s) {
   const d = document.createElement("div");
@@ -25,53 +201,57 @@ function esc(s) {
 
 function fmtViews(n) {
   if (typeof n !== "number") return "";
-  if (n >= 10000) return (n / 10000).toFixed(1).replace(/\.0$/, "") + " 萬觀看";
-  if (n >= 1000) return (n / 1000).toFixed(1).replace(/\.0$/, "") + "K 觀看";
-  return n + " 觀看";
+  if (state.lang === "en") {
+    if (n >= 1000) return t("viewsK", (n / 1000).toFixed(1).replace(/\.0$/, ""));
+    return t("viewsN", n);
+  }
+  if (n >= 10000) return t("viewsWan", (n / 10000).toFixed(1).replace(/\.0$/, ""));
+  if (n >= 1000) return t("viewsK", (n / 1000).toFixed(1).replace(/\.0$/, ""));
+  return t("viewsN", n);
 }
 
 function fmtCreated(b) {
   if (typeof b.created_days_ago !== "number") return "";
   const d = b.created_days_ago;
-  const rel = d <= 0 ? "今天建立" : d === 1 ? "昨天建立" : `${d} 天前建立`;
+  const rel = d <= 0 ? t("createdToday") : d === 1 ? t("createdYesterday") : t("createdDaysAgo", d);
   return [b.created_at, rel].filter(Boolean).join(" · ");
 }
 
 function fmtDaysAgo(n) {
   if (typeof n !== "number") return "";
-  if (n <= 0) return "今天更新";
-  if (n === 1) return "昨天更新";
-  return `${n} 天前更新`;
+  if (n <= 0) return t("updatedToday");
+  if (n === 1) return t("updatedYesterday");
+  return t("updatedDaysAgo", n);
 }
 
 const EXT_ICON = '<svg class="ext-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="M15 3h6v6"/><path d="M10 14L21 3"/></svg>';
 
 function trendHtml(trend) {
-  return trend === 1 ? '<span class="trend up">↗ 上升</span>'
-    : trend === -1 ? '<span class="trend down">↘ 下降</span>'
-    : trend === 0 ? '<span class="trend flat">→ 持平</span>' : "";
+  return trend === 1 ? `<span class="trend up">${t("trendUp")}</span>`
+    : trend === -1 ? `<span class="trend down">${t("trendDown")}</span>`
+    : trend === 0 ? `<span class="trend flat">${t("trendFlat")}</span>` : "";
 }
 
 /* ---------- BD 卡片（統一列表） ---------- */
 function buildCard(b) {
   const badges = [
     `<span class="badge badge-source badge-${esc(b.source)}">${esc(SOURCE_LABELS[b.source] || b.source)}</span>`,
-    b.patch ? `<span class="badge ${b.is_current_patch ? "badge-patch" : "badge-stale"}">${esc(b.patch)}${b.is_current_patch ? "" : "（舊版）"}</span>` : "",
-    ...(b.stage || []).map((s) => `<span class="badge badge-stage">${esc(STAGE_LABELS[s] || s)}</span>`),
+    b.patch ? `<span class="badge ${b.is_current_patch ? "badge-patch" : "badge-stale"}">${esc(b.patch)}${b.is_current_patch ? "" : esc(t("oldPatch"))}</span>` : "",
+    ...(b.stage || []).map((s) => `<span class="badge badge-stage">${esc(stageLabel(s))}</span>`),
   ].join("");
   const sub = [
-    b.class_name || b.ascendancy ? `<span>${esc([b.class_name, b.ascendancy].filter(Boolean).join(" · "))}</span>` : "",
+    b.class_name || b.ascendancy ? `<span>${esc([classLabel(b), ascLabel(b)].filter(Boolean).join(" · "))}</span>` : "",
     b.author ? `<span>👤 ${esc(b.author)}</span>` : "",
     typeof b.updated_days_ago === "number" ? `<span>🕒 ${fmtDaysAgo(b.updated_days_ago)}</span>` : "",
-    typeof b.share_pct === "number" ? `<span>poe.ninja 占比 ${b.share_pct.toFixed(2)}%</span>${trendHtml(b.trend)}` : "",
-    b.source === "poeninja" && typeof b.total_chars === "number" ? `<span>樣本 ${b.total_chars.toLocaleString()} 角色</span>` : "",
+    typeof b.share_pct === "number" ? `<span>${esc(t("shareOf", b.share_pct.toFixed(2)))}</span>${trendHtml(b.trend)}` : "",
+    b.source === "poeninja" && typeof b.total_chars === "number" ? `<span>${esc(t("sampleChars", b.total_chars.toLocaleString()))}</span>` : "",
   ].filter(Boolean).join("");
   const stale = b.is_current_patch === false ? " is-stale" : "";
-  return `<article class="build-card${stale}" data-build-id="${esc(b.id)}" tabindex="0" role="button" aria-label="查看 BD 詳情：${esc(b.title)}">
+  return `<article class="build-card${stale}" data-build-id="${esc(b.id)}" tabindex="0" role="button" aria-label="${esc(t("buildCardAria", buildTitle(b)))}">
     <span class="rank-badge">${b.rank ?? ""}</span>
     <div class="build-main">
-      <h4>${esc(state.buildLang === "zh" ? (b.title_zh || b.title) : b.title)}</h4>
-      ${b.title_zh && b.title_zh !== b.title ? `<div class="title-alt">${esc(state.buildLang === "zh" ? b.title : b.title_zh)}</div>` : ""}
+      <h4>${esc(buildTitle(b))}</h4>
+      ${b.title_zh && b.title_zh !== b.title ? `<div class="title-alt">${esc(buildTitleAlt(b))}</div>` : ""}
       <div class="card-foot">${badges}</div>
       ${sub ? `<div class="thread-sub">${sub}</div>` : ""}
     </div>
@@ -86,7 +266,7 @@ function filteredBuilds() {
     if (f.stage && !(b.stage || []).includes(f.stage)) return false;
     if (f.cls && b.class_name !== f.cls && b.ascendancy !== f.cls) return false;
     if (f.text) {
-      const hay = [b.title, b.title_zh, b.author, b.class_name, b.ascendancy, b.patch,
+      const hay = [b.title, b.title_zh, b.author, b.class_name, b.class_name_zh, b.ascendancy, b.ascendancy_zh, b.patch,
         SOURCE_LABELS[b.source], ...(b.tags || [])].join(" ").toLowerCase();
       if (!f.text.toLowerCase().split(/\s+/).every((w) => hay.includes(w))) return false;
     }
@@ -108,11 +288,11 @@ function renderAscStats() {
   const el = $("#ascStats");
   if (!stats.length) { el.innerHTML = ""; return; }
   const maxCount = Math.max(...stats.map((s) => s.count));
-  el.innerHTML = `<h3 class="asc-stats-title">這季主流升華（跨三來源出現次數）</h3>` + stats.map((s) => `
+  el.innerHTML = `<h3 class="asc-stats-title">${esc(t("ascStatsTitle"))}</h3>` + stats.map((s) => `
     <div class="asc-row">
-      <span class="asc-name">${esc(s.ascendancy)}</span>
+      <span class="asc-name">${esc(ascLabel(s))}</span>
       <span class="asc-bar"><span style="width:${Math.round((s.count / maxCount) * 100)}%"></span></span>
-      <span class="asc-num">${s.count} 次${typeof s.share_pct === "number" ? ` · 占比 ${s.share_pct.toFixed(2)}%` : ""}</span>
+      <span class="asc-num">${esc(t("ascCount", s.count))}${typeof s.share_pct === "number" ? ` · ${esc(t("ascShare", s.share_pct.toFixed(2)))}` : ""}</span>
       ${trendHtml(s.trend)}
     </div>`).join("");
 }
@@ -120,19 +300,27 @@ function renderAscStats() {
 function renderBuilds() {
   const list = filteredBuilds();
   const total = (state.data.builds_all || []).length;
-  $("#buildHint").textContent =
-    `三來源合併 ${total} 筆，篩選後 ${list.length} 筆。點卡片看摘要，再決定要不要去原站抄作業。`;
+  $("#buildHint").textContent = t("buildHint", total, list.length);
   $("#buildList").innerHTML = list.length
     ? list.map(buildCard).join("")
-    : '<p class="empty-msg">沒有符合篩選的 BD，試著放寬條件（例如取消「只看當季」）。</p>';
+    : `<p class="empty-msg">${esc(t("noBuilds"))}</p>`;
+}
+
+function renderClassOptions() {
+  const sel = $("#buildFilterClass");
+  const byName = new Map();
+  for (const b of state.data.builds_all || []) {
+    if (b.class_name) byName.set(b.class_name, classLabel(b));
+    if (b.ascendancy) byName.set(b.ascendancy, ascLabel(b));
+  }
+  const names = [...byName.keys()].sort();
+  sel.innerHTML = `<option value="">${esc(t("filterAllClasses"))}</option>`
+    + names.map((n) => `<option value="${esc(n)}">${esc(byName.get(n))}</option>`).join("");
+  sel.value = state.buildFilter.cls;
 }
 
 function initBuildFilters() {
-  const sel = $("#buildFilterClass");
-  const names = [...new Set((state.data.builds_all || [])
-    .flatMap((b) => [b.class_name, b.ascendancy]).filter(Boolean))].sort();
-  sel.innerHTML = '<option value="">全部職業／升華</option>'
-    + names.map((n) => `<option value="${esc(n)}">${esc(n)}</option>`).join("");
+  renderClassOptions();
   const bind = (id, key, parse = (v) => v) => {
     $(id).addEventListener("input", (e) => {
       state.buildFilter[key] = parse(e.target.type === "checkbox" ? e.target.checked : e.target.value);
@@ -145,14 +333,6 @@ function initBuildFilters() {
   bind("#buildFilterSource", "source");
   bind("#buildSort", "sort");
   bind("#buildFilterCurrent", "currentOnly");
-  document.querySelectorAll("[data-build-lang]").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      state.buildLang = btn.dataset.buildLang;
-      document.querySelectorAll("[data-build-lang]").forEach((x) =>
-        x.classList.toggle("is-active", x === btn));
-      renderBuilds();
-    });
-  });
 }
 
 /* ---------- BD 詳情抽屜 ---------- */
@@ -175,40 +355,42 @@ function relatedVideos(b) {
 }
 
 function openDrawer(b) {
+  state.drawerBuild = b;
   const rows = [
-    ["來源", SOURCE_LABELS[b.source] || b.source],
-    ["職業／升華", [b.class_name, b.ascendancy].filter(Boolean).join(" · ")],
-    ["階段", (b.stage || []).map((s) => STAGE_LABELS[s] || s).join("、")],
-    ["主技能", b.main_skill],
-    ["預算", b.budget],
-    ["作者", b.author],
-    ["Patch", b.patch ? `${b.patch}${b.is_current_patch ? "（當季）" : "（舊版）"}` : ""],
-    ["更新", [b.updated, fmtDaysAgo(b.updated_days_ago)].filter(Boolean).join(" · ")],
-    ["建立", fmtCreated(b)],
-    ["poe.ninja 同升華占比", typeof b.share_pct === "number"
-      ? `${b.share_pct.toFixed(2)}% ${b.trend === 1 ? "↗ 上升" : b.trend === -1 ? "↘ 下降" : b.trend === 0 ? "→ 持平" : ""}` : ""],
-    ["標籤", (b.tags || []).join("、")],
+    [t("dSource"), SOURCE_LABELS[b.source] || b.source],
+    [t("dClass"), [classLabel(b), ascLabel(b)].filter(Boolean).join(" · ")],
+    [t("dStage"), (b.stage || []).map((s) => stageLabel(s)).join(t("joiner"))],
+    [t("dSkill"), b.main_skill],
+    [t("dBudget"), b.budget],
+    [t("dAuthor"), b.author],
+    [t("dPatch"), b.patch ? `${b.patch}${b.is_current_patch ? t("currentPatch") : t("oldPatch")}` : ""],
+    [t("dUpdated"), [b.updated, fmtDaysAgo(b.updated_days_ago)].filter(Boolean).join(" · ")],
+    [t("dCreated"), fmtCreated(b)],
+    [t("dShare"), typeof b.share_pct === "number"
+      ? `${b.share_pct.toFixed(2)}% ${b.trend === 1 ? t("trendUp") : b.trend === -1 ? t("trendDown") : b.trend === 0 ? t("trendFlat") : ""}` : ""],
+    [t("dTags"), (b.tags || []).join(t("joiner"))],
   ].filter(([, v]) => v);
   const vids = relatedVideos(b);
   $("#drawerBody").innerHTML = `
-    <h3 class="drawer-title">${esc(state.buildLang === "zh" ? (b.title_zh || b.title) : b.title)}</h3>
-    ${b.title_zh && b.title_zh !== b.title ? `<div class="title-alt drawer-alt">${esc(state.buildLang === "zh" ? b.title : b.title_zh)}</div>` : ""}
+    <h3 class="drawer-title">${esc(buildTitle(b))}</h3>
+    ${b.title_zh && b.title_zh !== b.title ? `<div class="title-alt drawer-alt">${esc(buildTitleAlt(b))}</div>` : ""}
     <dl class="drawer-rows">
       ${rows.map(([k, v]) => `<div class="drawer-row"><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("")}
     </dl>
-    ${vids.length ? `<h4 class="drawer-subtitle">相關影片</h4>
+    ${vids.length ? `<h4 class="drawer-subtitle">${esc(t("relatedVideos"))}</h4>
       <ul class="drawer-videos">${vids.map((v) => `
         <li><a href="${esc(v.url)}" target="_blank" rel="noopener noreferrer">${esc(v.title)}</a>
         <span class="drawer-video-meta">${esc(v.channel)}${v.views != null ? ` · ${fmtViews(v.views)}` : ""}</span></li>`).join("")}
       </ul>` : ""}
     <a class="drawer-cta" href="${esc(b.url)}" target="_blank" rel="noopener noreferrer">
-      去 ${esc(SOURCE_LABELS[b.source] || "原站")} 看完整攻略 ↗</a>`;
+      ${esc(t("drawerCta", SOURCE_LABELS[b.source] || t("originSite")))}</a>`;
   $("#buildDrawer").classList.remove("hidden");
   $("#drawerBackdrop").classList.remove("hidden");
   $("#drawerClose").focus();
 }
 
 function closeDrawer() {
+  state.drawerBuild = null;
   $("#buildDrawer").classList.add("hidden");
   $("#drawerBackdrop").classList.add("hidden");
 }
@@ -217,7 +399,7 @@ function closeDrawer() {
 function videoCard(v, rank) {
   const vid = esc(v.video_id);
   const labels = (v.labels || []).map((l) =>
-    `<span class="badge badge-video">${esc(l)}</span>`).join("");
+    `<span class="badge badge-video">${esc(videoLabel(l))}</span>`).join("");
   return `<article class="video-card">
     <a class="thumb-link" href="${esc(v.url)}" target="_blank" rel="noopener noreferrer">
       <img class="thumb" src="https://i.ytimg.com/vi/${vid}/mqdefault.jpg" alt="" loading="lazy" referrerpolicy="no-referrer">
@@ -228,7 +410,7 @@ function videoCard(v, rank) {
       <h4><a href="${esc(v.url)}" target="_blank" rel="noopener noreferrer">${esc(v.title)}</a></h4>
       ${labels ? `<div class="card-foot">${labels}</div>` : ""}
       <div class="video-meta">
-        <span class="lang-flag">${v.lang === "zh" ? "中文" : v.lang === "ja" ? "日文" : "EN"}</span>
+        <span class="lang-flag">${v.lang === "zh" ? t("langFlagZh") : v.lang === "ja" ? t("langFlagJa") : "EN"}</span>
         <span>${esc(v.channel)}</span>
         ${v.views != null ? `<span>👁 ${fmtViews(v.views)}</span>` : ""}
         ${v.date ? `<span>📅 ${esc(v.date)}</span>` : ""}
@@ -251,9 +433,9 @@ function renderVideos() {
   const hot = qualityFilter(state.data[`videos_hot_${state.hotLang}`] || [], state.hotQualityOnly);
   const fresh = qualityFilter(state.data[`videos_new_${state.newLang}`] || [], state.newQualityOnly);
   $("#hotGrid").innerHTML = hot.length ? hot.map((v, i) => videoCard(v, i + 1)).join("")
-    : '<p class="empty-msg">此區沒有實測／教學標籤的影片，取消勾選看全部。</p>';
+    : `<p class="empty-msg">${esc(t("noQualityVideos"))}</p>`;
   $("#newGrid").innerHTML = fresh.length ? fresh.map((v) => videoCard(v)).join("")
-    : '<p class="empty-msg">此區沒有實測／教學標籤的影片，取消勾選看全部。</p>';
+    : `<p class="empty-msg">${esc(t("noQualityVideos"))}</p>`;
 }
 
 function renderBahamut() {
@@ -263,10 +445,10 @@ function renderBahamut() {
       <span class="thread-num">${i + 1}</span>
       <div class="thread-body">
         <h4><a href="${esc(b.url)}" target="_blank" rel="noopener noreferrer">${esc(b.title)}</a></h4>
-        <div class="thread-sub"><span>👤 ${esc(b.author) || "匿名"}</span><span>🕒 ${esc(b.time)}</span></div>
+        <div class="thread-sub"><span>👤 ${esc(b.author) || esc(t("anonymous"))}</span><span>🕒 ${esc(b.time)}</span></div>
       </div>
-      ${b.replies ? `<span class="reply-badge">回應 ${esc(b.replies)}</span>` : ""}
-    </div>`).join("") : '<p class="empty-msg">尚無資料。</p>';
+      ${b.replies ? `<span class="reply-badge">${esc(t("replies", b.replies))}</span>` : ""}
+    </div>`).join("") : `<p class="empty-msg">${esc(t("noData"))}</p>`;
 }
 
 function renderTweets() {
@@ -278,10 +460,10 @@ function renderTweets() {
         <span class="tweet-handle">@${esc(tw.author)}</span>
         ${tw.date ? `<span>📅 ${esc(tw.date)}</span>` : ""}
         ${typeof tw.likes === "number" ? `<span>❤️ ${tw.likes.toLocaleString()}</span>` : ""}
-        <a class="ext-link" href="${esc(tw.url)}" target="_blank" rel="noopener noreferrer" aria-label="在 X 開啟">${EXT_ICON}</a>
+        <a class="ext-link" href="${esc(tw.url)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(t("openOnX"))}">${EXT_ICON}</a>
       </div>
       <p class="tweet-text"><a href="${esc(tw.url)}" target="_blank" rel="noopener noreferrer">${esc(tw.text)}</a></p>
-    </article>`).join("") : '<p class="empty-msg">尚無資料。</p>';
+    </article>`).join("") : `<p class="empty-msg">${esc(t("noData"))}</p>`;
 }
 
 function renderMeta() {
@@ -295,9 +477,9 @@ function renderMeta() {
   };
   $$("[data-meta]").forEach((el) => {
     const times = (map[el.dataset.meta] || []).map((k) => meta[k]).filter(Boolean);
-    el.textContent = times.length ? `最後更新：${times.sort().reverse()[0]}` : "尚未更新";
+    el.textContent = times.length ? t("lastUpdated", times.sort().reverse()[0]) : t("notUpdated");
   });
-  if (meta._last_run) $("#lastRun").textContent = `上次完整掃描：${meta._last_run}`;
+  $("#lastRun").textContent = meta._last_run ? t("lastRun", meta._last_run) : "";
 }
 
 /* ---------- search ---------- */
@@ -310,7 +492,7 @@ function localSearch(raw) {
     return words.every((w) => hay.includes(w));
   };
   const builds = (state.data.builds_all || [])
-    .filter((b) => m(b, ["title", "author", "source", "class_name", "ascendancy", "tags", "league", "patch"])).slice(0, 30);
+    .filter((b) => m(b, ["title", "title_zh", "author", "source", "class_name", "class_name_zh", "ascendancy", "ascendancy_zh", "tags", "league", "patch"])).slice(0, 30);
   const hot = [...(state.data.videos_hot_zh || []), ...(state.data.videos_hot_en || []), ...(state.data.videos_hot_ja || [])]
     .filter((v) => m(v, ["title", "channel", "lang", "labels"])).slice(0, 20);
   const fresh = [...(state.data.videos_new_zh || []), ...(state.data.videos_new_en || []), ...(state.data.videos_new_ja || [])]
@@ -327,28 +509,28 @@ async function doSearch(q) {
   q = q.trim();
   if (!q) return;
   const r = localSearch(q);
-  $("#searchTitle").textContent = `「${q}」搜尋結果：共 ${r.total} 筆`;
+  $("#searchTitle").textContent = t("searchTitle", q, r.total);
   let html = "";
   if (r.builds.length) html += `<h3 class="group-title">Build（${r.builds.length}）</h3><div class="build-list">${r.builds.map(buildCard).join("")}</div>`;
-  if (r.hot.length) html += `<h3 class="group-title">熱門影片（${r.hot.length}）</h3><div class="video-grid">${r.hot.map((v) => videoCard(v)).join("")}</div>`;
-  if (r.new.length) html += `<h3 class="group-title">最新影片（${r.new.length}）</h3><div class="video-grid">${r.new.map((v) => videoCard(v)).join("")}</div>`;
-  if (r.bahamut.length) html += `<h3 class="group-title">巴哈討論（${r.bahamut.length}）</h3><div class="thread-list">${r.bahamut.map((b) => `
+  if (r.hot.length) html += `<h3 class="group-title">${esc(t("groupHot"))}（${r.hot.length}）</h3><div class="video-grid">${r.hot.map((v) => videoCard(v)).join("")}</div>`;
+  if (r.new.length) html += `<h3 class="group-title">${esc(t("groupNew"))}（${r.new.length}）</h3><div class="video-grid">${r.new.map((v) => videoCard(v)).join("")}</div>`;
+  if (r.bahamut.length) html += `<h3 class="group-title">${esc(t("groupBahamut"))}（${r.bahamut.length}）</h3><div class="thread-list">${r.bahamut.map((b) => `
     <div class="thread-item"><div class="thread-body">
       <h4><a href="${esc(b.url)}" target="_blank" rel="noopener noreferrer">${esc(b.title)}</a></h4>
-      <div class="thread-sub"><span>👤 ${esc(b.author) || "匿名"}</span><span>🕒 ${esc(b.time)}</span></div>
+      <div class="thread-sub"><span>👤 ${esc(b.author) || esc(t("anonymous"))}</span><span>🕒 ${esc(b.time)}</span></div>
     </div></div>`).join("")}</div>`;
-  if (r.tweets.length) html += `<h3 class="group-title">X 推文（${r.tweets.length}）</h3><div class="tweet-list">${r.tweets.map((tw) => `
+  if (r.tweets.length) html += `<h3 class="group-title">${esc(t("groupTweets"))}（${r.tweets.length}）</h3><div class="tweet-list">${r.tweets.map((tw) => `
     <article class="tweet-item">
       <div class="tweet-head">
         <a class="tweet-author" href="https://x.com/${esc(tw.author)}" target="_blank" rel="noopener noreferrer">${esc(tw.author_name || tw.author)}</a>
         <span class="tweet-handle">@${esc(tw.author)}</span>
         ${tw.date ? `<span>📅 ${esc(tw.date)}</span>` : ""}
         ${typeof tw.likes === "number" ? `<span>❤️ ${tw.likes.toLocaleString()}</span>` : ""}
-        <a class="ext-link" href="${esc(tw.url)}" target="_blank" rel="noopener noreferrer" aria-label="在 X 開啟">${EXT_ICON}</a>
+        <a class="ext-link" href="${esc(tw.url)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(t("openOnX"))}">${EXT_ICON}</a>
       </div>
       <p class="tweet-text"><a href="${esc(tw.url)}" target="_blank" rel="noopener noreferrer">${esc(tw.text)}</a></p>
     </article>`).join("")}</div>`;
-  $("#searchResults").innerHTML = html || `<p class="no-result">找不到符合「${esc(q)}」的內容。</p>`;
+  $("#searchResults").innerHTML = html || `<p class="no-result">${esc(t("noResults", q))}</p>`;
   switchView("search");
 }
 
@@ -369,28 +551,28 @@ state.faqText = "";
 function renderFaq() {
   const items = ((state.data.faq || {}).items || [])
     .slice().sort((a, b) => String(b.date).localeCompare(String(a.date)) || String(b.id).localeCompare(String(a.id)));
-  $("#faqMeta").textContent = items.length ? `共 ${items.length} 題 · 最新 ${items[0].date}` : "";
+  $("#faqMeta").textContent = items.length ? t("faqMeta", items.length, items[0].date) : "";
   const cats = ["", ...FAQ_CATEGORIES.filter((c) => items.some((i) => i.category === c))];
   $("#faqCats").innerHTML = cats.map((c) =>
-    `<button class="pill${state.faqCat === c ? " active" : ""}" data-faq-cat="${esc(c)}">${esc(c || "全部")}</button>`).join("");
+    `<button class="pill${state.faqCat === c ? " active" : ""}" data-faq-cat="${esc(c)}">${esc(c ? faqCatLabel(c) : t("faqAll"))}</button>`).join("");
   const q = state.faqText.trim().toLowerCase();
   const list = items.filter((i) =>
     (!state.faqCat || i.category === state.faqCat) &&
     (!q || `${i.question} ${i.answer}`.toLowerCase().includes(q)));
   if (!list.length) {
-    $("#faqList").innerHTML = '<p class="empty-msg">尚無符合的問答。</p>';
+    $("#faqList").innerHTML = `<p class="empty-msg">${esc(t("faqEmpty"))}</p>`;
     return;
   }
   let html = "";
   for (const cat of FAQ_CATEGORIES) {
     const group = list.filter((i) => i.category === cat);
     if (!group.length) continue;
-    html += `<h3 class="group-title">${esc(cat)}（${group.length}）</h3>` + group.map((i) => `
+    html += `<h3 class="group-title">${esc(faqCatLabel(cat))}（${group.length}）</h3>` + group.map((i) => `
       <article class="faq-item">
         <h4 class="faq-q">${esc(i.question)}</h4>
         <p class="faq-a">${esc(i.answer)}</p>
         <div class="faq-foot"><span>${esc(i.date)}</span>${(i.sources || []).map((src) =>
-          `<a href="${esc(src.url)}" target="_blank" rel="noopener noreferrer">${esc(src.title || "來源")}</a>`).join("")}</div>
+          `<a href="${esc(src.url)}" target="_blank" rel="noopener noreferrer">${esc(src.title || t("faqSource"))}</a>`).join("")}</div>
       </article>`).join("");
   }
   $("#faqList").innerHTML = html;
@@ -411,10 +593,13 @@ function initFaq() {
 
 /* ---------- init ---------- */
 document.addEventListener("DOMContentLoaded", async () => {
+  applyStaticI18n();
+  $$("[data-site-lang]").forEach((btn) =>
+    btn.addEventListener("click", () => setLang(btn.dataset.siteLang)));
   state.data = await (await fetch("data/site.json")).json();
   initBuildFilters();
   initFaq();
-  renderAscStats(); renderBuilds(); renderVideos(); renderBahamut(); renderTweets(); renderFaq(); renderMeta();
+  renderAll();
 
   $$(".tab").forEach((t) => t.addEventListener("click", () => switchView(t.dataset.tab)));
 
@@ -426,7 +611,7 @@ document.addEventListener("DOMContentLoaded", async () => {
       return;
     }
     const pill = e.target.closest(".pill");
-    if (!pill) return;
+    if (!pill || !pill.closest(".pill-group")?.dataset.langFor) return;
     pill.closest(".pill-group").querySelectorAll(".pill").forEach((p) => p.classList.remove("active"));
     pill.classList.add("active");
     state[`${pill.closest(".pill-group").dataset.langFor}Lang`] = pill.dataset.lang;

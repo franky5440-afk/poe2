@@ -40,13 +40,13 @@
       <h2 class="hero-title visually-hidden">PATH OF EXILE 2</h2>
       <p class="hero-prompt">SCROLL TO EXPLORE</p>
       <div class="cta-grid" aria-label="Explore PoE2 content">
-        <button class="cta-card" type="button" data-tab="builds"><span class="cta-index">01</span><span>三大來源 Top 10 Build</span><span class="cta-arrow">↗</span></button>
-        <button class="cta-card" type="button" data-tab="hot"><span class="cta-index">02</span><span>近 30 天熱門攻略影片 TOP 10</span><span class="cta-arrow">↗</span></button>
-        <button class="cta-card" type="button" data-tab="new"><span class="cta-index">03</span><span>最新發布攻略影片</span><span class="cta-arrow">↗</span></button>
-        <button class="cta-card" type="button" data-tab="bahamut"><span class="cta-index">04</span><span>巴哈姆特 流亡黯道2 哈啦板</span><span class="cta-arrow">↗</span></button>
-        <button class="cta-card" type="button" data-tab="tweets"><span class="cta-index">05</span><span>X（Twitter）PoE2 相關推文</span><span class="cta-arrow">↗</span></button>
-        <button class="cta-card" type="button" data-tab="faq"><span class="cta-index">06</span><span>攻略錦集 每日熱門問答</span><span class="cta-arrow">↗</span></button>
-        <button class="cta-card" type="button" data-tab="resources"><span class="cta-index">07</span><span>遊戲資料 交易市集與資料庫</span><span class="cta-arrow">↗</span></button>
+        <button class="cta-card" type="button" data-tab="builds"><span class="cta-index">01</span><span data-i18n="ctaBuilds">三大來源 Top 10 Build</span><span class="cta-arrow">↗</span></button>
+        <button class="cta-card" type="button" data-tab="hot"><span class="cta-index">02</span><span data-i18n="ctaHot">近 30 天熱門攻略影片 TOP 10</span><span class="cta-arrow">↗</span></button>
+        <button class="cta-card" type="button" data-tab="new"><span class="cta-index">03</span><span data-i18n="ctaNew">最新發布攻略影片</span><span class="cta-arrow">↗</span></button>
+        <button class="cta-card" type="button" data-tab="bahamut"><span class="cta-index">04</span><span data-i18n="ctaBahamut">巴哈姆特 流亡黯道2 哈啦板</span><span class="cta-arrow">↗</span></button>
+        <button class="cta-card" type="button" data-tab="tweets"><span class="cta-index">05</span><span data-i18n="ctaTweets">X（Twitter）PoE2 相關推文</span><span class="cta-arrow">↗</span></button>
+        <button class="cta-card" type="button" data-tab="faq"><span class="cta-index">06</span><span data-i18n="ctaFaq">攻略錦集 每日熱門問答</span><span class="cta-arrow">↗</span></button>
+        <button class="cta-card" type="button" data-tab="resources"><span class="cta-index">07</span><span data-i18n="ctaResources">遊戲資料 交易市集與資料庫</span><span class="cta-arrow">↗</span></button>
       </div>
     </div>
   </div>
@@ -56,44 +56,48 @@
     <div class="brand">
       <svg class="brand-mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12l4 6-10 12L2 9z"/><path d="M2 9h20"/><path d="M12 21L8 9l4-6 4 6z"/></svg>
       <div class="brand-text">
-        <h1>流亡<span>黯道</span>2 武庫</h1>
+        <h1 data-i18n-html="brandTitle">流亡<span>黯道</span>2 武庫</h1>
         <p>PATH OF EXILE 2 BUILD HUB</p>
       </div>
     </div>
     <form class="search-box" id="searchForm" role="search">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
-      <input type="search" id="searchInput" placeholder="搜尋 BD、影片、討論、推文…" autocomplete="off">
-      <button type="submit" class="btn-silver">搜尋</button>
+      <input type="search" id="searchInput" data-i18n-placeholder="searchPlaceholder" placeholder="搜尋 BD、影片、討論、推文…" autocomplete="off">
+      <button type="submit" class="btn-silver" data-i18n="searchBtn">搜尋</button>
     </form>
+    <span class="lang-toggle site-lang-toggle" role="group" aria-label="介面語言 / UI language">
+      <button type="button" class="lang-btn is-active" data-site-lang="zh">中文</button>
+      <button type="button" class="lang-btn" data-site-lang="en">English</button>
+    </span>
   </div>
   <nav class="tabs" id="tabs">
     <button class="tab active" data-tab="builds">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a5 5 0 0 0-7.07 7.07l-4.3 4.3a1 1 0 0 0 0 1.42l1.51 1.51a1 1 0 0 0 1.42 0l4.3-4.3a5 5 0 0 0 7.07-7.07z"/><path d="M17 7l4-4"/></svg>
-      十大 BD
+      <span data-i18n="tabBuilds">十大 BD</span>
     </button>
     <button class="tab" data-tab="hot">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22c4.4 0 8-3.6 8-8 0-4.9-3.6-8.5-5.7-10.5-.5-.5-1.3-.1-1.3.6C13 6.5 11 8 10 8c-.8 0-1-.7-1-1.5 0-.7-.8-1-1.3-.6C5.5 8 4 10.7 4 14c0 4.4 3.6 8 8 8z"/></svg>
-      熱門影片 TOP10（30 天內）
+      <span data-i18n="tabHot">熱門影片 TOP10（30 天內）</span>
     </button>
     <button class="tab" data-tab="new">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
-      最新影片
+      <span data-i18n="tabNew">最新影片</span>
     </button>
     <button class="tab" data-tab="bahamut">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-8 8H5l-2 2V12a8 8 0 0 1 8-8h2a8 8 0 0 1 8 8z"/></svg>
-      巴哈討論區
+      <span data-i18n="tabBahamut">巴哈討論區</span>
     </button>
     <button class="tab" data-tab="tweets">
       <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
-      X 推文
+      <span data-i18n="tabTweets">X 推文</span>
     </button>
     <button class="tab" data-tab="faq">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg>
-      攻略錦集
+      <span data-i18n="tabFaq">攻略錦集</span>
     </button>
     <button class="tab" data-tab="resources">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h5v18H6a2 2 0 0 1-2-2z"/><path d="M20 5a2 2 0 0 0-2-2h-5v18h5a2 2 0 0 0 2-2z"/></svg>
-      遊戲資料
+      <span data-i18n="tabResources">遊戲資料</span>
     </button>
   </nav>
 </header>
@@ -102,53 +106,49 @@
   <section id="view-search" class="view hidden">
     <div class="view-head">
       <h2 id="searchTitle"></h2>
-      <button class="btn-clear" id="clearSearch">✕ 清除搜尋</button>
+      <button class="btn-clear" id="clearSearch" data-i18n="clearSearch">✕ 清除搜尋</button>
     </div>
     <div id="searchResults"></div>
   </section>
 
   <section id="view-builds" class="view hidden">
     <div class="view-head">
-      <h2>三大來源 Top 10 Build</h2>
+      <h2 data-i18n="buildsTitle">三大來源 Top 10 Build</h2>
       <span class="meta-time" data-meta="builds"></span>
     </div>
-    <div id="ascStats" class="asc-stats" aria-label="升華跨來源對照"></div>
+    <div id="ascStats" class="asc-stats" data-i18n-aria="ascStatsAria" aria-label="升華跨來源對照"></div>
     <div class="controls build-controls">
       <div class="filter-row">
-        <span class="lang-toggle" role="group" aria-label="BD 標題語言">
-          <button type="button" class="lang-btn is-active" data-build-lang="zh">中文</button>
-          <button type="button" class="lang-btn" data-build-lang="en">English</button>
-        </span>
-        <input type="search" id="buildFilterText" class="filter-text" placeholder="即時篩選 BD 關鍵字…" autocomplete="off">
-        <select id="buildFilterClass" class="filter-select" aria-label="職業／升華"><option value="">全部職業／升華</option></select>
-        <select id="buildFilterStage" class="filter-select" aria-label="階段">
-          <option value="">全部階段</option>
-          <option value="starter">開荒 Starter</option>
-          <option value="leveling">練等 Leveling</option>
-          <option value="endgame">終局 Endgame</option>
+        <input type="search" id="buildFilterText" class="filter-text" data-i18n-placeholder="buildFilterPlaceholder" placeholder="即時篩選 BD 關鍵字…" autocomplete="off">
+        <select id="buildFilterClass" class="filter-select" data-i18n-aria="filterClassAria" aria-label="職業／升華"><option value="" data-i18n="filterAllClasses">全部職業／升華</option></select>
+        <select id="buildFilterStage" class="filter-select" data-i18n-aria="filterStageAria" aria-label="階段">
+          <option value="" data-i18n="filterAllStages">全部階段</option>
+          <option value="starter" data-i18n="stageStarterOpt">開荒 Starter</option>
+          <option value="leveling" data-i18n="stageLevelingOpt">練等 Leveling</option>
+          <option value="endgame" data-i18n="stageEndgameOpt">終局 Endgame</option>
         </select>
-        <select id="buildFilterSource" class="filter-select" aria-label="來源">
-          <option value="">全部來源</option>
+        <select id="buildFilterSource" class="filter-select" data-i18n-aria="filterSourceAria" aria-label="來源">
+          <option value="" data-i18n="filterAllSources">全部來源</option>
           <option value="mobalytics">Mobalytics</option>
           <option value="maxroll">Maxroll</option>
           <option value="poeninja">poe.ninja</option>
         </select>
-        <select id="buildSort" class="filter-select" aria-label="排序">
-          <option value="updated">依更新日</option>
-          <option value="share">依 poe.ninja 占比</option>
-          <option value="rank">依來源排名</option>
+        <select id="buildSort" class="filter-select" data-i18n-aria="sortAria" aria-label="排序">
+          <option value="updated" data-i18n="sortUpdated">依更新日</option>
+          <option value="share" data-i18n="sortShare">依 poe.ninja 占比</option>
+          <option value="rank" data-i18n="sortRank">依來源排名</option>
         </select>
-        <label class="filter-check"><input type="checkbox" id="buildFilterCurrent" checked> 只看當季</label>
+        <label class="filter-check"><input type="checkbox" id="buildFilterCurrent" checked> <span data-i18n="currentOnly">只看當季</span></label>
       </div>
       <p class="source-hint" id="buildHint"></p>
     </div>
-    <noscript><p>本站需 JavaScript 才能使用完整篩選與詳情功能，以下為熱門 BD 清單，可直接點連結前往原站攻略。</p></noscript>
+    <noscript><p data-i18n="noscriptMsg">本站需 JavaScript 才能使用完整篩選與詳情功能，以下為熱門 BD 清單，可直接點連結前往原站攻略。</p></noscript>
     <div class="build-list" id="buildList"><!--PRERENDER--></div>
   </section>
 
   <section id="view-hot" class="view hidden">
     <div class="view-head">
-      <h2>近 30 天熱門攻略影片 TOP 10</h2>
+      <h2 data-i18n="hotTitle">近 30 天熱門攻略影片 TOP 10</h2>
       <span class="meta-time" data-meta="videos_hot"></span>
     </div>
     <div class="controls">
@@ -157,14 +157,14 @@
         <button class="pill" data-lang="en">English</button>
         <button class="pill" data-lang="ja">日本語</button>
       </div>
-      <label class="filter-check"><input type="checkbox" id="hotQualityOnly"> 只看實測／教學</label>
+      <label class="filter-check"><input type="checkbox" id="hotQualityOnly"> <span data-i18n="qualityOnly">只看實測／教學</span></label>
     </div>
     <div class="video-grid" id="hotGrid"></div>
   </section>
 
   <section id="view-new" class="view hidden">
     <div class="view-head">
-      <h2>最新發布攻略影片</h2>
+      <h2 data-i18n="newTitle">最新發布攻略影片</h2>
       <span class="meta-time" data-meta="videos_new"></span>
     </div>
     <div class="controls">
@@ -173,14 +173,14 @@
         <button class="pill" data-lang="en">English</button>
         <button class="pill" data-lang="ja">日本語</button>
       </div>
-      <label class="filter-check"><input type="checkbox" id="newQualityOnly"> 只看實測／教學</label>
+      <label class="filter-check"><input type="checkbox" id="newQualityOnly"> <span data-i18n="qualityOnly">只看實測／教學</span></label>
     </div>
     <div class="video-grid" id="newGrid"></div>
   </section>
 
   <section id="view-bahamut" class="view hidden">
     <div class="view-head">
-      <h2>巴哈姆特 流亡黯道2 哈啦板 — 最新討論</h2>
+      <h2 data-i18n="bahamutTitle">巴哈姆特 流亡黯道2 哈啦板 — 最新討論</h2>
       <span class="meta-time" data-meta="bahamut"></span>
     </div>
     <div class="thread-list" id="bahaList"></div>
@@ -188,7 +188,7 @@
 
   <section id="view-tweets" class="view hidden">
     <div class="view-head">
-      <h2>X（Twitter）PoE2 相關推文</h2>
+      <h2 data-i18n="tweetsTitle">X（Twitter）PoE2 相關推文</h2>
       <span class="meta-time" data-meta="tweets"></span>
     </div>
     <div class="controls">
@@ -203,45 +203,45 @@
 
   <section id="view-faq" class="view hidden">
     <div class="view-head">
-      <h2>攻略錦集 — 每日熱門問答</h2>
+      <h2 data-i18n="faqTitle">攻略錦集 — 每日熱門問答</h2>
       <span class="meta-time" id="faqMeta"></span>
     </div>
     <div class="controls">
       <div class="pill-group" id="faqCats"></div>
-      <input type="search" id="faqFilterText" class="filter-text" placeholder="篩選問題關鍵字…" autocomplete="off">
+      <input type="search" id="faqFilterText" class="filter-text" data-i18n-placeholder="faqFilterPlaceholder" placeholder="篩選問題關鍵字…" autocomplete="off">
     </div>
     <div id="faqList"></div>
   </section>
 
   <section id="view-resources" class="view hidden">
     <div class="view-head">
-      <h2>遊戲資料 — 官方與社群工具站</h2>
+      <h2 data-i18n="resourcesTitle">遊戲資料 — 官方與社群工具站</h2>
     </div>
     <div class="link-list">
       <a class="link-card" href="https://www.pathofexile.com/trade2" target="_blank" rel="noopener noreferrer">
-        <h4>官方交易市集 <span class="ext-tag">pathofexile.com</span></h4>
-        <p>網頁版 Trade 2，搜尋玩家掛售的裝備與通貨，直接產生密語指令。</p>
+        <h4><span data-i18n="resTradeTitle">官方交易市集</span> <span class="ext-tag">pathofexile.com</span></h4>
+        <p data-i18n="resTradeDesc">網頁版 Trade 2，搜尋玩家掛售的裝備與通貨，直接產生密語指令。</p>
       </a>
       <a class="link-card" href="https://poe2db.tw/tw/" target="_blank" rel="noopener noreferrer">
-        <h4>編年史 POE2 <span class="ext-tag">poe2db.tw</span></h4>
-        <p>繁體中文資料庫，技能寶石、詞綴、地圖、怪物數值全套查詢。</p>
+        <h4><span data-i18n="resDbTitle">編年史 POE2</span> <span class="ext-tag">poe2db.tw</span></h4>
+        <p data-i18n="resDbDesc">繁體中文資料庫，技能寶石、詞綴、地圖、怪物數值全套查詢。</p>
       </a>
       <a class="link-card" href="https://poe.ninja/poe2/economy/" target="_blank" rel="noopener noreferrer">
-        <h4>通貨即時匯率 <span class="ext-tag">poe.ninja</span></h4>
-        <p>當季聯盟的通貨與物品行情走勢，開幕後價格波動大時最實用。</p>
+        <h4><span data-i18n="resEcoTitle">通貨即時匯率</span> <span class="ext-tag">poe.ninja</span></h4>
+        <p data-i18n="resEcoDesc">當季聯盟的通貨與物品行情走勢，開幕後價格波動大時最實用。</p>
       </a>
     </div>
   </section>
 </main>
 
 <div id="drawerBackdrop" class="drawer-backdrop hidden"></div>
-<aside id="buildDrawer" class="build-drawer hidden" role="dialog" aria-modal="true" aria-label="BD 詳情">
-  <button class="drawer-close" id="drawerClose" aria-label="關閉">✕</button>
+<aside id="buildDrawer" class="build-drawer hidden" role="dialog" aria-modal="true" data-i18n-aria="drawerAria" aria-label="BD 詳情">
+  <button class="drawer-close" id="drawerClose" data-i18n-aria="closeAria" aria-label="關閉">✕</button>
   <div id="drawerBody"></div>
 </aside>
 
 <footer class="site-footer">
-  <p>資料每日自動更新 · BD 來源：Mobalytics / Maxroll / poe.ninja</p>
+  <p data-i18n="footerNote">資料每日自動更新 · BD 來源：Mobalytics / Maxroll / poe.ninja</p>
   <p id="lastRun"></p>
 </footer>
 
