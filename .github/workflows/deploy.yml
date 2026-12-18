@@ -8,6 +8,7 @@ on:
 permissions:
   contents: write
   pages: write
+  models: read
   id-token: write
 
 concurrency:
@@ -31,6 +32,8 @@ jobs:
         run: pip install -r requirements.txt
 
       - name: Run scraper
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: python scraper.py
 
       - name: Build static site
