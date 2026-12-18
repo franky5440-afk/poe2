@@ -3,120 +3,120 @@
   "id": "415e1c535614a5efcc3008d7279b632f",
   "rank": 1,
   "title": "Master at Arms",
-  "share_pct": 21.41,
+  "share_pct": 22.18,
   "trend": 1,
   "league": "Conquerors of Wraeclast",
-  "total_chars": 124145,
+  "total_chars": 123954,
   "url": "https://poe.ninja/poe2/builds/conquerorsofwraeclast?class=Master+at+Arms",
   "source": "poeninja",
-  "found_date": "2026-12-17"
+  "found_date": "2026-12-18"
  },
  {
   "id": "a70d45768c7d6ae2de00156f2e95aaf7",
   "rank": 2,
   "title": "Acolyte of Chayula",
-  "share_pct": 12.03,
+  "share_pct": 12.81,
   "trend": 1,
   "league": "Conquerors of Wraeclast",
-  "total_chars": 124145,
+  "total_chars": 123954,
   "url": "https://poe.ninja/poe2/builds/conquerorsofwraeclast?class=Acolyte+of+Chayula",
   "source": "poeninja",
-  "found_date": "2026-12-17"
+  "found_date": "2026-12-18"
  },
  {
   "id": "38b82804787b4307835405e9ac5d6517",
   "rank": 3,
   "title": "Infiltrator",
-  "share_pct": 10.73,
+  "share_pct": 10.43,
   "trend": -1,
   "league": "Conquerors of Wraeclast",
-  "total_chars": 124145,
+  "total_chars": 123954,
   "url": "https://poe.ninja/poe2/builds/conquerorsofwraeclast?class=Infiltrator",
   "source": "poeninja",
-  "found_date": "2026-12-17"
+  "found_date": "2026-12-18"
  },
  {
   "id": "b07a0d68429b7e733731964163dbb816",
   "rank": 4,
   "title": "Deadeye",
-  "share_pct": 6.99,
+  "share_pct": 6.74,
   "trend": -1,
   "league": "Conquerors of Wraeclast",
-  "total_chars": 124145,
+  "total_chars": 123954,
   "url": "https://poe.ninja/poe2/builds/conquerorsofwraeclast?class=Deadeye",
   "source": "poeninja",
-  "found_date": "2026-12-17"
+  "found_date": "2026-12-18"
  },
  {
   "id": "8aa7a1de5d58895ca5d2864cdbc793e3",
   "rank": 5,
   "title": "Infernalist",
-  "share_pct": 6.43,
+  "share_pct": 6.24,
   "trend": -1,
   "league": "Conquerors of Wraeclast",
-  "total_chars": 124145,
+  "total_chars": 123954,
   "url": "https://poe.ninja/poe2/builds/conquerorsofwraeclast?class=Infernalist",
   "source": "poeninja",
-  "found_date": "2026-12-17"
- },
- {
-  "id": "d4ee11ccc50c67224a83c2a4dc405ff5",
-  "rank": 6,
-  "title": "Assassin",
-  "share_pct": 5.2,
-  "trend": -1,
-  "league": "Conquerors of Wraeclast",
-  "total_chars": 124145,
-  "url": "https://poe.ninja/poe2/builds/conquerorsofwraeclast?class=Assassin",
-  "source": "poeninja",
-  "found_date": "2026-12-17"
+  "found_date": "2026-12-18"
  },
  {
   "id": "878f711bcca1dad00cae4eee8628b786",
-  "rank": 7,
+  "rank": 6,
   "title": "Gemling Legionnaire",
-  "share_pct": 4.86,
+  "share_pct": 5.31,
   "trend": 1,
   "league": "Conquerors of Wraeclast",
-  "total_chars": 124145,
+  "total_chars": 123954,
   "url": "https://poe.ninja/poe2/builds/conquerorsofwraeclast?class=Gemling+Legionnaire",
   "source": "poeninja",
-  "found_date": "2026-12-17"
+  "found_date": "2026-12-18"
+ },
+ {
+  "id": "d4ee11ccc50c67224a83c2a4dc405ff5",
+  "rank": 7,
+  "title": "Assassin",
+  "share_pct": 4.73,
+  "trend": -1,
+  "league": "Conquerors of Wraeclast",
+  "total_chars": 123954,
+  "url": "https://poe.ninja/poe2/builds/conquerorsofwraeclast?class=Assassin",
+  "source": "poeninja",
+  "found_date": "2026-12-18"
  },
  {
   "id": "8ea269b5942990a489786958fc1f3d98",
   "rank": 8,
   "title": "Titan",
-  "share_pct": 3.59,
+  "share_pct": 3.91,
   "trend": 1,
   "league": "Conquerors of Wraeclast",
-  "total_chars": 124145,
+  "total_chars": 123954,
   "url": "https://poe.ninja/poe2/builds/conquerorsofwraeclast?class=Titan",
   "source": "poeninja",
-  "found_date": "2026-12-17"
- },
- {
-  "id": "7aa7ae355553a9a76a3ae42737cf1b82",
-  "rank": 9,
-  "title": "Knight",
-  "share_pct": 2.91,
-  "trend": -1,
-  "league": "Conquerors of Wraeclast",
-  "total_chars": 124145,
-  "url": "https://poe.ninja/poe2/builds/conquerorsofwraeclast?class=Knight",
-  "source": "poeninja",
-  "found_date": "2026-12-17"
+  "found_date": "2026-12-18"
  },
  {
   "id": "13dea8f44c4feea1567b9aec0c88f405",
-  "rank": 10,
+  "rank": 9,
   "title": "Blood Mage",
-  "share_pct": 2.75,
+  "share_pct": 2.92,
   "trend": 1,
   "league": "Conquerors of Wraeclast",
-  "total_chars": 124145,
+  "total_chars": 123954,
   "url": "https://poe.ninja/poe2/builds/conquerorsofwraeclast?class=Blood+Mage",
   "source": "poeninja",
-  "found_date": "2026-12-17"
+  "found_date": "2026-12-18"
+ },
+ {
+  "id": "7aa7ae355553a9a76a3ae42737cf1b82",
+  "rank": 10,
+  "title": "Knight",
+  "share_pct": 2.65,
+  "trend": -1,
+  "league": "Conquerors of Wraeclast",
+  "total_chars": 123954,
+  "url": "https://poe.ninja/poe2/builds/conquerorsofwraeclast?class=Knight",
+  "source": "poeninja",
+  "found_date": "2026-12-18"
  }
 ]
