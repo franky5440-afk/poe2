@@ -452,3 +452,9 @@ main { flex: 1; padding-top: 28px; padding-bottom: 48px; }
 
 /* 篩選器下拉寬度依內容，桌機文字不超出框外 */
 .filter-select { width: auto; max-width: 100%; }
+
+/* hero 分頁按鈕：文字與箭頭不超出框外 */
+.cta-grid { grid-template-columns: repeat(7, minmax(0, 1fr)); }
+.cta-card { min-width: 0; overflow: hidden; font-size: 13px; gap: 6px; padding: 10px; }
+.cta-card > span[data-i18n] { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.cta-arrow { flex-shrink: 0; font-size: 16px; }
