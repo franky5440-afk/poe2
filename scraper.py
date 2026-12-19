@@ -824,10 +824,18 @@ def faq_candidates():
     return out[:60]
 
 
+def faq_status(stage, detail=""):
+    try:
+        save_json("faq_status.json", {"at": now_str(), "stage": stage, "detail": str(detail)[:500]})
+    except Exception:
+        pass
+
+
 def update_faq():
     token = os.environ.get("GITHUB_TOKEN", "")
     if not token:
         log.warning("faq: no GITHUB_TOKEN, skipping (workflow needs models: read)")
+        faq_status("no_token")
         return
     faq_path = DATA / "faq.json"
     existing = []
@@ -836,10 +844,12 @@ def update_faq():
     today = now_str()[:10]
     if any(i.get("date") == today for i in existing):
         log.info("faq: already collected today, skipping")
+        faq_status("already_today", f"existing={len(existing)}")
         return
     cands = faq_candidates()
     if len(cands) < 5:
         log.warning("faq: only %d candidates, skipping", len(cands))
+        faq_status("few_candidates", f"candidates={len(cands)}")
         return
     pick_n = min(FAQ_DAILY, len(cands))
     done_questions = [i["question"] for i in existing][-200:]
@@ -857,17 +867,22 @@ def update_faq():
         "\"sources\": [{\"title\": \"...\", \"url\": \"...\"}]}]}\n\n"
         "候選串：\n" + json.dumps(cands, ensure_ascii=False)
     )
-    r = requests.post(
+    try:
+        r = requests.post(
         "https://models.github.ai/inference/chat/completions",
         headers={"Authorization": f"Bearer {token}", "Content-Type": "application/json"},
         json={"model": FAQ_MODEL,
               "messages": [{"role": "user", "content": prompt}],
               "response_format": {"type": "json_object"}},
         timeout=180,
-    )
-    r.raise_for_status()
-    content = r.json()["choices"][0]["message"]["content"]
-    picked = json.loads(content).get("items", [])
+        )
+        r.raise_for_status()
+        content = r.json()["choices"][0]["message"]["content"]
+        picked = json.loads(content).get("items", [])
+    except Exception as e:
+        log.warning("faq model failed: %s", e)
+        faq_status("model_error", e)
+        return
     cand_urls = {norm_url(c["url"]) for c in cands}
     done_set = set(done_questions)
     new_items = []
@@ -893,9 +908,11 @@ def update_faq():
             break
     if not new_items:
         log.warning("faq: model returned no usable items, keeping previous data")
+        faq_status("no_usable_items", f"candidates={len(cands)} picked={len(picked)}")
         return
     save_json("faq.json", {"items": existing + new_items})
     set_meta("faq")
+    faq_status("ok", f"added={len(new_items)} candidates={len(cands)}")
     log.info("faq: +%d -> total %d", len(new_items), len(existing) + len(new_items))
 
 # ---------------------------------------------------------------- 賽季介紹
@@ -1002,12 +1019,12 @@ def generate_season_intro(token, name, today, final):
         "候選來源：\n" + json.dumps(cands, ensure_ascii=False)
     )
     r = requests.post(
-        "https://models.github.ai/inference/chat/completions",
-        headers={"Authorization": f"Bearer {token}", "Content-Type": "application/json"},
-        json={"model": FAQ_MODEL,
-              "messages": [{"role": "user", "content": prompt}],
-              "response_format": {"type": "json_object"}},
-        timeout=180,
+    "https://models.github.ai/inference/chat/completions",
+    headers={"Authorization": f"Bearer {token}", "Content-Type": "application/json"},
+    json={"model": FAQ_MODEL,
+          "messages": [{"role": "user", "content": prompt}],
+          "response_format": {"type": "json_object"}},
+    timeout=180,
     )
     r.raise_for_status()
     got = json.loads(r.json()["choices"][0]["message"]["content"])

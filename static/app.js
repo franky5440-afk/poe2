@@ -9,7 +9,7 @@ const I18N = {
   zh: {
     brandTitle: "流亡<span>黯道</span>2 武庫",
     searchPlaceholder: "搜尋 BD、影片、討論、推文…", searchBtn: "搜尋",
-    ctaBuilds: "十大 BD", ctaHot: "熱門影片 TOP10",
+    ctaBuilds: "十大 BD", ctaHot: "熱門影片",
     ctaNew: "最新影片", ctaBahamut: "巴哈討論",
     ctaTweets: "X 推文", ctaFaq: "攻略錦集",
     ctaStory: "劇情小說", ctaSeasons: "賽季介紹", ctaResources: "遊戲資料",
@@ -81,8 +81,8 @@ const I18N = {
   en: {
     brandTitle: "PoE2 <span>Build</span> Hub",
     searchPlaceholder: "Search builds, videos, threads, posts…", searchBtn: "Search",
-    ctaBuilds: "Top 10 Builds", ctaHot: "Top Videos",
-    ctaNew: "Latest Videos", ctaBahamut: "Bahamut Forum",
+    ctaBuilds: "Top Builds", ctaHot: "Top Videos",
+    ctaNew: "Latest", ctaBahamut: "Bahamut",
     ctaTweets: "X Posts", ctaFaq: "Guide Q&A",
     ctaStory: "Story", ctaSeasons: "Seasons", ctaResources: "Resources",
     tabBuilds: "Top Builds", tabHot: "Top Videos (30 Days)", tabNew: "Latest Videos",
@@ -199,7 +199,7 @@ function fitSelects() {
     const cs = getComputedStyle(sel);
     _fitCanvas.font = `${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
     const w = Math.ceil(_fitCanvas.measureText(opt.textContent.trim()).width);
-    sel.style.width = `${Math.max(w + 66, 118)}px`;
+    sel.style.width = `${Math.max(w + 96, 140)}px`;
   });
 }
 
