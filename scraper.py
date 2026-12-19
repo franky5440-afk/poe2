@@ -814,6 +814,11 @@ def faq_candidates():
             return int(re.sub(r"\D", "", c["replies"] or "0") or 0)
         except ValueError:
             return 0
+    if not out and not filler:
+        # 巴哈/Reddit 當下抓不到時，退用站上既有巴哈資料當候選
+        for it in load_json("bahamut.json", []):
+            filler.append({"title": it.get("title", ""), "url": it.get("url", ""),
+                           "replies": it.get("replies", ""), "snippet": it.get("snippet", "")})
     out.sort(key=replies_n, reverse=True)
     if len(out) < FAQ_DAILY:  # 提問串不足時用高回覆討論串補，模型再挑可問答化的
         have = {norm_url(c["url"]) for c in out}
