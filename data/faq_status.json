@@ -1,5 +1,5 @@
 {
- "at": "2026-12-19 04:07",
+ "at": "2026-12-19 04:30",
  "stage": "model_error",
- "detail": "Expecting value: line 1 column 1 (char 0)"
+ "detail": "models non-json http 200 body='OK\\r\\n'"
 }
