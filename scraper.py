@@ -829,6 +829,40 @@ def faq_candidates():
     return out[:60]
 
 
+def model_json(token, prompt):
+    """呼叫 GitHub Models 並解析 JSON 回傳；解析失敗自動重試一次。"""
+    last_err = None
+    for attempt in (1, 2):
+        r = requests.post(
+            "https://models.github.ai/inference/chat/completions",
+            headers={"Authorization": f"Bearer {token}", "Content-Type": "application/json"},
+            json={"model": FAQ_MODEL,
+                  "messages": [{"role": "user", "content": prompt}],
+                  "response_format": {"type": "json_object"},
+                  "max_tokens": 8000},
+            timeout=180,
+        )
+        r.raise_for_status()
+        choice = (r.json().get("choices") or [{}])[0]
+        content = ((choice.get("message") or {}).get("content") or "").strip()
+        text = re.sub(r"^```(?:json)?\s*|\s*```$", "", content)
+        try:
+            return json.loads(text)
+        except Exception:
+            i, j = text.find("{"), text.rfind("}")
+            if i >= 0 and j > i:
+                try:
+                    return json.loads(text[i:j + 1])
+                except Exception as e:
+                    last_err = e
+            else:
+                last_err = ValueError(
+                    f"empty/non-json content finish={choice.get('finish_reason')} "
+                    f"len={len(content)} head={content[:200]!r}")
+        log.warning("model_json attempt %d parse failed: %s", attempt, last_err)
+    raise last_err
+
+
 def faq_status(stage, detail=""):
     try:
         save_json("faq_status.json", {"at": now_str(), "stage": stage, "detail": str(detail)[:500]})
@@ -873,17 +907,7 @@ def update_faq():
         "候選串：\n" + json.dumps(cands, ensure_ascii=False)
     )
     try:
-        r = requests.post(
-        "https://models.github.ai/inference/chat/completions",
-        headers={"Authorization": f"Bearer {token}", "Content-Type": "application/json"},
-        json={"model": FAQ_MODEL,
-              "messages": [{"role": "user", "content": prompt}],
-              "response_format": {"type": "json_object"}},
-        timeout=180,
-        )
-        r.raise_for_status()
-        content = r.json()["choices"][0]["message"]["content"]
-        picked = json.loads(content).get("items", [])
+        picked = model_json(token, prompt).get("items", [])
     except Exception as e:
         log.warning("faq model failed: %s", e)
         faq_status("model_error", e)
@@ -1023,16 +1047,7 @@ def generate_season_intro(token, name, today, final):
         "\"sources\": [{\"title\": \"...\", \"url\": \"...\"}]}\n\n"
         "候選來源：\n" + json.dumps(cands, ensure_ascii=False)
     )
-    r = requests.post(
-    "https://models.github.ai/inference/chat/completions",
-    headers={"Authorization": f"Bearer {token}", "Content-Type": "application/json"},
-    json={"model": FAQ_MODEL,
-          "messages": [{"role": "user", "content": prompt}],
-          "response_format": {"type": "json_object"}},
-    timeout=180,
-    )
-    r.raise_for_status()
-    got = json.loads(r.json()["choices"][0]["message"]["content"])
+    got = model_json(token, prompt)
     cand_urls = {norm_url(c["url"]) for c in cands}
     sources = [src for src in (got.get("sources") or [])
                if norm_url(src.get("url", "")) in cand_urls][:4]
