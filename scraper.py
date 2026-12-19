@@ -775,15 +775,18 @@ QUESTION_HINTS = ("【問題】", "請益", "請問", "?", "？", "怎麼", "如
 
 
 def faq_candidates():
-    cands = []
-    for page in (1, 2, 3):
+    cands, filler = [], []
+    for page in (1, 2, 3, 4, 5):
         try:
             r = requests.get(BAHA_URL, params={"page": page}, headers=UA, timeout=20)
             r.raise_for_status()
             for it in parse_baha_rows(r.text):
+                entry = {"title": it["title"], "url": it["url"],
+                         "replies": it["replies"], "snippet": it["snippet"]}
                 if any(h in it["title"] for h in QUESTION_HINTS):
-                    cands.append({"title": it["title"], "url": it["url"],
-                                  "replies": it["replies"], "snippet": it["snippet"]})
+                    cands.append(entry)
+                else:
+                    filler.append(entry)
         except Exception as e:
             log.warning("faq bahamut page %d failed: %s", page, e)
     try:
@@ -812,6 +815,12 @@ def faq_candidates():
         except ValueError:
             return 0
     out.sort(key=replies_n, reverse=True)
+    if len(out) < FAQ_DAILY:  # 提問串不足時用高回覆討論串補，模型再挑可問答化的
+        have = {norm_url(c["url"]) for c in out}
+        extra = [c for c in filler if norm_url(c["url"]) not in have]
+        extra.sort(key=replies_n, reverse=True)
+        out += extra[:FAQ_DAILY - len(out)]
+    log.info("faq: %d candidates", len(out))
     return out[:60]
 
 
@@ -829,14 +838,15 @@ def update_faq():
         log.info("faq: already collected today, skipping")
         return
     cands = faq_candidates()
-    if len(cands) < FAQ_DAILY:
+    if len(cands) < 5:
         log.warning("faq: only %d candidates, skipping", len(cands))
         return
+    pick_n = min(FAQ_DAILY, len(cands))
     done_questions = [i["question"] for i in existing][-200:]
     prompt = (
         "你是《流亡黯道2》(Path of Exile 2) 攻略站編輯。以下是今天巴哈姆特與 Reddit 上"
         "玩家提問的候選串（標題、回覆數、摘要、URL）。\n"
-        f"請挑出 {FAQ_DAILY} 個最多人問、最具普遍性的問題，整理成繁體中文問答。規則：\n"
+        f"請挑出 {pick_n} 個最多人問、最具普遍性的問題，整理成繁體中文問答。規則：\n"
         "1. 問題改寫成清楚的繁中問句；答案 2-4 句純文字，具體正確，不確定機制就換一題，"
         "不要編造。譯名以《流亡編年史2》官方繁中為準。\n"
         f"2. 分類只能用：{' / '.join(FAQ_CATEGORIES)}，盡量分散。\n"

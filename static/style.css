@@ -526,3 +526,10 @@ main { flex: 1; padding-top: 28px; padding-bottom: 48px; }
   padding-right: 34px;
   text-overflow: ellipsis;
 }
+
+
+/* hero 9 格：標籤完整顯示不截斷 */
+.cta-card { font-size: 12.5px; padding: 10px 8px; gap: 5px; }
+.cta-card > span[data-i18n] { overflow: visible; text-overflow: clip; }
+.cta-index { font-size: 10px; letter-spacing: 1px; }
+@media (max-width: 1100px) { .cta-index { display: none; } }

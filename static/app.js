@@ -199,7 +199,7 @@ function fitSelects() {
     const cs = getComputedStyle(sel);
     _fitCanvas.font = `${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
     const w = Math.ceil(_fitCanvas.measureText(opt.textContent.trim()).width);
-    sel.style.width = `${w + 52}px`;
+    sel.style.width = `${Math.max(w + 66, 118)}px`;
   });
 }
 
