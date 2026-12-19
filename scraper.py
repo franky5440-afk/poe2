@@ -842,8 +842,9 @@ def update_faq():
         f"2. 分類只能用：{' / '.join(FAQ_CATEGORIES)}，盡量分散。\n"
         "3. sources 只能用候選串裡實際出現的 URL，不要自己編網址。\n"
         "4. 不要和這些已收錄問題重複：" + json.dumps(done_questions, ensure_ascii=False) + "\n"
-        "5. 只輸出 JSON，格式：{\"items\": [{\"category\": \"...\", \"question\": \"...\", "
-        "\"answer\": \"...\", \"sources\": [{\"title\": \"...\", \"url\": \"...\"}]}]}\n\n"
+        "5. 每題同時附英文版 question_en 與 answer_en（自然英文，術語用 PoE2 英文原名）。\n"
+        "6. 只輸出 JSON，格式：{\"items\": [{\"category\": \"...\", \"question\": \"...\", \"answer\": \"...\", \"question_en\": \"...\", \"answer_en\": \"...\", "
+        "\"sources\": [{\"title\": \"...\", \"url\": \"...\"}]}]}\n\n"
         "候選串：\n" + json.dumps(cands, ensure_ascii=False)
     )
     r = requests.post(
@@ -874,6 +875,8 @@ def update_faq():
             "category": cat,
             "question": q,
             "answer": a,
+            "question_en": (it.get("question_en") or "").strip(),
+            "answer_en": (it.get("answer_en") or "").strip(),
             "sources": [{"title": src.get("title") or "來源", "url": src["url"]} for src in sources[:2]],
         })
         if len(new_items) >= FAQ_DAILY:

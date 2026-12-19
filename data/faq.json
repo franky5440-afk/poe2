@@ -5,7 +5,9 @@
       "date": "2026-12-18",
       "category": "新手入門",
       "question": "1.0 新手應該選哪個聯盟，標準聯盟和征服者聯盟差在哪？",
+      "question_en": "Which league should a new player pick in 1.0, and how is Standard different from the Conquerors league?",
       "answer": "第一次玩就選當季的征服者聯盟（Conquerors of Wraeclast）軟核模式，那裡有最新內容和最活絡的交易經濟。標準聯盟是永久池，選錯會錯過新賽季內容和開季行情。硬核模式死亡會被移到標準聯盟，新手先不要碰。",
+      "answer_en": "For your first character, pick the current Conquerors of Wraeclast league on softcore — that's where the newest content and the most active trade economy are. Standard is the permanent pool, and picking it means missing the new league content and early-league prices. Dying in Hardcore moves your character to Standard, so new players should skip it for now.",
       "sources": [
         {
           "title": "PoE 2 1.0 League Start Guide",
@@ -18,7 +20,9 @@
       "date": "2026-12-18",
       "category": "新手入門",
       "question": "新手第一隻角色選哪個職業最穩？",
+      "question_en": "What's the safest first character for a new player?",
       "answer": "開季共識最穩的是傭兵智勇軍師（十字弓）、暗影潛伏者（陷阱）和女巫巫妖（靈魂吸取＋瘟疫），都便宜又好上手。想玩弓選遊俠銳眼，想玩近戰選戰士泰坦。職業選了不能換，升華之後還能同職業內切換。",
+      "answer_en": "The most reliable league starters by consensus are Mercenary Tactician (crossbow), Shadow Infiltrator (traps), and Witch Lich (Essence Drain + Contagion) — all cheap and easy to play. For bows, go Ranger Deadeye; for melee, Warrior Titan. Your base class can't be changed, but you can switch ascendancies within the same class later.",
       "sources": [
         {
           "title": "PoE 2 1.0 League Starter Builds",
@@ -31,7 +35,9 @@
       "date": "2026-12-18",
       "category": "新手入門",
       "question": "劇情打不過 Boss、一直死怎麼辦？",
+      "question_en": "I keep dying to campaign bosses. What should I do?",
       "answer": "先檢查裝備、元素抗性和主技能等級，法術流派武器上的法術技能等級加成通常比單純增傷詞綴更重要。打不過就回上一張地圖刷等級和裝備，或去交易買一件便宜的武器，通常立刻有感。抗性每章會被扣，進終局前三元素抗性要往 75% 上限補。",
+      "answer_en": "First check your gear, elemental resistances, and main skill level — for spell builds, +levels to spell skills on your weapon usually matter more than plain increased damage. If a boss walls you, go back to the previous area to farm levels and gear, or buy a cheap weapon upgrade through trade; the difference is usually immediate. Resistances get penalized as you progress through acts, so cap all three elemental resistances at 75% before endgame.",
       "sources": [
         {
           "title": "流亡黯道2新手指南",
@@ -48,7 +54,9 @@
       "date": "2026-12-18",
       "category": "新手入門",
       "question": "鑄匠台在哪裡，分解台和重鑄台怎麼解鎖？",
+      "question_en": "Where is the crafting bench, and how do I unlock the Salvage Bench and Reforging Bench?",
       "answer": "這是開服第一天被問最多的問題之一。分解台在第一章奧格姆村找到鍛造工具交付後解鎖，重鑄台在第三章熔岩寶庫打完冶煉師後與奧斯瓦德對話解鎖。解鎖後這些工作台會出現在城鎮和藏身處，記得把掉落的裝備拿去分解換材料。",
+      "answer_en": "This was one of the most-asked questions on launch day. The Salvage Bench unlocks in Act 1 after you find the Smithing Tools in Ogham Village and hand them in; the Reforging Bench unlocks in Act 3 after beating the Forgemaster in the Molten Vault and talking to Oswald. Once unlocked, these benches appear in towns and your hideout — remember to salvage dropped gear for materials.",
       "sources": [
         {
           "title": "流亡黯道2新手入坑前指南（巴哈姆特）",
@@ -61,7 +69,9 @@
       "date": "2026-12-18",
       "category": "BD配裝",
       "question": "升華什麼時候拿，八點升華點怎麼取得？",
+      "question_en": "When do I get my ascendancy, and how do I earn all 8 ascendancy points?",
       "answer": "第一組兩點在第二章打敗背叛者巴爾巴拉、完成塞赫瑪試煉取得，建議優先拿，戰力提升很明顯。第三、四點在第三章混沌試煉，五到八點要進終局用高階試煉鑰匙。升華點一次給兩點，總共八點。",
+      "answer_en": "Your first two points come from the Trial of the Sekhemas in Act 2 after defeating Balbala, the Traitor — get these as soon as you can, the power spike is big. Points three and four come from the Trial of Chaos in Act 3, and points five to eight require higher-tier trial keys in endgame. Ascendancy points come two at a time, for eight total.",
       "sources": [
         {
           "title": "PoE 2 1.0 League Start Guide",
@@ -78,7 +88,9 @@
       "date": "2026-12-18",
       "category": "BD配裝",
       "question": "天賦點錯了可以洗嗎，升華可以換嗎？",
+      "question_en": "Can I respec passive points if I mess up, and can I change my ascendancy?",
       "answer": "可以，找兜帽者（劇情）或多里亞尼（終局藏身處）花金幣退還被動點，要從路徑最外側開始退。升華只能換同基礎職業的其他分支，先退光升華點再重打一次試煉。基礎職業不能換，想玩別的職業只能重練。",
+      "answer_en": "Yes — the Hooded One (campaign) and Doryani (endgame hideout) refund passive points for gold, starting from the outermost points of your path. You can switch to another ascendancy of the same base class by refunding all ascendancy points and running a trial again. Your base class is permanent, though; playing a different class means a new character.",
       "sources": [
         {
           "title": "流亡黯道2重置天賦攻略",
@@ -91,7 +103,9 @@
       "date": "2026-12-18",
       "category": "BD配裝",
       "question": "裝備自己做還是買比較划算，新手怎麼做裝？",
+      "question_en": "Is it better to craft my own gear or buy it, and how should a new player craft?",
       "answer": "開荒期買現成通常比自己賭詞綴划算，先把崇高石、混沌石留著買裝。自己做的基本流程是蛻變石變藍、增幅石補第二條、富豪石或精髓升黃裝、崇高石補滿詞綴。精髓可以保證一條指定詞綴，是新手最可靠的做裝工具。",
+      "answer_en": "While leveling, buying ready-made gear is usually better value than gambling on modifiers, so save your Exalted Orbs and Chaos Orbs for purchases. The basic crafting flow is: Transmutation Orb to make it magic, Augmentation Orb for a second modifier, then a Regal Orb or Essence to make it rare, and Exalted Orbs to fill the rest. Essences guarantee one specific modifier, making them the most reliable crafting tool for beginners.",
       "sources": [
         {
           "title": "Path of Exile 2 Crafting for Beginners",
@@ -108,7 +122,9 @@
       "date": "2026-12-18",
       "category": "BD配裝",
       "question": "精魂不夠開光環和召喚物，怎麼增加精魂？",
+      "question_en": "I don't have enough Spirit for auras and minions. How do I get more?",
       "answer": "角色起始精魂是 0，主要靠劇情獎勵：第一章迷霧之王和第三章沼澤女巫各給精魂，通關劇情累計約 100 點。終局還能靠胸甲等裝備上的精魂詞綴和天賦補。開不了的技能先挑最重要的開，不要為了精魂犧牲抗性和生命。",
+      "answer_en": "Characters start with 0 Spirit, and most of it comes from campaign rewards: the King in the Mists in Act 1 and the Bog Witch in Act 3 each grant Spirit, adding up to roughly 100 by the end of the campaign. In endgame you can get more from Spirit modifiers on gear like body armour and from the passive tree. If you can't reserve everything, prioritize your most important skills and don't sacrifice resistances or life for Spirit.",
       "sources": [
         {
           "title": "流亡黯道PoE2戰役天賦點及加成指南",
@@ -121,7 +137,9 @@
       "date": "2026-12-18",
       "category": "終局地圖",
       "question": "劇情通關後終局怎麼開始？",
+      "question_en": "How do I start endgame after finishing the campaign?",
       "answer": "打完第六章的野獸後，從世界地圖前往金字塔避難所找多里亞尼，他會給一顆免費換界石。用地圖裝置開啟第一張圖，之後沿著異界輿圖往外推，先完成第一座先驅者高塔讓先驅者要塞升起。1.0 沒有插曲章節，劇情一到六章直通地圖。",
+      "answer_en": "After beating the Beast in Act 6, travel from the world map to the Ziggurat Refuge and talk to Doryani, who gives you a free Waystone. Open your first map with the Map Device, then push outward across the Atlas and complete your first Precursor Tower to raise the Precursor Fortress. In 1.0 there are no interlude acts — Acts 1 to 6 lead straight into maps.",
       "sources": [
         {
           "title": "PoE 2 Endgame Guide",
@@ -134,7 +152,9 @@
       "date": "2026-12-18",
       "category": "終局地圖",
       "question": "換界石不夠刷、階級上不去怎麼辦？",
+      "question_en": "I'm running out of Waystones and can't push to higher tiers. What do I do?",
       "answer": "地圖 Boss 是主要來源，強力地圖 Boss（骷髏圖示）常掉高一階的換界石，所以最高階的石頭留給有強力 Boss 的節點打。三顆同階換界石可以在鑄匠台合成高一階，多里亞尼也會賣石頭應急。輿圖天賦先點增加換界石掉落量的節點。",
+      "answer_en": "Map bosses are the main source, and powerful map bosses (the skull icon) often drop a Waystone one tier higher, so save your highest-tier stones for nodes with a powerful boss. Three Waystones of the same tier can be reforged into one a tier higher at the Reforging Bench, and Doryani sells stones in a pinch. On the Atlas tree, take the nodes that increase Waystone drop quantity first.",
       "sources": [
         {
           "title": "Endgame Atlas Progression Guide",
@@ -151,7 +171,9 @@
       "date": "2026-12-18",
       "category": "終局地圖",
       "question": "地圖要打藍裝還是黃裝，詞綴越多越好嗎？",
+      "question_en": "Should I run maps magic or rare, and are more modifiers always better?",
       "answer": "一般地圖用蛻變加增幅的藍裝石頭就夠，有強力 Boss 的圖再用黃裝石頭衝掉落。詞綴每多一條就少一個復活門，六詞綴等於只有一條命，新手不要硬打。先求穩定通關和石頭自給，再慢慢提高詞綴數。",
+      "answer_en": "Magic Waystones (Transmutation + Augmentation) are fine for regular maps; save rare Waystones for maps with a powerful boss to boost loot. Each extra modifier costs you a portal, so a six-modifier map means a single life — don't force it as a beginner. Focus on clearing consistently and sustaining your Waystones first, then raise the modifier count gradually.",
       "sources": [
         {
           "title": "Endgame Atlas Progression Guide",
@@ -168,7 +190,9 @@
       "date": "2026-12-18",
       "category": "終局地圖",
       "question": "輿圖天賦點怎麼拿，先點什麼？",
+      "question_en": "How do I earn Atlas passive points, and what should I take first?",
       "answer": "推進先驅者要塞和完成輿圖任務會給點數，1.0 的核心輿圖樹共 75 點。前期先點增加換界石掉落和階級的節點，確保石頭不斷糧，再依你想刷的聯盟機制分配。點數夠點滿整棵樹，不用怕點錯到無法挽回。",
+      "answer_en": "Progressing the Precursor Fortress and completing Atlas quests grants points; the core Atlas tree in 1.0 has 75 points total. Early on, take nodes that increase Waystone drops and tiers so you never run dry, then spec into whichever league mechanics you want to farm. There are enough points to fill the whole tree, so a wrong pick isn't permanent damage.",
       "sources": [
         {
           "title": "PoE 2 Endgame Guide",
@@ -181,7 +205,9 @@
       "date": "2026-12-18",
       "category": "通貨交易",
       "question": "崇高石、混沌石、神聖石分別做什麼，新手要存哪個？",
+      "question_en": "What do Exalted Orbs, Chaos Orbs, and Divine Orbs do, and which should a new player save?",
       "answer": "崇高石幫黃裝加一條詞綴，也是日常交易硬幣；混沌石隨機換掉黃裝一條詞綴，是常用計價單位；神聖石重洗詞綴數值，是高價值硬通貨。開荒期三種都先存著買現成裝備，神聖石撿到務必收好不要亂點。蛻變、增幅這類低階石可以安心用。",
+      "answer_en": "Exalted Orbs add a modifier to a rare item and serve as everyday trade currency; Chaos Orbs replace a random modifier on a rare item and are a common pricing unit; Divine Orbs reroll modifier values and are high-value hard currency. While leveling, save all three to buy ready-made gear, and if a Divine Orb drops, stash it and never slam it randomly. Low-tier orbs like Transmutation and Augmentation are safe to use freely.",
       "sources": [
         {
           "title": "流亡黯道2通貨與打寶指南",
@@ -194,7 +220,9 @@
       "date": "2026-12-18",
       "category": "通貨交易",
       "question": "1.0 非同步交易怎麼買賣裝備？",
+      "question_en": "How does asynchronous trade work in 1.0?",
       "answer": "在官方交易站或遊戲內市集搜尋裝備，點購買傳送到賣家藏身處，向代理商人安潔結帳，賣家離線也能完成。賣東西需要商人倉庫頁，把裝備放進去標價即可，下線賣出的貨款會留在安潔那裡。裝備以通貨標價，金幣是買家付的交易手續費，不能在玩家間交易。",
+      "answer_en": "Search for gear on the official trade site or the in-game market, click buy to travel to the seller's hideout, and pay Ange, the merchant NPC — it works even while the seller is offline. To sell, you need a Merchant's Stash Tab: drop items in, set prices, and proceeds from offline sales wait for you with Ange. Items are priced in currency orbs; gold is the trade fee the buyer pays and can't be traded between players.",
       "sources": [
         {
           "title": "流亡黯道2通貨與打寶指南",
@@ -211,7 +239,9 @@
       "date": "2026-12-18",
       "category": "通貨交易",
       "question": "打到的裝備值多少錢，怎麼查價才不會賣虧？",
+      "question_en": "How do I price the gear I find so I don't undersell it?",
       "answer": "用官方交易站以相同部位和基底搜尋，只輸入兩三個決定價值的關鍵詞綴，參考最便宜的前幾筆定價。詞綴全填通常搜不到結果。也可以用社群查價工具 Exiled Exchange 2，對裝備按快捷鍵直接查官方交易行情。",
+      "answer_en": "On the official trade site, search the same slot and base type and enter only the two or three modifiers that actually drive the value, then price against the cheapest few listings. Filling in every modifier usually returns no results. The community price-check tool Exiled Exchange 2 also works: hover an item, press the hotkey, and it queries live trade prices.",
       "sources": [
         {
           "title": "流亡黯道2交易方法與篩選技巧",
@@ -224,7 +254,9 @@
       "date": "2026-12-18",
       "category": "Boss機制",
       "question": "塞赫瑪試煉榮譽值是什麼，為什麼滿血也會失敗？",
+      "question_en": "What is Honour in the Trial of the Sekhemas, and why can I fail at full life?",
       "answer": "榮譽是試煉專屬的第二條血條，數值等於生命加能量護盾加符文守護，受到傷害同時扣榮譽，歸零就失敗。藥水、回復和吸血補不了榮譽，只能靠神龕、恩惠和商人回復。遺物先堆榮譽抗性到 75% 上限，扣榮譽會少很多。",
+      "answer_en": "Honour is a second health bar specific to the trial, equal to your Life plus Energy Shield plus Runic Ward; damage drains Honour at the same time, and hitting zero fails the run. Flasks, regeneration, and leech can't restore Honour — only shrines, boons, and the merchant can. Stack Honour Resistance on relics up to the 75% cap and you'll lose far less of it.",
       "sources": [
         {
           "title": "PoE2 Trial of the Sekhemas Guide",
@@ -241,7 +273,9 @@
       "date": "2026-12-18",
       "category": "Boss機制",
       "question": "第五到第八點升華點拿不到，是鑰匙用錯了嗎？",
+      "question_en": "I can't get ascendancy points five to eight. Am I using the wrong key?",
       "answer": "很可能是鑰匙階級不夠：五六點需要 60 級以上的三層塞赫瑪鑰匙，或十輪混沌試煉鑰匙；七八點需要 75 級以上四層鑰匙。開始前先看鑰匙上寫的層數和等級，兩層的鑰匙永遠只給三四點。鑰匙在地圖裡掉，也可以去交易買。",
+      "answer_en": "Probably the key tier is too low: points five and six need a three-floor Sekhemas key at level 60+, or a ten-round Trial of Chaos key; points seven and eight need a four-floor key at level 75+. Check the floors and level printed on the key before you start — a two-floor key will only ever grant points three and four. Keys drop in maps and can also be bought through trade.",
       "sources": [
         {
           "title": "PoE2 Trial of the Sekhemas Guide",
@@ -258,7 +292,9 @@
       "date": "2026-12-18",
       "category": "Boss機制",
       "question": "神聖仲裁者怎麼解鎖，進去之前要準備什麼？",
+      "question_en": "How do I unlock the Arbiter of Divinity, and what should I prepare before going in?",
       "answer": "先打完灰燼仲裁者，再用 15 階換界石打父系大廳的菲克斯拿起源火花、母系大廳的菲亞拿起源搖籃，合成起源核心後到起源之塔頂層開戰。他抗閃電、弱火焰，閃電抗性先補滿 75%。任務版可以無限重打練招，正式版次數有限，鑰匙多備幾把再進去。",
+      "answer_en": "Beat the Arbiter of Ash first, then use Tier 15 Waystones to kill Fyx in the Paternal Hall for the Origin Spark and Fia in the Maternal Hall for the Origin Cradle; combine them into the Origin Core and open the fight at the top of the Origin Tower. He resists lightning and is weak to fire, so cap your lightning resistance at 75% first. The quest version can be farmed to learn the fight, but the real version has limited attempts — bring spare keys.",
       "sources": [
         {
           "title": "Arbiter of Divinity Boss Guide",
@@ -275,7 +311,9 @@
       "date": "2026-12-18",
       "category": "系統機制",
       "question": "物品過濾器怎麼裝，地上東西太多看不懂？",
+      "question_en": "How do I install an item filter? There's too much loot on the ground to read.",
       "answer": "官方網站有內建過濾器排行，登入後追蹤半嚴格版的 NeverSink 過濾器，再回遊戲選項裡選取套用，不用下載第三方程式。過濾器會把高價通貨和好底材放大加光柱，雜物藏起來。進終局前裝好，打寶效率差很多。",
+      "answer_en": "The official website has a built-in filter ladder: log in, follow the semi-strict NeverSink filter, then select it in the game's options — no third-party downloads needed. The filter makes valuable currency and good bases big with light beams and hides the junk. Set it up before endgame; farming efficiency is night and day.",
       "sources": [
         {
           "title": "流亡黯道2通貨與打寶指南",
@@ -288,7 +326,9 @@
       "date": "2026-12-18",
       "category": "系統機制",
       "question": "倉庫頁要買哪些，免費四頁夠用嗎？",
+      "question_en": "Which stash tabs should I buy? Are the free four enough?",
       "answer": "跑劇情期間免費四頁通常夠用，進終局後通貨、換界石和碎片暴增才需要擴充。優先順序是商人倉庫頁（賣裝必備）、通貨頁、輿圖頁和碎片頁。特價時有流亡者組合包，幾乎包含所有專用頁，性價比最高。",
+      "answer_en": "The free four tabs are usually fine through the campaign; you only need more once currency, Waystones, and fragments pile up in endgame. Priority order: Merchant's Tab (required for selling gear), Currency Tab, Waystone Tab, and Fragment Tab. During sales, the Exile's Bundle includes nearly every specialty tab and is the best value.",
       "sources": [
         {
           "title": "流亡黯道2新手入坑前指南（巴哈姆特）",

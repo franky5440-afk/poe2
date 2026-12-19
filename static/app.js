@@ -558,7 +558,7 @@ function renderFaq() {
   const q = state.faqText.trim().toLowerCase();
   const list = items.filter((i) =>
     (!state.faqCat || i.category === state.faqCat) &&
-    (!q || `${i.question} ${i.answer}`.toLowerCase().includes(q)));
+    (!q || `${i.question} ${i.answer} ${i.question_en || ""} ${i.answer_en || ""}`.toLowerCase().includes(q)));
   if (!list.length) {
     $("#faqList").innerHTML = `<p class="empty-msg">${esc(t("faqEmpty"))}</p>`;
     return;
@@ -569,8 +569,8 @@ function renderFaq() {
     if (!group.length) continue;
     html += `<h3 class="group-title">${esc(faqCatLabel(cat))}（${group.length}）</h3>` + group.map((i) => `
       <article class="faq-item">
-        <h4 class="faq-q">${esc(i.question)}</h4>
-        <p class="faq-a">${esc(i.answer)}</p>
+        <h4 class="faq-q">${esc(state.lang === "en" && i.question_en ? i.question_en : i.question)}</h4>
+        <p class="faq-a">${esc(state.lang === "en" && i.answer_en ? i.answer_en : i.answer)}</p>
         <div class="faq-foot"><span>${esc(i.date)}</span>${(i.sources || []).map((src) =>
           `<a href="${esc(src.url)}" target="_blank" rel="noopener noreferrer">${esc(src.title || t("faqSource"))}</a>`).join("")}</div>
       </article>`).join("");
