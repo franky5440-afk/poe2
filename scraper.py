@@ -842,8 +842,13 @@ def model_json(token, prompt):
                   "max_tokens": 8000},
             timeout=180,
         )
-        r.raise_for_status()
-        choice = (r.json().get("choices") or [{}])[0]
+        if r.status_code != 200:
+            raise ValueError(f"models http {r.status_code} body={r.text[:300]!r}")
+        try:
+            payload = r.json()
+        except Exception:
+            raise ValueError(f"models non-json http {r.status_code} body={r.text[:300]!r}")
+        choice = (payload.get("choices") or [{}])[0]
         content = ((choice.get("message") or {}).get("content") or "").strip()
         text = re.sub(r"^```(?:json)?\s*|\s*```$", "", content)
         try:
