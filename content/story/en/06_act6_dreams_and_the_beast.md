@@ -1,0 +1,27 @@
+# Act VI: Dreams and the Beast
+
+After Oriath, there was no ordinary map for what remained. The Beast had risen over the island city and unleashed a mini-Cataclysm, and though the world had not ended, the boundary between the world and the Beast's influence had grown dangerously thin. This was All That Remains: a Corrupted Expanse where ruin was not merely a place but a condition, and where the Exile's allies could be taken not by chains or prisons, but by nightmare.
+
+The Beast was mindless, yet its nightmare had a kind of terrible architecture. It trapped those who had opposed it inside dreams shaped by who they were — their duties, their griefs, their oldest wounds. To free them, the Exile had to enter those dreams, one by one, and fight for people who could not simply be ordered awake.
+
+First, perhaps, was Asala, the Sekhema who had led the Ardura caravan across the Vastiri desert. In her dream she stood as Asala, the Divine Sekhema, elevated and imprisoned by the very role that had given her people direction. The desert's discipline, the caravan's memory, the responsibility of leading the Maraketh through a land that punished hesitation — corruption took these virtues and built a shrine that was also a cage. The Exile entered that dream and broke its hold, returning Asala to herself. A leader freed from a nightmare is not the same as a leader untouched by it, but she was free, and freedom was enough to begin.
+
+Then came Doryani, the royal thaumaturge rescued from the last day of the Vaal. In his dream he was Doryani, the Prodigium, the brilliant mind of a fallen empire confronted by the full measure of what his brilliance had served. Doryani had crossed centuries in a single step, leaving Utzaal on the eve of its destruction for a present where his civilisation was a ruin. No nightmare needed to invent a wound for him; it needed only to give his existing wound a throne. The Exile fought through that dream as well, and Doryani — who had chosen life over dying with his empire — chose it again.
+
+Then Tavakai, chieftain of the Tukohama tribe, who had seized the Weapon in grief for a slain war god and been maddened by blood fever before Sin cured him. In his dream he stood as Tavakai, the Ngakuramakoi, bound to the great questions of his people: what a tribe becomes when its god is dead, what honour demands, what strength is for. The Karui had never been a people to accept small answers. Corruption offered him a vast one, and vast answers are often only larger cages. The Exile entered, fought, and freed him, as Tavakai had once been freed from fever — this time from a dream that knew his name.
+
+With allies recovered from nightmare, the Exile turned to the dream at the centre of the design: Oriana's Dream, the Church of the Fractured.
+
+Oriana had been many things across this journey. Countess of Ogham, controlling her husband from behind his authority. Founder of the Twilight Order, preaching a godless world. Mother of Lumerius, the proclaimed Saviour, whose death had shattered her restraint and loosed the Beast over Oriath. In her dream, those identities no longer arranged themselves into a coherent theology. They fractured. The church she had helped build, the son she had lost, the Beast she had fed — all of it pressed together into a place where doctrine and grief could no longer be told apart.
+
+There the Exile faced Oriana, the Fractured, and defeated her. It was the end of the chase that had begun with a hunted Hooded One and a stolen seed in the forests of Ogham. Oriana died not as the triumphant founder of a remade world, but as a woman whose design had consumed her husband, her son, her church's capital, and finally herself. The Twilight Order's promise of a world without gods had required feeding a divine monster. In the end, the contradiction collected its debt.
+
+But killing Oriana did not kill the Beast. For that, the Exile had to go further: through the Domain of the Beast, into the Nexus of Nightmare, where the corruption that had haunted Wraeclast for millennia gathered at its source. This was no longer a fledgling, no longer a head and torso carried from war to war. This was the Beast itself, divine and mindless, the being Sin had created to suppress the gods and that empire after empire had abused.
+
+The final fight was therefore not only against a monster. It was against an idea that had outlived every civilisation that tried to use it: that freedom could be secured by creating a power too great to question, and then trusting the future not to misuse it. Sin had believed that once. Standing at the end of his long concealment, he no longer did.
+
+Sin sacrificed himself to kill the Beast utterly.
+
+There was no hiding the seed again. No new tree, no new secret, no burden passed to another generation in the hope that secrecy would succeed where it had already failed. The god who had made the Beast to free humanity gave himself to ensure that Corruption would never threaten the world again in that form. The Cataclysm that had begun over Oriath was stopped early enough that most of the world survived — scarred, grieving, and alive enough to rebuild.
+
+The Exile, who had begun on a gallows with a rope that snapped, stood at last in a world where the Beast was truly dead and its maker with it. It was not a clean ending. Wraeclast does not deal in clean endings. But it was, for the first time in millennia, an ending that did not leave a seed behind.

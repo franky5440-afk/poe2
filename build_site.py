@@ -323,11 +323,96 @@ def llms_txt():
 - 最新攻略影片：YouTube 最新發布的攻略影片，分中文、英文、日文區。
 - 巴哈姆特討論：巴哈姆特流亡黯道 PoE 2 哈啦板（bsn=82273）最新討論。
 - X 推文：X（Twitter）上與 PoE2 相關的推文與官方 @pathofexile 動態，分中文、英文、日文區。
+- 攻略錦集：每日熱門問答（中英雙版，分類累積）。
+- 劇情小說：六幕主線原創敘事改寫章回（中英雙版，含劇透，非官方劇本）。
 
 ## 更新頻率
 
 每日自動更新（GitHub Actions 每日 UTC 00:00 執行爬蟲、建置靜態站並發布 GitHub Pages）。
 """
+
+
+# ---------- 劇情小說（content/story/{zh,en}/*.md → data/story.json） ----------
+# 比照 diablo4：章回 markdown 在 build 階段轉 HTML，前端 loadStory() 渲染。
+# poe2 無 markdown 依賴（requirements 未宣告），用簡單自寫轉換：
+# 標題 / 粗體 / 斜體 / blockquote / hr / 清單 / 段落，其餘文字 escape。
+STORY_SRC = BASE / "content" / "story"
+
+
+def _md_inline(text: str) -> str:
+    text = html.escape(text)
+    text = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", text)
+    text = re.sub(r"(?<!\*)\*([^*]+)\*(?!\*)", r"<em>\1</em>", text)
+    return text
+
+
+def md_to_html(raw: str) -> str:
+    out, para, quote, items = [], [], [], []
+
+    def flush():
+        if para:
+            out.append("<p>" + _md_inline(" ".join(para)) + "</p>"); para.clear()
+        if quote:
+            out.append("<blockquote>" + "".join(
+                f"<p>{_md_inline(q)}</p>" for q in quote) + "</blockquote>"); quote.clear()
+        if items:
+            out.append("<ul>" + "".join(
+                f"<li>{_md_inline(i)}</li>" for i in items) + "</ul>"); items.clear()
+
+    for line in raw.splitlines():
+        line = line.rstrip()
+        m = re.match(r"^(#{1,6})\s+(.*)$", line)
+        if m:
+            flush()
+            lvl = min(len(m.group(1)) + 1, 6)  # 章標題降一級，頁面 h2 為分頁標題
+            out.append(f"<h{lvl}>{_md_inline(m.group(2).strip())}</h{lvl}>")
+        elif re.match(r"^\s*(-{3,}|\*{3,})\s*$", line):
+            flush(); out.append("<hr>")
+        elif line.startswith(">"):
+            if para or items: flush()
+            q = line.lstrip("> ").strip()
+            if q: quote.append(q)
+        elif re.match(r"^\s*[-*]\s+", line):
+            if para or quote: flush()
+            items.append(re.sub(r"^\s*[-*]\s+", "", line).strip())
+        elif not line.strip():
+            flush()
+        else:
+            if quote or items: flush()
+            para.append(line.strip())
+    flush()
+    return "\n".join(out)
+
+
+def _story_chapters(lang: str) -> list:
+    src = STORY_SRC / lang
+    chapters = []
+    if not src.is_dir():
+        return chapters
+    for path in sorted(src.glob("*.md")):
+        raw = path.read_text(encoding="utf-8")
+        m = re.search(r"(?m)^#\s+(.+)$", raw)
+        chapters.append({
+            "file": path.name,
+            "title": m.group(1).strip() if m else path.stem,
+            "html": md_to_html(raw),
+        })
+    return chapters
+
+
+def build_story() -> dict:
+    """中英章節以檔名序號（00..07）對齊合併；缺一邊時該語言欄位為空，前端 fallback。"""
+    zh, en = _story_chapters("zh"), _story_chapters("en")
+    chapters = []
+    for i in range(max(len(zh), len(en))):
+        z = zh[i] if i < len(zh) else {}
+        e = en[i] if i < len(en) else {}
+        chapters.append({
+            "id": f"story-ch{i}",
+            "title_zh": z.get("title", ""), "html_zh": z.get("html", ""),
+            "title_en": e.get("title", ""), "html_en": e.get("html", ""),
+        })
+    return {"chapters": chapters, "chapter_count": len(chapters)}
 
 
 def main():
@@ -354,6 +439,9 @@ def main():
     # Google Search Console 驗證檔（勿刪，刪了驗證會失效）
     (SITE / "google7de6304cb8cc2ca7.html").write_text(
         "google-site-verification: google7de6304cb8cc2ca7.html", encoding="utf-8")
+    story_payload = json.dumps(build_story(), ensure_ascii=False)
+    (DATA / "story.json").write_text(story_payload, encoding="utf-8")
+    (SITE / "data" / "story.json").write_text(story_payload, encoding="utf-8")
     shutil.copytree(BASE / "static", SITE / "static")
     print(f"site built: {len(merged['builds_all'])} builds, "
           f"{sum(len(merged[k]) for k in merged if k.startswith('videos_'))} videos")

@@ -46,7 +46,8 @@
         <button class="cta-card" type="button" data-tab="bahamut"><span class="cta-index">04</span><span data-i18n="ctaBahamut">巴哈討論</span><span class="cta-arrow">↗</span></button>
         <button class="cta-card" type="button" data-tab="tweets"><span class="cta-index">05</span><span data-i18n="ctaTweets">X 推文</span><span class="cta-arrow">↗</span></button>
         <button class="cta-card" type="button" data-tab="faq"><span class="cta-index">06</span><span data-i18n="ctaFaq">攻略錦集</span><span class="cta-arrow">↗</span></button>
-        <button class="cta-card" type="button" data-tab="resources"><span class="cta-index">07</span><span data-i18n="ctaResources">遊戲資料</span><span class="cta-arrow">↗</span></button>
+        <button class="cta-card" type="button" data-tab="story"><span class="cta-index">07</span><span data-i18n="ctaStory">劇情小說</span><span class="cta-arrow">↗</span></button>
+        <button class="cta-card" type="button" data-tab="resources"><span class="cta-index">08</span><span data-i18n="ctaResources">遊戲資料</span><span class="cta-arrow">↗</span></button>
       </div>
     </div>
   </div>
@@ -94,6 +95,10 @@
     <button class="tab" data-tab="faq">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg>
       <span data-i18n="tabFaq">攻略錦集</span>
+    </button>
+    <button class="tab" data-tab="story">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>
+      <span data-i18n="tabStory">劇情小說</span>
     </button>
     <button class="tab" data-tab="resources">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h5v18H6a2 2 0 0 1-2-2z"/><path d="M20 5a2 2 0 0 0-2-2h-5v18h5a2 2 0 0 0 2-2z"/></svg>
@@ -211,6 +216,21 @@
       <input type="search" id="faqFilterText" class="filter-text" data-i18n-placeholder="faqFilterPlaceholder" placeholder="篩選問題關鍵字…" autocomplete="off">
     </div>
     <div id="faqList"></div>
+  </section>
+
+  <section id="view-story" class="view hidden">
+    <div class="view-head">
+      <h2 data-i18n="storyTitle">劇情小說 — 六幕章回</h2>
+      <span class="meta-time" id="storyMeta"></span>
+    </div>
+    <div class="story-spoiler" role="alert">
+      <strong data-i18n="storySpoilerLabel">劇透警告</strong>
+      <span data-i18n="storySpoiler">本章回小說含主線關鍵劇情。未通關或不欲知曉劇情者請勿閱讀。繼續瀏覽即視為接受劇透。原創敘事改寫，非官方劇本。</span>
+    </div>
+    <nav class="story-toc" id="storyToc"></nav>
+    <article class="story-body" id="storyBody">
+      <p class="empty-msg" data-i18n="storyLoading">載入章回中…</p>
+    </article>
   </section>
 
   <section id="view-resources" class="view hidden">

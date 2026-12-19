@@ -12,9 +12,9 @@ const I18N = {
     ctaBuilds: "十大 BD", ctaHot: "熱門影片 TOP10",
     ctaNew: "最新影片", ctaBahamut: "巴哈討論",
     ctaTweets: "X 推文", ctaFaq: "攻略錦集",
-    ctaResources: "遊戲資料",
+    ctaStory: "劇情小說", ctaResources: "遊戲資料",
     tabBuilds: "十大 BD", tabHot: "熱門影片 TOP10（30 天內）", tabNew: "最新影片",
-    tabBahamut: "巴哈討論區", tabTweets: "X 推文", tabFaq: "攻略錦集", tabResources: "遊戲資料",
+    tabBahamut: "巴哈討論區", tabTweets: "X 推文", tabFaq: "攻略錦集", tabStory: "劇情小說", tabResources: "遊戲資料",
     clearSearch: "✕ 清除搜尋",
     buildsTitle: "三大來源 Top 10 Build", ascStatsAria: "升華跨來源對照",
     buildFilterPlaceholder: "即時篩選 BD 關鍵字…",
@@ -30,6 +30,12 @@ const I18N = {
     bahamutTitle: "巴哈姆特 流亡黯道2 哈啦板 — 最新討論",
     tweetsTitle: "X（Twitter）PoE2 相關推文",
     faqTitle: "攻略錦集 — 每日熱門問答", faqFilterPlaceholder: "篩選問題關鍵字…",
+    storyTitle: "劇情小說 — 六幕章回",
+    storySpoilerLabel: "劇透警告",
+    storySpoiler: "本章回小說含主線關鍵劇情。未通關或不欲知曉劇情者請勿閱讀。繼續瀏覽即視為接受劇透。原創敘事改寫，非官方劇本。",
+    storyToc: "章回目錄", storyBackToc: "↑ 回目錄",
+    storyLoading: "載入章回中…", storyEmpty: "尚無章回內容。",
+    storyMeta: (n) => `共 ${n} 章 · 原創敘事改寫`,
     resourcesTitle: "遊戲資料 — 官方與社群工具站",
     resTradeTitle: "官方交易市集",
     resTradeDesc: "網頁版 Trade 2，搜尋玩家掛售的裝備與通貨，直接產生密語指令。",
@@ -76,9 +82,9 @@ const I18N = {
     ctaBuilds: "Top 10 Builds", ctaHot: "Top Videos",
     ctaNew: "Latest Videos", ctaBahamut: "Bahamut Forum",
     ctaTweets: "X Posts", ctaFaq: "Guide Q&A",
-    ctaResources: "Resources",
+    ctaStory: "Story", ctaResources: "Resources",
     tabBuilds: "Top Builds", tabHot: "Top Videos (30 Days)", tabNew: "Latest Videos",
-    tabBahamut: "Bahamut Forum", tabTweets: "X Posts", tabFaq: "Guide Digest", tabResources: "Game Data",
+    tabBahamut: "Bahamut Forum", tabTweets: "X Posts", tabFaq: "Guide Digest", tabStory: "Story", tabResources: "Game Data",
     clearSearch: "✕ Clear search",
     buildsTitle: "Top 10 Builds from 3 Sources", ascStatsAria: "Ascendancy comparison across sources",
     buildFilterPlaceholder: "Filter builds by keyword…",
@@ -94,6 +100,12 @@ const I18N = {
     bahamutTitle: "Bahamut PoE2 Forum — Latest Threads",
     tweetsTitle: "PoE2 Posts on X (Twitter)",
     faqTitle: "Guide Digest — Daily Top Questions", faqFilterPlaceholder: "Filter questions…",
+    storyTitle: "Story — A Six-Act Retelling",
+    storySpoilerLabel: "Spoiler warning",
+    storySpoiler: "This retelling contains key main-story spoilers. If you have not finished the campaign and wish to stay unspoiled, please stop here. Continuing means you accept the spoilers. An original narrative retelling, not an official script.",
+    storyToc: "Contents", storyBackToc: "↑ Back to contents",
+    storyLoading: "Loading chapters…", storyEmpty: "No chapters yet.",
+    storyMeta: (n) => `${n} chapters · original retelling`,
     resourcesTitle: "Game Data — Official & Community Tools",
     resTradeTitle: "Official Trade Site",
     resTradeDesc: "Web-based Trade 2: search player listings for gear and currency and generate whisper messages.",
@@ -176,7 +188,7 @@ function applyStaticI18n() {
 function renderAll() {
   renderClassOptions();
   renderAscStats(); renderBuilds(); renderVideos(); renderBahamut();
-  renderTweets(); renderFaq(); renderMeta();
+  renderTweets(); renderFaq(); renderStory(); renderMeta();
   if (state.drawerBuild && !$("#buildDrawer").classList.contains("hidden")) {
     openDrawer(state.drawerBuild);
   }
@@ -539,6 +551,7 @@ function switchView(name) {
   $$(".view").forEach((el) => el.classList.add("hidden"));
   $(`#view-${name}`).classList.remove("hidden");
   $$(".tab").forEach((t) => t.classList.toggle("active", t.dataset.tab === name));
+  if (name === "story") loadStory();
 }
 window.switchView = switchView;
 
@@ -589,6 +602,47 @@ function initFaq() {
     state.faqText = e.target.value;
     renderFaq();
   });
+}
+
+
+/* ---------- 劇情小說（中英雙版，隨 state.lang 切換） ---------- */
+state.story = null;
+state.storyLoading = false;
+
+async function loadStory() {
+  if (state.story || state.storyLoading) { renderStory(); return; }
+  state.storyLoading = true;
+  try {
+    state.story = await (await fetch("data/story.json")).json();
+  } catch (err) {
+    console.warn("story load failed", err);
+    state.story = { chapters: [] };
+  }
+  state.storyLoading = false;
+  renderStory();
+}
+
+function renderStory() {
+  const body = $("#storyBody"), toc = $("#storyToc"), meta = $("#storyMeta");
+  if (!body || !toc) return;
+  if (!state.story) return; // 尚未載入，保留 template 的載入訊息（i18n 已處理）
+  const chapters = state.story.chapters || [];
+  const en = state.lang === "en";
+  const title = (c) => (en ? (c.title_en || c.title_zh) : (c.title_zh || c.title_en));
+  const bodyHtml = (c) => (en ? (c.html_en || c.html_zh) : (c.html_zh || c.html_en));
+  if (meta) meta.textContent = chapters.length ? t("storyMeta", chapters.length) : "";
+  if (!chapters.length) {
+    toc.innerHTML = "";
+    body.innerHTML = `<p class="empty-msg">${esc(t("storyEmpty"))}</p>`;
+    return;
+  }
+  toc.innerHTML = `<h3 class="story-toc-title">${esc(t("storyToc"))}</h3><ol class="story-toc-list">` +
+    chapters.map((c) => `<li><a href="#${esc(c.id)}">${esc(title(c))}</a></li>`).join("") + "</ol>";
+  body.innerHTML = chapters.map((c) => `
+    <section class="story-chapter" id="${esc(c.id)}">
+      <div class="story-chapter-inner">${bodyHtml(c)}</div>
+      <a class="story-back-toc" href="#storyToc">${esc(t("storyBackToc"))}</a>
+    </section>`).join("");
 }
 
 /* ---------- init ---------- */
