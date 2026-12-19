@@ -1,19 +1,10 @@
 [
  {
-  "video_id": "fJQnG0HP9vQ",
-  "title": "1.0リーグ開始ティアリスト：最強スタータービルド紹介 - Path of Exile 2",
-  "channel": "Fubgun",
-  "url": "https://www.youtube.com/watch?v=fJQnG0HP9vQ",
-  "views": 951642,
-  "date": "2026-12-10",
-  "lang": "ja"
- },
- {
   "video_id": "LYl-Sd8HDOY",
   "title": "Path of Exile 2 1.0：全クラスのランキング1位ビルドを徹底解説",
   "channel": "Mobalytics",
   "url": "https://www.youtube.com/watch?v=LYl-Sd8HDOY",
-  "views": 644780,
+  "views": 645480,
   "date": "2026-12-15",
   "lang": "ja"
  },
@@ -22,7 +13,7 @@
   "title": "サンドディスク・デュエリストはぶっ壊れ性能！ボタン1つでクリア＆驚異的なボスDPS [POE2 デュエリストビルド]",
   "channel": "Plunderthabooty POE2",
   "url": "https://www.youtube.com/watch?v=wujOw4hFTOU",
-  "views": 347129,
+  "views": 347222,
   "date": "2026-12-12",
   "lang": "ja"
  },
@@ -31,7 +22,7 @@
   "title": "ボタン3つでボスも高難易度マップも瞬殺！最強シャドウビルド - PoE2 1.0",
   "channel": "Scorpius",
   "url": "https://www.youtube.com/watch?v=NFAXOcs_6qE",
-  "views": 234463,
+  "views": 235023,
   "date": "2026-12-16",
   "lang": "ja"
  },
@@ -40,7 +31,7 @@
   "title": "今までで一番速いビルドをプレイしてみた！",
   "channel": "Zizaran",
   "url": "https://www.youtube.com/watch?v=jv05etNesQM",
-  "views": 158304,
+  "views": 158469,
   "date": "2026-12-16",
   "lang": "ja"
  },
@@ -49,7 +40,7 @@
   "title": "トップシャドウプレイヤーの9割がこのビルドを使う理由 | Path of Exile 2 1.0",
   "channel": "Mobalytics",
   "url": "https://www.youtube.com/watch?v=KPYt9ACeJsY",
-  "views": 143787,
+  "views": 143806,
   "date": "2026-12-12",
   "lang": "ja"
  },
@@ -63,30 +54,39 @@
   "lang": "ja"
  },
  {
-  "video_id": "4CgLynVjLSQ",
-  "title": "[PoE 2 1.0] Eviscerate：画面全体を殲滅する究極のビルド",
-  "channel": "CyclonDefinitiv",
-  "url": "https://www.youtube.com/watch?v=4CgLynVjLSQ",
-  "views": 115044,
-  "date": "2026-12-14",
-  "lang": "ja"
- },
- {
-  "video_id": "s61P4tau3ZA",
-  "title": "SSF仕様のサンドディスク・デュエリストでティア15マップを粉砕！ [POE2 デュエリストビルド]",
-  "channel": "Plunderthabooty POE2",
-  "url": "https://www.youtube.com/watch?v=s61P4tau3ZA",
-  "views": 84314,
-  "date": "2026-12-14",
-  "lang": "ja"
- },
- {
   "video_id": "YNBAsmdzlSA",
   "title": "【PoE2 1.0】正式版どの職業にする？初心者向けクラスおすすめランキング＆全10クラス徹底解説！デュエリスト・シャドウも評価｜Path of Exile 2",
   "channel": "GPDちゃんねる",
   "url": "https://www.youtube.com/watch?v=YNBAsmdzlSA",
-  "views": 75802,
+  "views": 75833,
   "date": "2026-12-04",
+  "lang": "ja"
+ },
+ {
+  "video_id": "EQC0_kPdlXw",
+  "title": "【最新情報】1.0正式版 “最強ビルド予想”ティア表！アクト用・エンドゲーム用の2つを初心者にも分かるように解説【PoE2/おすすめビルド/1.0 Tier List】",
+  "channel": "廃人ゲーマー攻略部@ハクスラ",
+  "url": "https://www.youtube.com/watch?v=EQC0_kPdlXw",
+  "views": 72475,
+  "date": "2026-12-11",
+  "lang": "ja"
+ },
+ {
+  "video_id": "OmH8d0wjLsY",
+  "title": "【PoE2】その装備、売っちゃダメ！強い装備の見分け方と部位ごとの当たりMODを初心者にも分かるように解説【1.0正式版/装備厳選/Best Mods】",
+  "channel": "廃人ゲーマー攻略部@ハクスラ",
+  "url": "https://www.youtube.com/watch?v=OmH8d0wjLsY",
+  "views": 71447,
+  "date": "2026-12-15",
+  "lang": "ja"
+ },
+ {
+  "video_id": "TFPKqqz0kLQ",
+  "title": "【最新情報】新クラス「シャドウ」「デュエリスト」のアクトの進め方！スキルのコンボやビルドを初心者にも分かるように完全解説【PoE2/1.0正式版/1.0 Leveling Guide】",
+  "channel": "廃人ゲーマー攻略部@ハクスラ",
+  "url": "https://www.youtube.com/watch?v=TFPKqqz0kLQ",
+  "views": 70110,
+  "date": "2026-12-11",
   "lang": "ja"
  }
 ]
