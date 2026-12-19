@@ -124,6 +124,26 @@
   "rank": 6
  },
  {
+  "id": "a15bac2f7c2908f4ab2136c6efc9b815",
+  "title": "[1.0] Perma Eclipse Dagger Assassin Leveling & Endgame Guide",
+  "url": "https://mobalytics.gg/poe-2/builds/scorpius-shadow-league-starter",
+  "author": "Scorpius",
+  "updated": "Dec 19, 2026",
+  "created_at": "2026-12-07",
+  "patch": "1.0 CoW",
+  "classes": [
+   "Shadow",
+   "Assassin"
+  ],
+  "tags": [
+   "Starter",
+   "End Game"
+  ],
+  "source": "mobalytics",
+  "found_date": "2026-12-19",
+  "rank": 7
+ },
+ {
   "id": "ae8494d8b9b6eee1146fc603fd467259",
   "title": "[1.0] SSF Fire Spin2Win Smith of Kitava - Campaign & Endgame Build Guide",
   "url": "https://mobalytics.gg/poe-2/builds/blazeworks-tv-fire-cyclone-smith-of-kitava",
@@ -143,39 +163,19 @@
   ],
   "source": "mobalytics",
   "found_date": "2026-12-19",
-  "rank": 7
+  "rank": 8
  },
  {
   "id": "c7ab6243c3552ea8c9c22716bef91710",
   "title": "[1.0] Ky's Poison Blade Vortex Pathfinder Level 1 to Endgame",
   "url": "https://mobalytics.gg/poe-2/builds/acidic-concoction-pathfinder",
   "author": "Ky",
-  "updated": "Dec 18, 2026",
+  "updated": "Dec 19, 2026",
   "created_at": "2026-12-10",
   "patch": "1.0 CoW",
   "classes": [
    "Ranger",
    "Pathfinder"
-  ],
-  "tags": [
-   "Starter",
-   "End Game"
-  ],
-  "source": "mobalytics",
-  "found_date": "2026-12-19",
-  "rank": 8
- },
- {
-  "id": "a15bac2f7c2908f4ab2136c6efc9b815",
-  "title": "[1.0] Perma Eclipse Dagger Assassin Leveling & Endgame Guide",
-  "url": "https://mobalytics.gg/poe-2/builds/scorpius-shadow-league-starter",
-  "author": "Scorpius",
-  "updated": "Dec 18, 2026",
-  "created_at": "2026-12-07",
-  "patch": "1.0 CoW",
-  "classes": [
-   "Shadow",
-   "Assassin"
   ],
   "tags": [
    "Starter",
