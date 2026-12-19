@@ -854,11 +854,13 @@ def model_json(token, prompt):
                 try:
                     return json.loads(text[i:j + 1])
                 except Exception as e:
-                    last_err = e
+                    last_err = ValueError(
+                        f"{e} finish={choice.get('finish_reason')} len={len(content)} "
+                        f"head={content[:200]!r} tail={content[-200:]!r}")
             else:
                 last_err = ValueError(
                     f"empty/non-json content finish={choice.get('finish_reason')} "
-                    f"len={len(content)} head={content[:200]!r}")
+                    f"len={len(content)} head={content[:200]!r} tail={content[-200:]!r}")
         log.warning("model_json attempt %d parse failed: %s", attempt, last_err)
     raise last_err
 
