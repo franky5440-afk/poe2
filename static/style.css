@@ -518,3 +518,11 @@ main { flex: 1; padding-top: 28px; padding-bottom: 48px; }
 .season-intro p { margin-bottom: 10px; }
 .season-intro ul { margin: 0 0 10px; padding-left: 22px; }
 @media (max-width: 640px) { .season-card { padding: 16px; } }
+
+/* 篩選器下拉：寬度貼合目前選項文字，不留大片空白 */
+.filter-select {
+  width: fit-content;
+  max-width: 240px;
+  padding-right: 34px;
+  text-overflow: ellipsis;
+}

@@ -189,10 +189,24 @@ function applyStaticI18n() {
     btn.classList.toggle("is-active", btn.dataset.siteLang === state.lang));
 }
 
+
+// 下拉寬度貼合目前選項文字（原生 select 會以最長選項定寬，留大片空白）
+const _fitCanvas = document.createElement("canvas").getContext("2d");
+function fitSelects() {
+  $$(".filter-select").forEach((sel) => {
+    const opt = sel.options[sel.selectedIndex];
+    if (!opt) return;
+    const cs = getComputedStyle(sel);
+    _fitCanvas.font = `${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
+    const w = Math.ceil(_fitCanvas.measureText(opt.textContent.trim()).width);
+    sel.style.width = `${w + 52}px`;
+  });
+}
+
 function renderAll() {
   renderClassOptions();
   renderAscStats(); renderBuilds(); renderVideos(); renderBahamut();
-  renderTweets(); renderFaq(); renderStory(); renderSeasons(); renderMeta();
+  renderTweets(); renderFaq(); renderStory(); renderSeasons(); renderMeta(); fitSelects();
   if (state.drawerBuild && !$("#buildDrawer").classList.contains("hidden")) {
     openDrawer(state.drawerBuild);
   }
@@ -340,7 +354,7 @@ function initBuildFilters() {
   const bind = (id, key, parse = (v) => v) => {
     $(id).addEventListener("input", (e) => {
       state.buildFilter[key] = parse(e.target.type === "checkbox" ? e.target.checked : e.target.value);
-      renderBuilds();
+      renderBuilds(); fitSelects();
     });
   };
   bind("#buildFilterText", "text");
