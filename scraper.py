@@ -888,6 +888,180 @@ def update_faq():
     set_meta("faq")
     log.info("faq: +%d -> total %d", len(new_items), len(existing) + len(new_items))
 
+# ---------------------------------------------------------------- 賽季介紹
+# 機器人自動偵測新賽季：每日抓 poe.ninja 現行聯盟名（build-index-state，
+# 同 scrape_poeninja 的 endpoint 與挑選邏輯），不在 data/seasons.json 就產生
+# 中英介紹初版（provisional）；7 天後再產生完整版覆蓋該條目（final），
+# 之後不再動。舊賽季永不覆寫。無 token / 偵測或模型失敗只 log 跳過。
+
+SEASON_FINAL_AFTER_DAYS = 7
+
+
+def season_action(seasons, current_name, today):
+    """純判斷（可本機測試）：回傳 ("new"|"finalize"|"skip", 條目或 None)。
+    today 為 YYYY-MM-DD。"""
+    if not current_name:
+        return ("skip", None)
+    cur = current_name.strip().lower()
+    for it in seasons:
+        names = {(it.get("name_en") or "").strip().lower(),
+                 (it.get("name_zh") or "").strip().lower()}
+        if cur in names:
+            if it.get("status") == "provisional":
+                try:
+                    born = datetime.strptime(it.get("start_date") or it.get("updated_at") or today, "%Y-%m-%d")
+                    now = datetime.strptime(today, "%Y-%m-%d")
+                except ValueError:
+                    return ("skip", it)
+                if (now - born).days >= SEASON_FINAL_AFTER_DAYS:
+                    return ("finalize", it)
+            return ("skip", it)
+    return ("new", None)
+
+
+def current_league_name():
+    r = requests.get(NINJA_STATE_URL, headers={**UA, "Referer": NINJAA_SITE_URL}, timeout=30)
+    r.raise_for_status()
+    league = pick_ninja_league(r.json().get("leagueBuilds") or [])
+    return (league or {}).get("leagueName")
+
+
+def season_candidates(name):
+    """官方新聞 + 巴哈賽季串 + Reddit 熱門，標題含賽季名或賽季關鍵字。"""
+    cands = []
+    keys = [w.lower() for w in re.split(r"\s+", name or "") if len(w) > 2]
+    def hit(title):
+        t = (title or "").lower()
+        return any(k in t for k in keys) or any(k in title for k in ("賽季", "聯盟", "新版本"))
+    try:
+        r = requests.get("https://pathofexile2.com/news", headers=UA, timeout=20)
+        r.raise_for_status()
+        for href, title in re.findall(r'href="(/news/[^"]+)"[^>]*>([^<]{4,120})<', r.text):
+            if hit(title):
+                cands.append({"title": title.strip(), "url": "https://pathofexile2.com" + href,
+                              "snippet": "official news"})
+    except Exception as e:
+        log.warning("seasons official news failed: %s", e)
+    for page in (1, 2):
+        try:
+            r = requests.get(BAHA_URL, params={"page": page}, headers=UA, timeout=20)
+            r.raise_for_status()
+            for it in parse_baha_rows(r.text):
+                if hit(it["title"]):
+                    cands.append({"title": it["title"], "url": it["url"], "snippet": it["snippet"]})
+        except Exception as e:
+            log.warning("seasons bahamut page %d failed: %s", page, e)
+    try:
+        r = requests.get("https://www.reddit.com/r/PathOfExile2/hot.json",
+                         params={"limit": 50}, headers=UA, timeout=20)
+        r.raise_for_status()
+        for child in r.json()["data"]["children"]:
+            d = child["data"]
+            if not d.get("stickied") and hit(d["title"]):
+                cands.append({"title": d["title"],
+                              "url": "https://www.reddit.com" + d["permalink"],
+                              "snippet": (d.get("selftext") or "")[:200]})
+    except Exception as e:
+        log.warning("seasons reddit failed: %s", e)
+    seen, out = set(), []
+    for c in cands:
+        k = norm_url(c["url"])
+        if k not in seen:
+            seen.add(k); out.append(c)
+    return out[:40]
+
+
+def generate_season_intro(token, name, today, final):
+    cands = season_candidates(name)
+    if not cands:
+        log.warning("seasons: no candidates for %s, skipping", name)
+        return None
+    stage = "完整版（賽季已上線一週，整理實際內容）" if final else "初版（賽季剛開，依公開資訊整理）"
+    prompt = (
+        "你是《流亡黯道2》(Path of Exile 2) 攻略站編輯。現行新賽季聯盟名為「" + name + "」，"
+        "請依以下候選來源寫賽季介紹" + stage + "。規則：\n"
+        "1. 中英雙版：intro_zh 繁體中文 2-3 段（段落間空行，重點可用「- 」清單行），"
+        "intro_en 英文對應。內容含核心機制、新增職業/升華、終局變化、重點整理。\n"
+        "2. 不確定就寫概括，不要編造機制、日期或專有名詞；中文譯名以《流亡編年史2》"
+        "官方繁中為準，不確定保留英文。name_zh 不確定就填英文名。\n"
+        "3. version 填版本號（如 1.1），不確定填空字串。sources 只能用候選來源裡"
+        "實際出現的 URL（最多 4 個），不要自己編網址。\n"
+        "4. 只輸出 JSON：{\"name_zh\": \"...\", \"version\": \"...\", "
+        "\"intro_zh\": \"...\", \"intro_en\": \"...\", "
+        "\"sources\": [{\"title\": \"...\", \"url\": \"...\"}]}\n\n"
+        "候選來源：\n" + json.dumps(cands, ensure_ascii=False)
+    )
+    r = requests.post(
+        "https://models.github.ai/inference/chat/completions",
+        headers={"Authorization": f"Bearer {token}", "Content-Type": "application/json"},
+        json={"model": FAQ_MODEL,
+              "messages": [{"role": "user", "content": prompt}],
+              "response_format": {"type": "json_object"}},
+        timeout=180,
+    )
+    r.raise_for_status()
+    got = json.loads(r.json()["choices"][0]["message"]["content"])
+    cand_urls = {norm_url(c["url"]) for c in cands}
+    sources = [src for src in (got.get("sources") or [])
+               if norm_url(src.get("url", "")) in cand_urls][:4]
+    if not (got.get("intro_zh") or "").strip() or not (got.get("intro_en") or "").strip() or not sources:
+        log.warning("seasons: model output unusable for %s", name)
+        return None
+    return {
+        "id": re.sub(r"[^a-z0-9]+", "-", name.lower()).strip("-"),
+        "name_en": name,
+        "name_zh": (got.get("name_zh") or name).strip(),
+        "version": (got.get("version") or "").strip(),
+        "start_date": today,
+        "end_date": None,
+        "intro_zh": got["intro_zh"].strip(),
+        "intro_en": got["intro_en"].strip(),
+        "sources": [{"title": src.get("title") or "來源", "url": src["url"]} for src in sources],
+        "status": "final" if final else "provisional",
+        "updated_at": today,
+    }
+
+
+def update_seasons():
+    token = os.environ.get("GITHUB_TOKEN", "")
+    if not token:
+        log.warning("seasons: no GITHUB_TOKEN, skipping (workflow needs models: read)")
+        return
+    path = DATA / "seasons.json"
+    seasons = []
+    if path.exists():
+        seasons = json.loads(path.read_text(encoding="utf-8")).get("seasons", [])
+    today = now_str()[:10]
+    try:
+        current = current_league_name()
+    except Exception as e:
+        log.warning("seasons: league detection failed: %s", e)
+        return
+    action, entry = season_action(seasons, current, today)
+    log.info("seasons: current=%s action=%s", current, action)
+    if action == "skip":
+        return
+    try:
+        fresh = generate_season_intro(token, current, today, final=(action == "finalize"))
+    except Exception as e:
+        log.warning("seasons: generation failed: %s", e)
+        return
+    if not fresh:
+        return
+    if action == "finalize" and entry is not None:
+        fresh["id"] = entry.get("id") or fresh["id"]
+        fresh["start_date"] = entry.get("start_date") or fresh["start_date"]
+        seasons = [fresh if it is entry else it for it in seasons]
+    else:
+        for it in seasons:  # 新賽季開了，舊的進行中條目補 end_date
+            if it.get("end_date") is None:
+                it["end_date"] = today
+        seasons.append(fresh)
+    seasons.sort(key=lambda it: it.get("start_date") or "")
+    save_json("seasons.json", {"seasons": seasons})
+    set_meta("seasons")
+    log.info("seasons: %s %s -> total %d", action, current, len(seasons))
+
 
 # ---------------------------------------------------------------- X 推文
 
@@ -1012,6 +1186,7 @@ def main():
         ("videos", update_videos),
         ("bahamut", update_bahamut),
         ("faq", update_faq),
+        ("seasons", update_seasons),
         ("tweets", update_tweets),
     ]
     failures = []

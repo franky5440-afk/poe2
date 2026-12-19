@@ -46,7 +46,7 @@ SECTIONS = [
     "builds_mobalytics", "builds_maxroll", "builds_poeninja",
     "videos_hot_zh", "videos_hot_en", "videos_hot_ja",
     "videos_new_zh", "videos_new_en", "videos_new_ja",
-    "bahamut", "faq",
+    "bahamut", "faq", "seasons",
     "tweets_zh", "tweets_en", "tweets_ja",
     "meta",
 ]
@@ -325,6 +325,7 @@ def llms_txt():
 - X 推文：X（Twitter）上與 PoE2 相關的推文與官方 @pathofexile 動態，分中文、英文、日文區。
 - 攻略錦集：每日熱門問答（中英雙版，分類累積）。
 - 劇情小說：六幕主線原創敘事改寫章回（中英雙版，含劇透，非官方劇本）。
+- 賽季介紹：歷代聯盟賽季內容介紹（中英雙版，新賽季由機器人自動整理）。
 
 ## 更新頻率
 
@@ -419,7 +420,7 @@ def main():
     merged = {}
     for name in SECTIONS:
         p = DATA / f"{name}.json"
-        merged[name] = json.loads(p.read_text(encoding="utf-8")) if p.exists() else ({} if name in ("meta", "faq") else [])
+        merged[name] = json.loads(p.read_text(encoding="utf-8")) if p.exists() else ({} if name in ("meta", "faq", "seasons") else [])
     enrich(merged)
 
     if SITE.exists():

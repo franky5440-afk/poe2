@@ -1,0 +1,136 @@
+{
+  "seasons": [
+    {
+      "end_date": "2025-04-03",
+      "id": "0.1-early-access",
+      "intro_en": "Path of Exile 2 entered paid Early Access on 6 December 2024, forming the game's first public season. The campaign initially covered Acts 1 to 3, after which players repeated the acts at higher difficulty before reaching the endgame. Six classes were playable — Warrior, Ranger, Witch, Sorceress, Mercenary and Monk — each with two Ascendancies.\n\nKey features included:\n- WASD-style movement, dodge rolling, and socketing Support Gems directly into Skill Gems\n- A huge passive skill tree and weapon-set swapping for different skill setups\n- An Atlas-based endgame with towers and pinnacle boss encounters\n- Returning league mechanics such as Breach, Delirium and Ritual in reworked form\nThis period established the sequel's slower, positioning-heavy combat and demanding boss fights, and gave players their first full look at its new build-crafting framework. It remained the live version until the first major content update arrived the following April, resetting the economy for a fresh start.",
+      "intro_zh": "《流亡黯道2》於 2024 年 12 月 6 日以付費搶先體驗形式上線，是本作第一個公開賽季階段。當時劇情只有第一至第三章，通關後需以更高難度重跑章節才進入終局；可玩職業為戰士、遊俠、女巫、女術士、傭兵與武僧共六個，每個職業有兩個昇華。\n\n重點包括：\n- 雙搖桿式移動與翻滾、技能寶石鑲嵌支援寶石的新系統\n- 龐大的天賦樹與武器切換配裝\n- 以輿圖（Atlas）為核心的終局、塔與巔峰頭目挑戰\n- 裂痕、譫妄、儀式等舊聯盟機制以新形式回歸\n這一階段奠定了本作比前作更強調走位與頭目戰的節奏，也讓玩家第一次完整體驗新世代的戰鬥與配裝框架。",
+      "name_en": "Early Access",
+      "name_zh": "Early Access（搶先體驗）",
+      "sources": [
+        {
+          "title": "Early Access began 6 December 2024; full release context",
+          "url": "https://www.instagram.com/reel/Dgp186BF7MJ/"
+        },
+        {
+          "title": "Early Access launch classes and content overview",
+          "url": "https://www.facebook.com/reel/2070930836857099/"
+        }
+      ],
+      "start_date": "2024-12-06",
+      "status": "final",
+      "updated_at": "2026-12-19",
+      "version": "0.1"
+    },
+    {
+      "end_date": "2025-08-28",
+      "id": "0.2-dawn-of-the-hunt",
+      "intro_en": "Dawn of the Hunt was the first major Early Access update, launching on 4 April 2025 with a fresh economy. Its headline addition was the Huntress, a spear-and-buckler class mixing melee lunges with projectile attacks, together with Ascendancies such as Amazon and Ritualist. Mercenary, Warrior and Witch also received new Ascendancy options.\n\nKey features included:\n- The Huntress, spear weapons, new skills, and over a hundred new Support Gems and Unique items\n- Azmerian Wisps, which players followed so the spirits could possess and empower rare monsters for better rewards\n- Rogue Exiles ambushing players inside maps\n- Cleansing corrupted areas, Corrupted Nexuses, new endgame maps and tower changes\nThe update broadened endgame encounter variety considerably. Its tougher balance and leaner loot also sparked extensive debate, making it an important turning point in the game's early tuning and in how generous its reward systems would feel. Fresh characters and a reset economy gave everyone an equal starting point again.",
+      "intro_zh": "Dawn of the Hunt 是搶先體驗的第一個大型更新，2025 年 4 月 4 日上線並重置經濟。最大亮點是新職業女獵手（Huntress），使用長矛與小圓盾，兼具近戰突進與投射攻擊，並帶來亞馬遜、儀式行者等昇華選擇；同時新增傭兵、戰士、女巫的新昇華。\n\n重點包括：\n- 女獵手與長矛武器、新技能及大量支援寶石與傳奇物品\n- 阿茲莫里精魂（Azmerian Wisps）遭遇：追隨精魂強化稀有怪換取獎勵\n- 流亡者（Rogue Exiles）會在地圖中伏擊玩家\n- 清除腐化、腐化核心與新終局地圖、塔系統調整\n本季把終局遭遇種類明顯擴充，也因難度與掉落調整引發大量討論，是早期平衡方向的重要分水嶺。",
+      "name_en": "Dawn of the Hunt",
+      "name_zh": "Dawn of the Hunt",
+      "sources": [
+        {
+          "title": "Official Dawn of the Hunt trailer — new class, Ascendancies, 4 April launch",
+          "url": "https://www.facebook.com/pathofexile/videos/628979000100145/"
+        },
+        {
+          "title": "Official launch-day post for Dawn of the Hunt",
+          "url": "https://x.com/pathofexile/status/1908211480107114781"
+        }
+      ],
+      "start_date": "2025-04-04",
+      "status": "final",
+      "updated_at": "2026-12-19",
+      "version": "0.2"
+    },
+    {
+      "end_date": "2025-12-11",
+      "id": "0.3-the-third-edict-rise-of-the-abyssal",
+      "intro_en": "Version 0.3, The Third Edict, launched on 29 August 2025 with the Rise of the Abyssal league. The campaign advanced into Act 4, sending players by ship between islands that could be tackled in a flexible order, followed by three Interlude acts that replaced repeating the opening acts on higher difficulty. For the first time, levelling resembled the shape of a complete campaign.\n\nKey features included:\n- Act 4 and three Interludes, with 35 new areas and 24 new bosses\n- The Rise of the Abyssal league, where abyssal fissures unleashed monsters and fed a dedicated crafting system\n- A Support Gem overhaul, removing the one-of-each limit and adding Lineage Supports\n- Asynchronous trade, so buying and selling no longer required both players online\n- Sprinting, 25 new endgame maps and sweeping skill balance changes\nThe update was widely seen as a major step up in both content volume and quality of life during Early Access.",
+      "intro_zh": "0.3 版 The Third Edict 於 2025 年 8 月 29 日上線，聯盟名為 Rise of the Abyssal。劇情推進到第四章，玩家乘船探索可自由選擇順序的島嶼，其後以三個間奏章取代原本重跑前三章的流程，讓開荒路線第一次接近完整戰役的形狀。\n\n重點包括：\n- 第四章與三個間奏章、35 個新區域與 24 個新頭目\n- Rise of the Abyssal 聯盟：深淵裂隙湧出怪物，並有專屬製作系統\n- 支援寶石大改：同名支援不再只能裝一顆，新增世系支援\n- 非同步交易上線，買賣不再需要雙方同時在線\n- 疾跑、25 張新終局地圖與大規模技能平衡調整\n這一季被普遍視為搶先體驗內容量與便利性的一次躍進。",
+      "name_en": "The Third Edict — Rise of the Abyssal league",
+      "name_zh": "The Third Edict — Rise of the Abyssal",
+      "sources": [
+        {
+          "title": "Official The Third Edict trailer — Act IV, Rise of the Abyssal, 29 August launch",
+          "url": "https://www.facebook.com/pathofexile/videos/1613625549596539/"
+        },
+        {
+          "title": "Official The Third Edict launch-day thread",
+          "url": "https://x.com/pathofexile/status/1961489017507090836"
+        }
+      ],
+      "start_date": "2025-08-29",
+      "status": "final",
+      "updated_at": "2026-12-19",
+      "version": "0.3"
+    },
+    {
+      "end_date": "2026-05-28",
+      "id": "0.4-the-last-of-the-druids-fate-of-the-vaal",
+      "intro_en": "Version 0.4, The Last of the Druids, launched on 12 December 2025 with the Fate of the Vaal league. The long-awaited Druid finally arrived, shapeshifting into forms such as bear, wolf and wyvern while weaving storm, earth and fire spells. The Sorceress also gained a new Ascendancy built around commanding summoned djinn.\n\nKey features included:\n- The Druid class with shapeshifting and form-specific skills\n- The Fate of the Vaal league, where players gradually built a Vaal Temple room by room, planning paths and rewards before delving to its heart\n- Temple room synergies, upgrades and high-value rewards such as double corruption\n- New Support Gems, Unique items and endgame adjustments\nTemple building was one of the most complex league mechanics the game had seen, offering a high reward ceiling but also a noticeably steeper learning curve than earlier seasons, which shaped much of the discussion around this update. Players could also try the new class and systems during a free weekend at launch.",
+      "intro_zh": "0.4 版 The Last of the Druids 於 2025 年 12 月 12 日上線，聯盟名為 Fate of the Vaal。玩家期待已久的德魯伊終於登場，能變身熊、狼與飛龍等形態，結合風暴、大地與火焰法術；女術士也新增以召喚精靈作戰的昇華。\n\n重點包括：\n- 新職業德魯伊與變身玩法、多種形態專屬技能\n- Fate of the Vaal 聯盟：逐步建造瓦爾神殿房間，規劃路線與獎勵，最終挑戰神殿深處\n- 神殿房間之間的升級協同與雙重腐化等高價值獎勵\n- 新支援寶石、傳奇物品與終局調整\n神殿建造是本作至今最複雜的聯盟機制之一，獎勵上限高，但學習成本也明顯高於以往賽季。",
+      "name_en": "The Last of the Druids — Fate of the Vaal league",
+      "name_zh": "The Last of the Druids — Fate of the Vaal",
+      "sources": [
+        {
+          "title": "Official Fate of the Vaal trailer — 12 December 2025 launch",
+          "url": "https://www.facebook.com/reel/2025998378176386/"
+        },
+        {
+          "title": "Official The Last of the Druids launch-day thread",
+          "url": "https://x.com/pathofexile/status/1999527780200120805"
+        }
+      ],
+      "start_date": "2025-12-12",
+      "status": "final",
+      "updated_at": "2026-12-19",
+      "version": "0.4"
+    },
+    {
+      "end_date": "2026-12-10",
+      "id": "0.5-return-of-the-ancients-runes-of-aldur",
+      "intro_en": "Version 0.5, Return of the Ancients, launched on 29 May 2026 with the Runes of Aldur league. It was the final major Early Access season and ran for more than six months. Rather than adding a new base class, it focused on a sweeping endgame overhaul: a new endgame questline, reworked versions of established mechanics, and dedicated pinnacle bosses for them.\n\nKey features included:\n- The Runes of Aldur league, collecting and combining runes socketed into gear, upgraded and crafted through the Runeforge\n- Reworked Ritual, Breach, Delirium and Expedition endgame systems, each with new pinnacle challenges\n- Around 30 new endgame areas, a new Atlas passive tree and an endgame storyline\n- Two new Ascendancies, many new Unique items and crafting changes\nThe update laid the groundwork for the full-release endgame and gave players a long season to test its systems before the campaign was completed. Its length reflected the extra time taken to prepare the full release that followed.",
+      "intro_zh": "0.5 版 Return of the Ancients 於 2026 年 5 月 29 日上線，聯盟名為 Runes of Aldur，是搶先體驗最後一個大型賽季，長度超過半年。這一季沒有新基礎職業，而是把重心放在終局大改：新的終局任務線、多個舊機制重製與專屬巔峰頭目。\n\n重點包括：\n- Runes of Aldur 聯盟：收集與組合符文鑲入裝備，透過符文熔爐升級與製作\n- 儀式、裂痕、譫妄與探險等終局機制重製，各自帶來新巔峰挑戰\n- 約 30 個新終局區域、新輿圖天賦樹與終局任務線\n- 兩個新昇華與大量新傳奇物品、製作系統調整\n它為正式版前的終局打下基礎，也讓玩家在長賽季中充分測試新系統。",
+      "name_en": "Return of the Ancients — Runes of Aldur league",
+      "name_zh": "Return of the Ancients — Runes of Aldur",
+      "sources": [
+        {
+          "title": "Official Return of the Ancients trailer — Runes of Aldur league, 29 May launch",
+          "url": "https://www.facebook.com/reel/1635325997676120/"
+        },
+        {
+          "title": "Official Return of the Ancients launch post",
+          "url": "https://x.com/pathofexile/status/2060451112897892651"
+        }
+      ],
+      "start_date": "2026-05-29",
+      "status": "final",
+      "updated_at": "2026-12-19",
+      "version": "0.5"
+    },
+    {
+      "end_date": null,
+      "id": "1.0-conquerors-of-wraeclast",
+      "intro_en": "Path of Exile 2 version 1.0 launched on 11 December 2026 (Pacific Time), ending nearly two years of Early Access and making the game free to play. Its first full-release league is Conquerors of Wraeclast. Acts 5 and 6 completed the campaign with 24 new areas and 18 bosses, while the Shadow and Duelist classes arrived with daggers, swords, stealth and stance-based combat.\n\nKey features included:\n- Acts 5 and 6 completing the six-act campaign, with Early Access characters preserved in a separate environment\n- The Shadow (daggers, traps, stealth) and Duelist (swords and stances) classes with new Ascendancies\n- The Conquerors of Wraeclast league: raising an army, building a stronghold, and besieging other players to contest control of strongholds across the map\n- A new endgame storyline and maps, major passive-tree and class reworks, and many new skills and Unique items\nThe launch marks the game's move from paid testing to full operation, and the league is still in progress.",
+      "intro_zh": "《流亡黯道2》1.0 正式版於 2026 年 12 月 11 日（太平洋時間）結束近兩年搶先體驗，改為免費遊玩，首個正式聯盟為 Conquerors of Wraeclast。第五、六章補齊完整劇情，新增 24 個區域與 18 個頭目；暗影與決鬥者兩個職業登場，帶來匕首、劍與潛行、架勢等新玩法。\n\n重點包括：\n- 第五、六章完成六章戰役，搶先體驗角色保留於獨立環境\n- 新職業暗影（匕首、陷阱、潛行）與決鬥者（劍與架勢）及新昇華\n- Conquerors of Wraeclast 聯盟：招募軍隊、建造要塞、圍攻其他玩家的據點，爭奪地圖上的要塞控制權\n- 新終局劇情與地圖、天賦樹與職業大規模調整、大量新技能與傳奇物品\n這是本作從付費測試走向正式營運的里程碑，賽季仍在進行中。",
+      "name_en": "Conquerors of Wraeclast",
+      "name_zh": "Conquerors of Wraeclast",
+      "sources": [
+        {
+          "title": "Official Conquerors of Wraeclast API announcement",
+          "url": "https://x.com/pathofexile/status/2133395468839452865"
+        },
+        {
+          "title": "ExileCon 2026 summary — Acts 5 and 6, Shadow and Duelist, Conquerors of Wraeclast league, 11 December free-to-play release",
+          "url": "https://www.facebook.com/TvAztecaEsports/posts/pfbid0duqid58gW6dYzf8dyfbZjWbycXarXYAfLCU7sCZm9syfLbC5ihMjs38T5qAkgzN6l"
+        }
+      ],
+      "start_date": "2026-12-11",
+      "status": "final",
+      "updated_at": "2026-12-19",
+      "version": "1.0"
+    }
+  ]
+}
