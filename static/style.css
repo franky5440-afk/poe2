@@ -533,3 +533,8 @@ main { flex: 1; padding-top: 28px; padding-bottom: 48px; }
 .cta-card > span[data-i18n] { overflow: visible; text-overflow: clip; }
 .cta-index { font-size: 10px; letter-spacing: 1px; }
 @media (max-width: 1100px) { .cta-index { display: none; } }
+
+/* Oriana 靜態 hero 緩慢縮放 */
+.hero-kenburns { animation: heroZoom 24s ease-in-out infinite alternate; will-change: transform; }
+@keyframes heroZoom { from { transform: scale(1); } to { transform: scale(1.12); } }
+@media (prefers-reduced-motion: reduce) { .hero-kenburns { animation: none; } }
